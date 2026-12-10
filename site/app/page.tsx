@@ -1,3 +1,4 @@
+import Link from "next/link";
 import MarketGrid from "@/components/MarketGrid";
 import { loadCatalog } from "@/lib/catalog-server";
 
@@ -13,6 +14,12 @@ export default function Home() {
           探索、搜索并一键安装社区 Bot 到 OpenBot、Orca、DS-Bot。
           真实安装统计，每周排行榜，3D 闪卡展示。
         </p>
+        <Link
+          href="/leaderboard"
+          className="mt-4 inline-block rounded-full border border-indigo-500 px-4 py-1.5 text-sm text-indigo-400 hover:bg-indigo-500/10"
+        >
+          🏆 安装排行榜
+        </Link>
       </header>
 
       <MarketGrid bots={bots} />

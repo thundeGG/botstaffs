@@ -1,0 +1,95 @@
+import Link from "next/link";
+import { loadCatalog } from "@/lib/catalog-server";
+import { CATEGORY_LABELS } from "@/lib/catalog";
+import { leaderboard, openDb, totalInstalls } from "@/lib/db";
+
+const PERIODS = {
+  week: { label: "周榜", days: 7 },
+  month: { label: "月榜", days: 30 },
+  all: { label: "总榜", days: 0 },
+} as const;
+
+type Period = keyof typeof PERIODS;
+
+export const instant = false;
+
+export default async function Leaderboard({
+  searchParams,
+}: {
+  searchParams: Promise<{ period?: string }>;
+}) {
+  const { period: raw } = await searchParams;
+  const period: Period = raw && raw in PERIODS ? (raw as Period) : "week";
+  const bots = loadCatalog();
+  const bySlug = new Map(bots.map((b) => [b.slug, b]));
+  const db = openDb();
+  let rows: { slug: string; installs: number }[];
+  try {
+    const days = PERIODS[period].days;
+    rows = days
+      ? leaderboard(db, { since: Date.now() - days * 24 * 60 * 60 * 1000 })
+      : leaderboard(db);
+    if (period === "all") {
+      rows = rows.map((r) => ({ slug: r.slug, installs: totalInstalls(db, r.slug) }));
+    }
+  } finally {
+    db.close();
+  }
+
+  return (
+    <main className="flex-1 bg-zinc-950 pb-20">
+      <div className="mx-auto max-w-4xl px-4 pt-12">
+        <Link href="/" className="text-sm text-indigo-400 hover:underline">
+          ← 返回市场
+        </Link>
+        <h1 className="mt-4 text-3xl font-black text-white">安装排行榜</h1>
+        <p className="mt-2 text-sm text-zinc-500">
+          口径：去重后的真实安装事件（同设备同 Bot 24 小时计 1 次）。
+        </p>
+        <div className="mt-6 flex gap-2">
+          {(Object.keys(PERIODS) as Period[]).map((p) => (
+            <Link
+              key={p}
+              href={`/leaderboard?period=${p}`}
+              className={`rounded-full px-4 py-1.5 text-sm ${
+                period === p ? "bg-indigo-600 text-white" : "bg-zinc-800 text-zinc-400"
+              }`}
+            >
+              {PERIODS[p].label}
+            </Link>
+          ))}
+        </div>
+        <table className="mt-6 w-full text-left">
+          <thead>
+            <tr className="border-b border-zinc-800 text-sm text-zinc-500">
+              <th className="py-2 pr-4">#</th>
+              <th className="py-2 pr-4">Bot</th>
+              <th className="py-2 pr-4">分类</th>
+              <th className="py-2 pr-4">作者</th>
+              <th className="py-2 text-right">安装数</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => {
+              const bot = bySlug.get(r.slug);
+              return (
+                <tr key={r.slug} className="border-b border-zinc-900 text-sm">
+                  <td className="py-3 pr-4 font-bold text-zinc-500">{i + 1}</td>
+                  <td className="py-3 pr-4 font-semibold text-white">{bot?.name ?? r.slug}</td>
+                  <td className="py-3 pr-4 text-zinc-400">
+                    {bot ? (CATEGORY_LABELS[bot.category] ?? bot.category) : "—"}
+                  </td>
+                  <td className="py-3 pr-4 text-zinc-400">{bot?.author.github ?? "—"}</td>
+                  <td className="py-3 text-right font-bold text-indigo-400">{r.installs}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {rows.length === 0 && (
+          <p className="mt-10 text-center text-zinc-500">这个时间段还没有安装记录</p>
+        )}
+      </div>
+    </main>
+  );
+}
