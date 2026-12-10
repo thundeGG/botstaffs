@@ -41,6 +41,15 @@ test("planFiles keeps public files and drops private ones", () => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 
+test("rebuilds of unchanged content are byte-identical", () => {
+  const { root, bot } = fixture();
+  const out = path.join(root, "dist");
+  const a = build(bot, out);
+  const b = build(bot, out);
+  assert.equal(a.sha256, b.sha256);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
 test("build produces zip whose listing matches the plan and sha256 in index", () => {
   const { root, bot } = fixture();
   const out = path.join(root, "dist");

@@ -46,9 +46,21 @@ export function build(botDir, outDir) {
       fs.mkdirSync(path.dirname(dst), { recursive: true });
       fs.copyFileSync(f.src, dst);
     }
+    // Byte-deterministic zip: fixed mtimes + no extra fields, so rebuilds of
+    // unchanged content keep the same sha256 as the published release asset.
+    const epoch = new Date("2020-01-01T00:00:00Z");
+    const normalize = (dir) => {
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, ent.name);
+        if (ent.isDirectory()) normalize(p);
+        fs.utimesSync(p, epoch, epoch);
+      }
+      fs.utimesSync(dir, epoch, epoch);
+    };
+    normalize(stage);
     const zipPath = path.resolve(outDir, `${name}.zip`);
     fs.rmSync(zipPath, { force: true });
-    execFileSync("zip", ["-qr", zipPath, "."], { cwd: stage });
+    execFileSync("zip", ["-qrX", zipPath, "."], { cwd: stage });
     const sha256 = createHash("sha256").update(fs.readFileSync(zipPath)).digest("hex");
     const tag = `${manifest.slug}-v${manifest.version}`;
     const entry = {
