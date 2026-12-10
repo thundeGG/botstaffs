@@ -67,6 +67,47 @@ body {
   color: transparent;
 }
 
+.persona h1 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 1rem 0 0.5rem;
+}
+
+.persona h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #67e8f9;
+  margin: 1.2rem 0 0.4rem;
+}
+
+.persona p {
+  margin: 0.5rem 0;
+}
+
+.persona blockquote {
+  border-left: 3px solid rgba(34, 211, 238, 0.4);
+  padding-left: 0.8rem;
+  color: #a1a1aa;
+  margin: 0.6rem 0;
+}
+
+.persona code {
+  font-family: var(--font-geist-mono), monospace;
+  background: #18181b;
+  border-radius: 4px;
+  padding: 0.1rem 0.3rem;
+  font-size: 0.85em;
+  color: #67e8f9;
+}
+
+.persona ul,
+.persona ol {
+  padding-left: 1.2rem;
+  margin: 0.5rem 0;
+  list-style: disc;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bot-card {
     transform: none !important;

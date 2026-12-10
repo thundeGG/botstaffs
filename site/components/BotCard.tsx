@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { CATEGORY_LABELS, HOST_LABELS, installCommand, type Bot } from "@/lib/catalog";
 
 export default function BotCard({ bot }: { bot: Bot }) {
@@ -47,7 +48,11 @@ export default function BotCard({ bot }: { bot: Bot }) {
             {bot.name.slice(0, 2)}
           </div>
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-bold text-white">{bot.name}</h3>
+            <h3 className="text-lg font-bold text-white">
+              <Link href={`/bots/${bot.slug}`} className="hover:text-cyan-300">
+                {bot.name}
+              </Link>
+            </h3>
             <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-xs text-cyan-300">⭐ 明星员工</span>
           </div>
           <p className="mt-0.5 font-mono text-xs text-violet-400">
