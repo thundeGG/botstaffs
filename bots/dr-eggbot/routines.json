@@ -1,0 +1,21 @@
+[
+  {
+    "name": "routine-healthcheck",
+    "active": false,
+    "schedule": {
+      "kind": "weekly",
+      "weekday": 1,
+      "time": "08:49"
+    },
+    "instruction": "Audits fleet routines for token waste; reports fixes; stays quiet when nothing is worth proposing. Do not edit another agent's routines unless the user says to."
+  },
+  {
+    "name": "transcript-healthcheck",
+    "active": false,
+    "schedule": {
+      "kind": "weekdays",
+      "time": "08:44"
+    },
+    "instruction": "Scans recent agent chats for user friction; proposes skills, agents or routines; stays quiet when nothing is worth proposing. Do not create skills, agents, or routines from the report alone; wait for the user to pick."
+  }
+]

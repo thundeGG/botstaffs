@@ -10,3 +10,49 @@ export function loadPersona(slug: string): string | null {
   const raw = fs.readFileSync(file, "utf8");
   return raw.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
 }
+
+export type SkillItem = { name: string; description: string };
+export type RoutineItem = {
+  name: string;
+  active: boolean;
+  schedule: { kind?: string; weekday?: number; time?: string } | null;
+  instruction: string;
+};
+export type McpItem = { name: string; command?: string };
+
+function readJson<T>(slug: string, file: string): T | null {
+  if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(slug)) return null;
+  const p = path.join(process.cwd(), "..", "bots", slug, file);
+  if (!fs.existsSync(p)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(p, "utf8")) as T;
+  } catch {
+    return null;
+  }
+}
+
+export function loadSkills(slug: string): SkillItem[] | null {
+  const items = readJson<SkillItem[]>(slug, "skills.json");
+  return items && items.length > 0 ? items : null;
+}
+
+export function loadRoutines(slug: string): RoutineItem[] | null {
+  const items = readJson<RoutineItem[]>(slug, "routines.json");
+  return items && items.length > 0 ? items : null;
+}
+
+export function loadMcp(slug: string): McpItem[] | null {
+  const manifest = readJson<{ mcpServers?: McpItem[] }>(slug, "bot.json");
+  const items = manifest?.mcpServers;
+  return items && items.length > 0 ? items : null;
+}
+
+const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+
+export function scheduleText(s: RoutineItem["schedule"]): string {
+  if (!s) return "";
+  const day = s.weekday != null ? WEEKDAYS[s.weekday] ?? "" : "";
+  return [s.kind === "weekly" ? `每周${day}` : s.kind ?? "", s.time ?? ""]
+    .filter(Boolean)
+    .join(" ");
+}

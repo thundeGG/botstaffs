@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import Markdown from "react-markdown";
 import InstallPanel from "@/components/InstallPanel";
 import { CATEGORY_LABELS } from "@/lib/catalog";
 import { loadCatalog } from "@/lib/catalog-server";
-import { loadPersona } from "@/lib/bot-detail";
+import { loadMcp, loadPersona, loadRoutines, loadSkills, scheduleText } from "@/lib/bot-detail";
 import { openDb, totalInstalls } from "@/lib/db";
 
 export const instant = false;
@@ -15,9 +16,13 @@ export default async function BotDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  await connection();
   const bot = loadCatalog().find((b) => b.slug === slug);
   if (!bot) notFound();
   const persona = loadPersona(bot.slug);
+  const skills = loadSkills(bot.slug);
+  const routines = loadRoutines(bot.slug);
+  const mcp = loadMcp(bot.slug);
   const db = openDb();
   let installs = 0;
   try {
@@ -79,6 +84,58 @@ export default async function BotDetail({
             <p className="mt-6 border-t border-zinc-800 pt-4 text-sm text-zinc-400">
               {bot.description.zh}
             </p>
+
+            {skills && (
+              <section className="mt-6 border-t border-zinc-800 pt-4">
+                <h2 className="font-mono text-sm text-cyan-300">技能清单 · {skills.length}</h2>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {skills.map((s) => (
+                    <div key={s.name} className="rounded-lg bg-zinc-800/60 p-3">
+                      <p className="text-sm font-semibold text-white">{s.name}</p>
+                      <p className="mt-1 line-clamp-2 text-xs text-zinc-500">{s.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {mcp && (
+              <section className="mt-6 border-t border-zinc-800 pt-4">
+                <h2 className="font-mono text-sm text-cyan-300">MCP 服务 · {mcp.length}</h2>
+                <ul className="mt-3 space-y-1">
+                  {mcp.map((m) => (
+                    <li key={m.name} className="font-mono text-sm text-zinc-300">
+                      {m.name}
+                      {m.command && <span className="ml-2 text-xs text-zinc-500">{m.command}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {routines && (
+              <section className="mt-6 border-t border-zinc-800 pt-4">
+                <h2 className="font-mono text-sm text-cyan-300">自动化任务 · {routines.length}</h2>
+                <div className="mt-3 space-y-2">
+                  {routines.map((r) => (
+                    <div key={r.name} className="rounded-lg bg-zinc-800/60 p-3">
+                      <div className="flex items-center gap-2">
+                        <p className="font-mono text-sm text-white">{r.name}</p>
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-xs ${
+                            r.active ? "bg-emerald-500/15 text-emerald-400" : "bg-zinc-700 text-zinc-400"
+                          }`}
+                        >
+                          {r.active ? "运行中" : "已暂停"}
+                        </span>
+                        <span className="text-xs text-zinc-500">{scheduleText(r.schedule)}</span>
+                      </div>
+                      <p className="mt-1 line-clamp-2 text-xs text-zinc-500">{r.instruction}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         </div>
       </div>

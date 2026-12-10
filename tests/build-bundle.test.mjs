@@ -22,12 +22,12 @@ function fixture() {
     excludeSkills: ["private-skill"],
     excludePatterns: [".DS_Store", ".bak-", "skills-lock.json"],
   }));
-  put(path.join(src, "skills", "good", "SKILL.md"));
+  put(path.join(src, "skills", "good", "SKILL.md"), "---\nname: \"Good Skill\"\ndescription: \"does good things\"\n---\n# body");
   put(path.join(src, "skills", "private-skill", "SKILL.md"));
   put(path.join(src, "skills", "good", ".DS_Store"));
   put(path.join(src, "skills", "good", "old.md.bak-123"));
   put(path.join(src, "skills-lock.json"));
-  put(path.join(src, "routines", "r.json"));
+  put(path.join(src, "routines", "r.json"), JSON.stringify({ id: "private-id", name: "r", active: false, schedule: { kind: "weekly", weekday: 1, time: "08:00" }, instruction: "do" }));
   put(path.join(src, "memory", "secret.md"));
   return { root, bot };
 }
@@ -47,6 +47,18 @@ test("rebuilds of unchanged content are byte-identical", () => {
   const a = build(bot, out);
   const b = build(bot, out);
   assert.equal(a.sha256, b.sha256);
+  fs.rmSync(root, { recursive: true, force: true });
+});
+
+test("build emits resume metadata without private ids", () => {
+  const { root, bot } = fixture();
+  build(bot, path.join(root, "dist"));
+  const skills = JSON.parse(fs.readFileSync(path.join(bot, "skills.json"), "utf8"));
+  assert.deepEqual(skills, [{ name: "Good Skill", description: "does good things" }]);
+  const routines = JSON.parse(fs.readFileSync(path.join(bot, "routines.json"), "utf8"));
+  assert.deepEqual(routines, [
+    { name: "r", active: false, schedule: { kind: "weekly", weekday: 1, time: "08:00" }, instruction: "do" },
+  ]);
   fs.rmSync(root, { recursive: true, force: true });
 });
 
