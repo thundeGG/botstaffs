@@ -1,0 +1,6 @@
+{
+  "source": "/Volumes/Work/Bots/Dr. Eggbot",
+  "copyDirs": ["skills", "routines"],
+  "excludeSkills": ["openbot", "openbot-snapshot", "bot", "dsh-bot"],
+  "excludePatterns": [".DS_Store", ".bak-", "skills-lock.json"]
+}

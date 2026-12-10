@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.agent-guard/
+.DS_Store
+*.bak-*

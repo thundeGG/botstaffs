@@ -1,0 +1,69 @@
+#!/usr/bin/env node
+// Assemble a public BotStaffs bundle from a bot dir + its private source snapshot.
+// Repo stores manifest/persona/config only; skill copies are pulled at build time.
+// Usage: node scripts/build-bundle.mjs bots/dr-eggbot [outDir]
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+export function planFiles(botDir) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(botDir, "bot.json"), "utf8"));
+  const config = JSON.parse(fs.readFileSync(path.join(botDir, "bundle.config.json"), "utf8"));
+  const excluded = (rel) => config.excludePatterns.some((p) => rel.includes(p));
+  const files = [
+    { rel: "bot.json", src: path.join(botDir, "bot.json") },
+    { rel: "SKILL.md", src: path.join(botDir, "SKILL.md") },
+  ];
+  const walk = (dir, relBase, skipTop) => {
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const rel = `${relBase}/${ent.name}`;
+      if (excluded(rel)) continue;
+      if (ent.isDirectory()) {
+        if (skipTop && config.excludeSkills.includes(ent.name)) continue;
+        walk(path.join(dir, ent.name), rel, false);
+      } else if (ent.isFile()) {
+        files.push({ rel, src: path.join(dir, ent.name) });
+      }
+    }
+  };
+  for (const d of config.copyDirs) {
+    const src = path.join(config.source, d);
+    if (!fs.existsSync(src)) throw new Error(`missing source dir: ${src}`);
+    walk(src, d, d === "skills");
+  }
+  return { manifest, files };
+}
+
+export function build(botDir, outDir) {
+  const { manifest, files } = planFiles(botDir);
+  const name = `${manifest.slug}-${manifest.version}`;
+  fs.mkdirSync(outDir, { recursive: true });
+  const stage = fs.mkdtempSync(path.join(outDir, ".stage-"));
+  try {
+    for (const f of files) {
+      const dst = path.join(stage, f.rel);
+      fs.mkdirSync(path.dirname(dst), { recursive: true });
+      fs.copyFileSync(f.src, dst);
+    }
+    const zipPath = path.resolve(outDir, `${name}.zip`);
+    fs.rmSync(zipPath, { force: true });
+    execFileSync("zip", ["-qr", zipPath, "."], { cwd: stage });
+    const sha256 = createHash("sha256").update(fs.readFileSync(zipPath)).digest("hex");
+    const entry = { ...manifest, file: `${name}.zip`, sha256, fileCount: files.length };
+    fs.writeFileSync(path.join(outDir, "index.json"), `${JSON.stringify({ bots: [entry] }, null, 2)}\n`);
+    return { zipPath, sha256, fileCount: files.length };
+  } finally {
+    fs.rmSync(stage, { recursive: true, force: true });
+  }
+}
+
+if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
+  const [botDir, outDir = "dist"] = process.argv.slice(2);
+  if (!botDir) {
+    console.error("usage: build-bundle.mjs <botDir> [outDir]");
+    process.exit(1);
+  }
+  const r = build(path.resolve(botDir), path.resolve(outDir));
+  console.log(`${r.zipPath}\nsha256=${r.sha256}\nfiles=${r.fileCount}`);
+}
