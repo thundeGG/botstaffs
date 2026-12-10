@@ -1,0 +1,9 @@
+{
+  "name": "botstaffs",
+  "version": "0.1.0",
+  "description": "BotStaffs marketplace CLI — install bots into OpenBot / Orca / DS-Bot",
+  "type": "module",
+  "bin": { "botstaffs": "cli/botstaffs.mjs" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
