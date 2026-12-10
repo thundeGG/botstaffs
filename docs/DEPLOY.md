@@ -55,8 +55,15 @@ cd botstaffs && bash scripts/deploy.sh
 
 ## 待审核上传的发布
 
-`/submit` 上传的包落在 `site/data/uploads/`，状态 pending。
-审核发布脚本（pending → GitHub Release + 索引）在后续切片提供。
+`/submit` 上传的包落在 `site/data/uploads/`，状态 pending。服务器上（需 `gh auth login` 一次）：
+
+```bash
+node scripts/publish-submission.mjs --list          # 看待审核清单
+node scripts/publish-submission.mjs <slug> <version> # 审核通过后发布
+```
+
+脚本做：sha256 复核 → 建 GitHub Release → 更新 bots/index.json 并 push → 标记 published。
+发布后市场首页/详情/安装命令即刻生效（索引随 git pull 到位）。
 
 ## 排障
 
