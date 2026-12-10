@@ -52,7 +52,7 @@ export default async function Leaderboard({
               key={p}
               href={`/leaderboard?period=${p}`}
               className={`rounded-full px-4 py-1.5 font-mono text-sm ${
-                period === p ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400"
+                period === p ? "bg-cyan-600 text-[#fff]" : "bg-zinc-800 text-zinc-400"
               }`}
             >
               {PERIODS[p].label}
@@ -61,7 +61,7 @@ export default async function Leaderboard({
         </div>
         <table className="mt-6 w-full text-left">
           <thead>
-            <tr className="border-b border-zinc-800 text-sm text-zinc-500">
+            <tr className="border-b border-zinc-700 text-sm text-zinc-500">
               <th className="py-2 pr-4">#</th>
               <th className="py-2 pr-4">Bot</th>
               <th className="py-2 pr-4">分类</th>
@@ -73,7 +73,7 @@ export default async function Leaderboard({
             {rows.map((r, i) => {
               const bot = bySlug.get(r.slug);
               return (
-                <tr key={r.slug} className="border-b border-zinc-900 text-sm">
+                <tr key={r.slug} className="border-b border-zinc-700 text-sm">
                   <td className="py-3 pr-4 font-bold text-zinc-500">{i + 1}</td>
                   <td className="py-3 pr-4 font-semibold text-white">{bot?.name ?? r.slug}</td>
                   <td className="py-3 pr-4 text-zinc-400">

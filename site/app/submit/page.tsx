@@ -59,12 +59,12 @@ export default function SubmitPage() {
               ref={fileRef}
               type="file"
               accept=".zip,application/zip"
-              className="mt-4 block w-full text-sm text-zinc-400 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-600 file:px-4 file:py-2 file:text-white hover:file:bg-cyan-500"
+              className="mt-4 block w-full text-sm text-zinc-400 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-600 file:px-4 file:py-2 file:text-[#fff] hover:file:bg-cyan-500"
             />
             <button
               onClick={upload}
               disabled={busy}
-              className="mt-4 w-full rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500 disabled:opacity-50"
+              className="mt-4 w-full rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-[#fff] hover:from-cyan-500 hover:to-violet-500 disabled:opacity-50"
             >
               {busy ? "上传中…" : "提交审核"}
             </button>

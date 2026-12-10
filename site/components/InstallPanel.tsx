@@ -27,7 +27,7 @@ export default function InstallPanel({ bot }: { bot: Bot }) {
             key={h}
             onClick={() => setHost(h)}
             className={`rounded-lg px-3 py-1.5 text-sm ${
-              host === h ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400"
+              host === h ? "bg-cyan-600 text-[#fff]" : "bg-zinc-800 text-zinc-400"
             }`}
           >
             {HOST_LABELS[h] ?? h}
@@ -41,7 +41,7 @@ export default function InstallPanel({ bot }: { bot: Bot }) {
       <div className="mt-4 flex gap-2">
         <button
           onClick={copy}
-          className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
+          className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-[#fff] hover:from-cyan-500 hover:to-violet-500"
         >
           {copied ? "已复制 ✓" : "复制命令"}
         </button>

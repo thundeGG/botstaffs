@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 type User = { login: string; avatar: string } | null;
 
@@ -29,6 +30,7 @@ export default function SiteHeader() {
           BotStaff
         </Link>
         <div className="flex items-center gap-3 text-sm">
+          <ThemeToggle />
           <Link href="/leaderboard" className="text-zinc-400 hover:text-cyan-300">
             排行榜
           </Link>

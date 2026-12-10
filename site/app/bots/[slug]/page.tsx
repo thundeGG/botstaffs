@@ -50,7 +50,7 @@ export default async function BotDetail({
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[340px_1fr]">
           <div className="space-y-5">
-            <div className="flex h-56 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 via-violet-600 to-fuchsia-600 text-6xl font-black text-white/90 shadow-[0_0_40px_rgba(139,92,246,0.25)]">
+            <div className="flex h-56 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-500 via-violet-600 to-fuchsia-600 text-6xl font-black text-[#fff]/90 shadow-[0_0_40px_rgba(139,92,246,0.25)]">
               {bot.name.slice(0, 2)}
             </div>
             <InstallPanel bot={bot} />
@@ -83,12 +83,12 @@ export default async function BotDetail({
                 查看 SKILL.md。
               </p>
             )}
-            <p className="mt-6 border-t border-zinc-800 pt-4 text-sm text-zinc-400">
+            <p className="mt-6 border-t border-zinc-700 pt-4 text-sm text-zinc-400">
               {bot.description.zh}
             </p>
 
             {skills && (
-              <section className="mt-6 border-t border-zinc-800 pt-4">
+              <section className="mt-6 border-t border-zinc-700 pt-4">
                 <h2 className="font-mono text-sm text-cyan-300">技能清单 · {skills.length}</h2>
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {skills.map((s) => (
@@ -102,7 +102,7 @@ export default async function BotDetail({
             )}
 
             {mcp && (
-              <section className="mt-6 border-t border-zinc-800 pt-4">
+              <section className="mt-6 border-t border-zinc-700 pt-4">
                 <h2 className="font-mono text-sm text-cyan-300">MCP 服务 · {mcp.length}</h2>
                 <ul className="mt-3 space-y-1">
                   {mcp.map((m) => (
@@ -116,7 +116,7 @@ export default async function BotDetail({
             )}
 
             {routines && (
-              <section className="mt-6 border-t border-zinc-800 pt-4">
+              <section className="mt-6 border-t border-zinc-700 pt-4">
                 <h2 className="font-mono text-sm text-cyan-300">自动化任务 · {routines.length}</h2>
                 <div className="mt-3 space-y-2">
                   {routines.map((r) => (

@@ -42,7 +42,7 @@ export default function MarketGrid({
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           onClick={() => setCat(null)}
-          className={`rounded-full px-3 py-1 font-mono text-sm ${!cat ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400 hover:text-cyan-300"}`}
+          className={`rounded-full px-3 py-1 font-mono text-sm ${!cat ? "bg-cyan-600 text-[#fff]" : "bg-zinc-800 text-zinc-400 hover:text-cyan-300"}`}
         >
           全部
         </button>
@@ -50,7 +50,7 @@ export default function MarketGrid({
           <button
             key={c}
             onClick={() => setCat(c === cat ? null : c)}
-            className={`rounded-full px-3 py-1 font-mono text-sm ${cat === c ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400 hover:text-cyan-300"}`}
+            className={`rounded-full px-3 py-1 font-mono text-sm ${cat === c ? "bg-cyan-600 text-[#fff]" : "bg-zinc-800 text-zinc-400 hover:text-cyan-300"}`}
           >
             {CATEGORY_LABELS[c] ?? c}
           </button>

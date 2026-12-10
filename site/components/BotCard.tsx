@@ -67,7 +67,7 @@ export default function BotCard({
       >
         <div className="holo pointer-events-none absolute inset-0 rounded-2xl" />
         <div className="relative">
-          <div className="mb-3 flex h-28 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-violet-600 to-fuchsia-600 text-4xl font-black text-white/90">
+          <div className="mb-3 flex h-28 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-violet-600 to-fuchsia-600 text-4xl font-black text-[#fff]/90">
             {bot.name.slice(0, 2)}
           </div>
           <div className="flex items-center gap-2">
@@ -106,7 +106,7 @@ export default function BotCard({
                 e.stopPropagation();
                 setInstalling(true);
               }}
-              className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
+              className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-[#fff] hover:from-cyan-500 hover:to-violet-500"
             >
               一键入职 ▾
             </button>
@@ -133,7 +133,7 @@ export default function BotCard({
                   key={h}
                   onClick={() => setHost(h)}
                   className={`rounded-lg px-3 py-1.5 text-sm ${
-                    host === h ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400"
+                    host === h ? "bg-cyan-600 text-[#fff]" : "bg-zinc-800 text-zinc-400"
                   }`}
                 >
                   {HOST_LABELS[h] ?? h}
@@ -147,7 +147,7 @@ export default function BotCard({
             <div className="mt-4 flex gap-2">
               <button
                 onClick={copy}
-                className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
+                className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-[#fff] hover:from-cyan-500 hover:to-violet-500"
               >
                 {copied ? "已复制 ✓" : "复制命令"}
               </button>
