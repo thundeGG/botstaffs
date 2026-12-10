@@ -1,0 +1,57 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+
+type User = { login: string; avatar: string } | null;
+
+export default function SiteHeader() {
+  const [user, setUser] = useState<User>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => setUser(d.user))
+      .catch(() => setUser(null))
+      .finally(() => setLoaded(true));
+  }, []);
+
+  const logout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+  };
+
+  return (
+    <nav className="border-b border-cyan-500/15 bg-zinc-950/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <Link href="/" className="brand-gradient font-mono text-lg font-black">
+          BotStaff
+        </Link>
+        <div className="flex items-center gap-3 text-sm">
+          <Link href="/leaderboard" className="text-zinc-400 hover:text-cyan-300">
+            排行榜
+          </Link>
+          {loaded &&
+            (user ? (
+              <span className="flex items-center gap-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={user.avatar} alt={user.login} className="h-6 w-6 rounded-full" />
+                <span className="font-mono text-cyan-300">{user.login}</span>
+                <button onClick={logout} className="text-zinc-500 hover:text-zinc-300">
+                  退出
+                </button>
+              </span>
+            ) : (
+              <a
+                href="/api/auth/login"
+                className="rounded-lg border border-cyan-500/40 px-3 py-1 font-mono text-cyan-300 hover:bg-cyan-500/10"
+              >
+                GitHub 登录
+              </a>
+            ))}
+        </div>
+      </div>
+    </nav>
+  );
+}
