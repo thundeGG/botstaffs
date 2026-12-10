@@ -1,6 +1,7 @@
 // BotStaffs CLI core: host adapters, verified download, install, best-effort report.
 import { createHash } from "node:crypto";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -23,16 +24,25 @@ export function resolveSkillsDir(host, home = os.homedir()) {
   }
 }
 
+// System curl instead of node fetch: undici's HTTP/2 stalls on some networks
+// (observed against GitHub), while curl negotiates and retries reliably.
+const execFileAsync = promisify(execFile);
+
+async function httpGet(url, timeoutSec = 60) {
+  const { stdout } = await execFileAsync(
+    "curl",
+    ["-fsSL", "--retry", "2", "--max-time", String(timeoutSec), url],
+    { maxBuffer: 256 * 1024 * 1024, encoding: "buffer" },
+  );
+  return stdout;
+}
+
 export async function fetchIndex(url = DEFAULT_INDEX_URL) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`index fetch failed: ${res.status} ${url}`);
-  return JSON.parse(await res.text());
+  return JSON.parse((await httpGet(url)).toString("utf8"));
 }
 
 export async function downloadVerified(url, expectedSha256, destFile) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`download failed: ${res.status} ${url}`);
-  const buf = Buffer.from(await res.arrayBuffer());
+  const buf = await httpGet(url);
   const sha256 = createHash("sha256").update(buf).digest("hex");
   if (sha256 !== expectedSha256) {
     throw new Error(`sha256 mismatch: expected ${expectedSha256}, got ${sha256}`);
@@ -57,13 +67,13 @@ export function installZip(zipFile, skillsDir, slug, { force = false } = {}) {
 
 export async function reportInstall(entry, host, url = REPORT_URL) {
   try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ slug: entry.slug, version: entry.version, host }),
-      signal: AbortSignal.timeout(3000),
-    });
-    return res.ok;
+    await execFileAsync("curl", [
+      "-fsS", "--max-time", "3", "-X", "POST",
+      "-H", "content-type: application/json",
+      "-d", JSON.stringify({ slug: entry.slug, version: entry.version, host }),
+      url,
+    ], { stdio: "ignore" });
+    return true;
   } catch {
     return false; // best effort: site may be offline; never fail the install
   }
