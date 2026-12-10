@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import MarketGrid from "@/components/MarketGrid";
 import { loadCatalog } from "@/lib/catalog-server";
-import { hireCounts, openDb } from "@/lib/db";
+import { hireCounts, openDb, ratingSummaries } from "@/lib/db";
 
 export const instant = false;
 
@@ -11,8 +11,10 @@ export default async function Home() {
   const bots = loadCatalog();
   const db = openDb();
   let hires: Record<string, number> = {};
+  let ratings: Record<string, { avg: number; count: number }> = {};
   try {
     hires = hireCounts(db);
+    ratings = ratingSummaries(db);
   } finally {
     db.close();
   }
@@ -38,7 +40,7 @@ export default async function Home() {
         </Link>
       </header>
 
-      <MarketGrid bots={bots} hires={hires} />
+      <MarketGrid bots={bots} hires={hires} ratings={ratings} />
 
       <section className="mx-auto mt-20 max-w-6xl px-4">
         <h2 className="text-center text-2xl font-bold text-white">

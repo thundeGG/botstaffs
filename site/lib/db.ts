@@ -35,6 +35,13 @@ export function openDb(file?: string): DatabaseSync {
       ts INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_hires_slug ON hire_events (slug);
+    CREATE TABLE IF NOT EXISTS ratings (
+      slug TEXT NOT NULL,
+      user_login TEXT NOT NULL,
+      stars INTEGER NOT NULL CHECK (stars BETWEEN 1 AND 5),
+      ts INTEGER NOT NULL,
+      PRIMARY KEY (slug, user_login)
+    );
     CREATE TABLE IF NOT EXISTS submissions (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT NOT NULL,
@@ -107,4 +114,34 @@ export function hireCounts(db: DatabaseSync): Record<string, number> {
     .prepare("SELECT slug, COUNT(*) AS n FROM hire_events GROUP BY slug")
     .all() as { slug: string; n: number }[];
   return Object.fromEntries(rows.map((r) => [r.slug, r.n]));
+}
+
+export type RatingSummary = { avg: number; count: number };
+
+// One rating per user per bot; re-rating updates the existing row.
+export function upsertRating(db: DatabaseSync, slug: string, login: string, stars: number): void {
+  db.prepare(
+    "INSERT INTO ratings (slug, user_login, stars, ts) VALUES (?, ?, ?, ?) ON CONFLICT (slug, user_login) DO UPDATE SET stars = excluded.stars, ts = excluded.ts",
+  ).run(slug, login, stars, Date.now());
+}
+
+export function ratingSummary(db: DatabaseSync, slug: string): RatingSummary {
+  const row = db
+    .prepare("SELECT AVG(stars) AS avg, COUNT(*) AS count FROM ratings WHERE slug = ?")
+    .get(slug) as { avg: number | null; count: number };
+  return { avg: row.avg ?? 0, count: row.count };
+}
+
+export function ratingSummaries(db: DatabaseSync): Record<string, RatingSummary> {
+  const rows = db
+    .prepare("SELECT slug, AVG(stars) AS avg, COUNT(*) AS count FROM ratings GROUP BY slug")
+    .all() as { slug: string; avg: number; count: number }[];
+  return Object.fromEntries(rows.map((r) => [r.slug, { avg: r.avg, count: r.count }]));
+}
+
+export function userRating(db: DatabaseSync, slug: string, login: string): number | null {
+  const row = db
+    .prepare("SELECT stars FROM ratings WHERE slug = ? AND user_login = ?")
+    .get(slug, login) as { stars: number } | undefined;
+  return row?.stars ?? null;
 }

@@ -7,9 +7,11 @@ import { CATEGORY_LABELS, type Bot } from "@/lib/catalog";
 export default function MarketGrid({
   bots,
   hires,
+  ratings,
 }: {
   bots: Bot[];
   hires: Record<string, number>;
+  ratings: Record<string, { avg: number; count: number }>;
 }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
@@ -56,7 +58,7 @@ export default function MarketGrid({
       </div>
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((b) => (
-          <BotCard key={b.slug} bot={b} hires={hires[b.slug] ?? 0} />
+          <BotCard key={b.slug} bot={b} hires={hires[b.slug] ?? 0} rating={ratings[b.slug]} />
         ))}
       </div>
       {shown.length === 0 && (

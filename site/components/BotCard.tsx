@@ -2,10 +2,20 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CATEGORY_LABELS, HOST_LABELS, installCommand, type Bot } from "@/lib/catalog";
 
-export default function BotCard({ bot, hires = 0 }: { bot: Bot; hires?: number }) {
+export default function BotCard({
+  bot,
+  hires = 0,
+  rating,
+}: {
+  bot: Bot;
+  hires?: number;
+  rating?: { avg: number; count: number };
+}) {
   const ref = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const [installing, setInstalling] = useState(false);
   const [host, setHost] = useState(bot.hosts[0]);
   const [copied, setCopied] = useState(false);
@@ -52,7 +62,8 @@ export default function BotCard({ bot, hires = 0 }: { bot: Bot; hires?: number }
         ref={ref}
         onMouseMove={tilt}
         onMouseLeave={reset}
-        className="bot-card relative rounded-2xl border border-cyan-500/20 bg-zinc-900/80 p-5 transition-transform duration-150 hover:border-cyan-400/50 hover:shadow-[0_0_28px_rgba(34,211,238,0.15)]"
+        onClick={() => router.push(`/bots/${bot.slug}`)}
+        className="bot-card relative cursor-pointer rounded-2xl border border-cyan-500/20 bg-zinc-900/80 p-5 transition-transform duration-150 hover:border-cyan-400/50 hover:shadow-[0_0_28px_rgba(34,211,238,0.15)]"
       >
         <div className="holo pointer-events-none absolute inset-0 rounded-2xl" />
         <div className="relative">
@@ -79,9 +90,22 @@ export default function BotCard({ bot, hires = 0 }: { bot: Bot; hires?: number }
               </span>
             ))}
           </div>
-          <div className="mt-4 flex items-center gap-3">
+          <div className="mt-4 flex items-center gap-2">
+            <span className="whitespace-nowrap font-mono text-xs text-amber-400">
+              {rating && rating.count > 0 ? (
+                <>
+                  ★{rating.avg.toFixed(1)}{" "}
+                  <span className="text-zinc-600">({rating.count})</span>
+                </>
+              ) : (
+                <span className="text-zinc-600">暂无评分</span>
+              )}
+            </span>
             <button
-              onClick={() => setInstalling(true)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setInstalling(true);
+              }}
               className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
             >
               一键入职 ▾

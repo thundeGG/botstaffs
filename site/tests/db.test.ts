@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hireCount, hireCounts, leaderboard, openDb, recordHire, recordInstall, totalInstalls } from "../lib/db";
+import { hireCount, hireCounts, leaderboard, openDb, ratingSummary, ratingSummaries, recordHire, recordInstall, totalInstalls, upsertRating, userRating } from "../lib/db";
 
 const DAY = 24 * 60 * 60 * 1000;
 const base = { slug: "dr-eggbot", version: "0.1.0", host: "dsh", fingerprint: "fp1" };
@@ -57,6 +57,27 @@ describe("hire clicks", () => {
     expect(recordHire(db, "other", "fp1")).toBe(1);
     expect(hireCount(db, "dr-eggbot")).toBe(2);
     expect(hireCounts(db)).toEqual({ "dr-eggbot": 2, other: 1 });
+    db.close();
+  });
+});
+
+describe("ratings", () => {
+  it("averages stars and lets a user re-rate without double counting", () => {
+    const db = openDb(":memory:");
+    upsertRating(db, "dr-eggbot", "alice", 5);
+    upsertRating(db, "dr-eggbot", "bob", 3);
+    expect(ratingSummary(db, "dr-eggbot")).toEqual({ avg: 4, count: 2 });
+    upsertRating(db, "dr-eggbot", "alice", 1);
+    expect(ratingSummary(db, "dr-eggbot")).toEqual({ avg: 2, count: 2 });
+    expect(userRating(db, "dr-eggbot", "alice")).toBe(1);
+    expect(userRating(db, "dr-eggbot", "nobody")).toBeNull();
+    expect(ratingSummaries(db)).toEqual({ "dr-eggbot": { avg: 2, count: 2 } });
+    db.close();
+  });
+  it("rejects out-of-range stars at the schema level", () => {
+    const db = openDb(":memory:");
+    expect(() => upsertRating(db, "x", "alice", 6)).toThrow();
+    expect(() => upsertRating(db, "x", "alice", 0)).toThrow();
     db.close();
   });
 });

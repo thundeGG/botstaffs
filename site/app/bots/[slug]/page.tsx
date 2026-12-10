@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import Markdown from "react-markdown";
 import InstallPanel from "@/components/InstallPanel";
+import RatingPanel from "@/components/RatingPanel";
 import { CATEGORY_LABELS } from "@/lib/catalog";
 import { loadCatalog } from "@/lib/catalog-server";
 import { loadMcp, loadPersona, loadRoutines, loadSkills, scheduleText } from "@/lib/bot-detail";
@@ -53,6 +54,7 @@ export default async function BotDetail({
               {bot.name.slice(0, 2)}
             </div>
             <InstallPanel bot={bot} />
+            <RatingPanel slug={bot.slug} />
             <div className="rounded-2xl border border-cyan-500/15 bg-zinc-900/70 p-5 text-xs text-zinc-500">
               <p className="font-mono text-cyan-300">档案校验</p>
               <p className="mt-2 break-all font-mono">SHA-256 {bot.sha256}</p>
