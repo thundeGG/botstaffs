@@ -4,7 +4,13 @@ import { useMemo, useState } from "react";
 import BotCard from "./BotCard";
 import { CATEGORY_LABELS, type Bot } from "@/lib/catalog";
 
-export default function MarketGrid({ bots }: { bots: Bot[] }) {
+export default function MarketGrid({
+  bots,
+  hires,
+}: {
+  bots: Bot[];
+  hires: Record<string, number>;
+}) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string | null>(null);
 
@@ -50,7 +56,7 @@ export default function MarketGrid({ bots }: { bots: Bot[] }) {
       </div>
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((b) => (
-          <BotCard key={b.slug} bot={b} />
+          <BotCard key={b.slug} bot={b} hires={hires[b.slug] ?? 0} />
         ))}
       </div>
       {shown.length === 0 && (

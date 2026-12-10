@@ -28,6 +28,13 @@ export function openDb(file?: string): DatabaseSync {
     );
     CREATE INDEX IF NOT EXISTS idx_events_dedupe ON install_events (slug, fingerprint, ts);
     CREATE INDEX IF NOT EXISTS idx_events_valid ON install_events (valid, ts);
+    CREATE TABLE IF NOT EXISTS hire_events (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT NOT NULL,
+      fingerprint TEXT NOT NULL,
+      ts INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_hires_slug ON hire_events (slug);
     CREATE TABLE IF NOT EXISTS submissions (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT NOT NULL,
@@ -75,4 +82,29 @@ export function totalInstalls(db: DatabaseSync, slug: string): number {
     .prepare("SELECT COUNT(*) AS n FROM install_events WHERE valid = 1 AND slug = ?")
     .get(slug) as { n: number };
   return row.n;
+}
+
+// Hire clicks: every copy-command click counts (+1), per owner spec.
+// Raw events kept for audit; fingerprint recorded but not deduped.
+export function recordHire(db: DatabaseSync, slug: string, fingerprint: string): number {
+  db.prepare("INSERT INTO hire_events (slug, fingerprint, ts) VALUES (?, ?, ?)").run(
+    slug,
+    fingerprint,
+    Date.now(),
+  );
+  return hireCount(db, slug);
+}
+
+export function hireCount(db: DatabaseSync, slug: string): number {
+  const row = db.prepare("SELECT COUNT(*) AS n FROM hire_events WHERE slug = ?").get(slug) as {
+    n: number;
+  };
+  return row.n;
+}
+
+export function hireCounts(db: DatabaseSync): Record<string, number> {
+  const rows = db
+    .prepare("SELECT slug, COUNT(*) AS n FROM hire_events GROUP BY slug")
+    .all() as { slug: string; n: number }[];
+  return Object.fromEntries(rows.map((r) => [r.slug, r.n]));
 }

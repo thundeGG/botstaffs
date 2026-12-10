@@ -1,9 +1,21 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import MarketGrid from "@/components/MarketGrid";
 import { loadCatalog } from "@/lib/catalog-server";
+import { hireCounts, openDb } from "@/lib/db";
 
-export default function Home() {
+export const instant = false;
+
+export default async function Home() {
+  await connection();
   const bots = loadCatalog();
+  const db = openDb();
+  let hires: Record<string, number> = {};
+  try {
+    hires = hireCounts(db);
+  } finally {
+    db.close();
+  }
   return (
     <main className="tech-bg flex-1 bg-zinc-950 pb-20">
       <header className="relative mx-auto max-w-6xl px-4 pb-10 pt-16 text-center">
@@ -26,7 +38,7 @@ export default function Home() {
         </Link>
       </header>
 
-      <MarketGrid bots={bots} />
+      <MarketGrid bots={bots} hires={hires} />
 
       <section className="mx-auto mt-20 max-w-6xl px-4">
         <h2 className="text-center text-2xl font-bold text-white">

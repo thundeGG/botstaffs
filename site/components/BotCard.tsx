@@ -4,11 +4,12 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { CATEGORY_LABELS, HOST_LABELS, installCommand, type Bot } from "@/lib/catalog";
 
-export default function BotCard({ bot }: { bot: Bot }) {
+export default function BotCard({ bot, hires = 0 }: { bot: Bot; hires?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [installing, setInstalling] = useState(false);
   const [host, setHost] = useState(bot.hosts[0]);
   const [copied, setCopied] = useState(false);
+  const [count, setCount] = useState(hires);
 
   const tilt = (e: React.MouseEvent) => {
     const el = ref.current;
@@ -32,6 +33,17 @@ export default function BotCard({ bot }: { bot: Bot }) {
     await navigator.clipboard.writeText(installCommand(bot, host));
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
+    setCount((c) => c + 1);
+    fetch("/api/hire", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug: bot.slug }),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok) setCount(d.count);
+      })
+      .catch(() => {});
   };
 
   return (
@@ -67,12 +79,17 @@ export default function BotCard({ bot }: { bot: Bot }) {
               </span>
             ))}
           </div>
-          <button
-            onClick={() => setInstalling(true)}
-            className="mt-4 w-full rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
-          >
-            一键入职 ▾
-          </button>
+          <div className="mt-4 flex items-center gap-3">
+            <button
+              onClick={() => setInstalling(true)}
+              className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
+            >
+              一键入职 ▾
+            </button>
+            <span className="whitespace-nowrap font-mono text-xs text-zinc-500">
+              聘请 <span className="text-cyan-400">{count}</span>
+            </span>
+          </div>
         </div>
       </div>
 

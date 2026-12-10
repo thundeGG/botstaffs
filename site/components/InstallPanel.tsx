@@ -11,6 +11,11 @@ export default function InstallPanel({ bot }: { bot: Bot }) {
     await navigator.clipboard.writeText(installCommand(bot, host));
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
+    fetch("/api/hire", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ slug: bot.slug }),
+    }).catch(() => {});
   };
 
   return (
