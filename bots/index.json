@@ -1,0 +1,40 @@
+{
+  "bots": [
+    {
+      "schemaVersion": 1,
+      "slug": "dr-eggbot",
+      "name": "Dr. Eggbot",
+      "version": "0.1.0",
+      "title": "Designs focused agents, skills and routines",
+      "description": {
+        "zh": "Bot 设计师：问几个偏好问题，就给你造出单一职责、语气统一、边界明确、可验证的高质量 Bot。开发类 Bot 按 pstack poteto-mode 标准打磨，附带两个安静待命的健康检查例程。",
+        "en": "Agent designer: asks a few preference questions, then builds focused, verified agents with one job, one voice and explicit anti-jobs. Coding agents get the pstack poteto-mode bar; two quiet healthcheck routines included."
+      },
+      "category": "multi-bot",
+      "tags": [
+        "agent-design",
+        "openbot",
+        "pstack",
+        "orchestration"
+      ],
+      "author": {
+        "github": "thundeGG"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "tag": "dr-eggbot-v0.1.0",
+      "file": "dr-eggbot-0.1.0.zip",
+      "sha256": "0b2efc805bc24f750855df7b92fdc87ee4b02a7c234ef11ec4e43c28ea2e2dab",
+      "fileCount": 175,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/dr-eggbot-v0.1.0/dr-eggbot-0.1.0.zip"
+    }
+  ]
+}

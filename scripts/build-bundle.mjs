@@ -50,8 +50,18 @@ export function build(botDir, outDir) {
     fs.rmSync(zipPath, { force: true });
     execFileSync("zip", ["-qr", zipPath, "."], { cwd: stage });
     const sha256 = createHash("sha256").update(fs.readFileSync(zipPath)).digest("hex");
-    const entry = { ...manifest, file: `${name}.zip`, sha256, fileCount: files.length };
+    const tag = `${manifest.slug}-v${manifest.version}`;
+    const entry = {
+      ...manifest, tag, file: `${name}.zip`, sha256, fileCount: files.length,
+      url: `https://github.com/thundeGG/botstaffs/releases/download/${tag}/${name}.zip`,
+    };
     fs.writeFileSync(path.join(outDir, "index.json"), `${JSON.stringify({ bots: [entry] }, null, 2)}\n`);
+    const repoIndex = path.join(botDir, "..", "index.json");
+    const prev = fs.existsSync(repoIndex)
+      ? JSON.parse(fs.readFileSync(repoIndex, "utf8")).bots
+      : [];
+    const bots = [...prev.filter((b) => b.slug !== entry.slug), entry];
+    fs.writeFileSync(repoIndex, `${JSON.stringify({ bots }, null, 2)}\n`);
     return { zipPath, sha256, fileCount: files.length };
   } finally {
     fs.rmSync(stage, { recursive: true, force: true });

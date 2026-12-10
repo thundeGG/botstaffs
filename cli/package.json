@@ -1,0 +1,9 @@
+{
+  "name": "botstaffs",
+  "version": "0.1.0",
+  "description": "Install BotStaffs marketplace bots into OpenBot / Orca / DS-Bot (DSH) skill directories",
+  "type": "module",
+  "bin": { "botstaffs": "botstaffs.mjs" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
