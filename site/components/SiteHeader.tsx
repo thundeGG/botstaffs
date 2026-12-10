@@ -32,6 +32,9 @@ export default function SiteHeader() {
           <Link href="/leaderboard" className="text-zinc-400 hover:text-cyan-300">
             排行榜
           </Link>
+          <Link href="/submit" className="text-zinc-400 hover:text-cyan-300">
+            提交 Bot
+          </Link>
           {loaded &&
             (user ? (
               <span className="flex items-center gap-2">

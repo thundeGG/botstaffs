@@ -28,6 +28,16 @@ export function openDb(file?: string): DatabaseSync {
     );
     CREATE INDEX IF NOT EXISTS idx_events_dedupe ON install_events (slug, fingerprint, ts);
     CREATE INDEX IF NOT EXISTS idx_events_valid ON install_events (valid, ts);
+    CREATE TABLE IF NOT EXISTS submissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT NOT NULL,
+      version TEXT NOT NULL,
+      author_login TEXT NOT NULL,
+      sha256 TEXT NOT NULL,
+      file TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      ts INTEGER NOT NULL
+    );
   `);
   return db;
 }
