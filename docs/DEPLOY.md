@@ -1,0 +1,66 @@
+# BotStaff 部署指南（bot.revis.cn）
+
+工作流：**本地开发验证 → push GitHub → 服务器拉取 → 一键部署**。
+
+## 服务器要求
+
+- Linux（腾讯云 175.24.230.176 即可）
+- Node.js **≥ 22.5**（建议 24 LTS；站点用内置 `node:sqlite`，无需编译原生依赖）
+- `unzip`、`git`、`pm2`（`npm i -g pm2`）、nginx
+- 域名 `bot.revis.cn` A 记录已指向服务器（已确认解析生效）
+
+## 首次部署（服务器上执行）
+
+```bash
+# 1. 拉代码
+git clone https://github.com/thundeGG/botstaffs.git
+cd botstaffs
+
+# 2. 配置环境变量
+cp site/.env.example site/.env.local
+# 编辑 site/.env.local：
+#   GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET  ← GitHub OAuth App
+#   AUTH_SECRET                              ← openssl rand -hex 32
+
+# 3. 一键部署
+bash scripts/deploy.sh
+
+# 4. nginx 反代 + TLS
+sudo cp docs/nginx-botstaff.conf /etc/nginx/conf.d/botstaff.conf
+sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d bot.revis.cn   # 自动 HTTPS
+```
+
+### GitHub OAuth App（登录必需）
+
+github.com/settings/developers → New OAuth App：
+- Homepage URL: `https://bot.revis.cn`
+- Authorization callback URL: `https://bot.revis.cn/api/auth/callback`
+
+把 Client ID / Secret 填进 `site/.env.local`。
+
+## 日常更新（本地 push 之后，服务器上执行）
+
+```bash
+cd botstaffs && bash scripts/deploy.sh
+```
+
+脚本做：`git pull --ff-only` → 环境检查 → `npm ci` → 构建 → pm2 重启。
+
+## 数据与备份
+
+- SQLite 库与上传包在 `site/data/`（已 gitignore，**拉取更新不会覆盖**）
+- 备份：`tar czf botstaff-data-$(date +%F).tar.gz site/data`
+- 表：install_events（去重安装）、hire_events（聘请点击）、ratings（评分）、submissions（待审核上传）
+
+## 待审核上传的发布
+
+`/submit` 上传的包落在 `site/data/uploads/`，状态 pending。
+审核发布脚本（pending → GitHub Release + 索引）在后续切片提供。
+
+## 排障
+
+- `pm2 logs botstaff` 看运行日志
+- 登录 503 → `.env.local` 缺 GITHUB_CLIENT_ID
+- 评分/上传 401 → 未登录或 AUTH_SECRET 变更导致旧会话失效
+- 安装统计指纹依赖 nginx 传 `X-Forwarded-For`（配置已含）
