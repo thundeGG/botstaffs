@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BotStaffs — Bot 市场：一键安装到 OpenBot / Orca / DS-Bot",
-  description: "探索、搜索并一键安装社区 Bot。真实安装统计与排行榜。",
+  title: "BotStaff — Bot 员工市场：一键入职到 OpenBot / Orca / DS-Bot",
+  description: "像招聘一样挑选你的 AI 员工。真实入职统计与员工排行榜。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

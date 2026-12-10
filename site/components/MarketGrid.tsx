@@ -28,13 +28,13 @@ export default function MarketGrid({ bots }: { bots: Bot[] }) {
       <input
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="搜索 Bot：名字、用途、标签…"
-        className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-white placeholder-zinc-500 outline-none focus:border-indigo-500"
+        placeholder="搜索 Bot 员工：名字、岗位、技能…"
+        className="w-full rounded-xl border border-cyan-500/25 bg-zinc-900/80 px-4 py-3 text-white placeholder-zinc-500 outline-none focus:border-cyan-400 focus:shadow-[0_0_16px_rgba(34,211,238,0.2)]"
       />
       <div className="mt-4 flex flex-wrap gap-2">
         <button
           onClick={() => setCat(null)}
-          className={`rounded-full px-3 py-1 text-sm ${!cat ? "bg-indigo-600 text-white" : "bg-zinc-800 text-zinc-400"}`}
+          className={`rounded-full px-3 py-1 font-mono text-sm ${!cat ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400 hover:text-cyan-300"}`}
         >
           全部
         </button>
@@ -42,7 +42,7 @@ export default function MarketGrid({ bots }: { bots: Bot[] }) {
           <button
             key={c}
             onClick={() => setCat(c === cat ? null : c)}
-            className={`rounded-full px-3 py-1 text-sm ${cat === c ? "bg-indigo-600 text-white" : "bg-zinc-800 text-zinc-400"}`}
+            className={`rounded-full px-3 py-1 font-mono text-sm ${cat === c ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400 hover:text-cyan-300"}`}
           >
             {CATEGORY_LABELS[c] ?? c}
           </button>
@@ -54,7 +54,7 @@ export default function MarketGrid({ bots }: { bots: Bot[] }) {
         ))}
       </div>
       {shown.length === 0 && (
-        <p className="mt-10 text-center text-zinc-500">没有匹配的 Bot</p>
+        <p className="mt-10 text-center text-zinc-500">没有匹配的 Bot 员工</p>
       )}
     </section>
   );

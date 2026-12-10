@@ -39,18 +39,18 @@ export default function BotCard({ bot }: { bot: Bot }) {
         ref={ref}
         onMouseMove={tilt}
         onMouseLeave={reset}
-        className="bot-card relative rounded-2xl border border-zinc-700 bg-zinc-900 p-5 transition-transform duration-150"
+        className="bot-card relative rounded-2xl border border-cyan-500/20 bg-zinc-900/80 p-5 transition-transform duration-150 hover:border-cyan-400/50 hover:shadow-[0_0_28px_rgba(34,211,238,0.15)]"
       >
         <div className="holo pointer-events-none absolute inset-0 rounded-2xl" />
         <div className="relative">
-          <div className="mb-3 flex h-28 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-fuchsia-600 to-amber-500 text-4xl font-black text-white/90">
+          <div className="mb-3 flex h-28 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 via-violet-600 to-fuchsia-600 text-4xl font-black text-white/90">
             {bot.name.slice(0, 2)}
           </div>
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-bold text-white">{bot.name}</h3>
-            <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-xs text-amber-400">⭐ 精选</span>
+            <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 text-xs text-cyan-300">⭐ 明星员工</span>
           </div>
-          <p className="mt-0.5 text-xs text-indigo-400">
+          <p className="mt-0.5 font-mono text-xs text-violet-400">
             {CATEGORY_LABELS[bot.category] ?? bot.category}
           </p>
           <p className="mt-2 line-clamp-3 text-sm text-zinc-400">{bot.description.zh}</p>
@@ -64,9 +64,9 @@ export default function BotCard({ bot }: { bot: Bot }) {
           </div>
           <button
             onClick={() => setInstalling(true)}
-            className="mt-4 w-full rounded-lg bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+            className="mt-4 w-full rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
           >
-            一键安装 ▾
+            一键入职 ▾
           </button>
         </div>
       </div>
@@ -80,14 +80,14 @@ export default function BotCard({ bot }: { bot: Bot }) {
             className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <h4 className="text-lg font-bold text-white">安装 {bot.name}</h4>
+            <h4 className="text-lg font-bold text-white">{bot.name} 入职</h4>
             <div className="mt-3 flex gap-2">
               {bot.hosts.map((h) => (
                 <button
                   key={h}
                   onClick={() => setHost(h)}
                   className={`rounded-lg px-3 py-1.5 text-sm ${
-                    host === h ? "bg-indigo-600 text-white" : "bg-zinc-800 text-zinc-400"
+                    host === h ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400"
                   }`}
                 >
                   {HOST_LABELS[h] ?? h}
@@ -101,7 +101,7 @@ export default function BotCard({ bot }: { bot: Bot }) {
             <div className="mt-4 flex gap-2">
               <button
                 onClick={copy}
-                className="flex-1 rounded-lg bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+                className="flex-1 rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-white hover:from-cyan-500 hover:to-violet-500"
               >
                 {copied ? "已复制 ✓" : "复制命令"}
               </button>

@@ -47,6 +47,26 @@ body {
   opacity: 1;
 }
 
+.tech-bg {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(34, 211, 238, 0.12), transparent),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(139, 92, 246, 0.1), transparent);
+}
+
+.brand-gradient {
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6, #e879f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bot-card {
     transform: none !important;

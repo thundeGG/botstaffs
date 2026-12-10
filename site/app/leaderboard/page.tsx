@@ -39,20 +39,20 @@ export default async function Leaderboard({
   return (
     <main className="flex-1 bg-zinc-950 pb-20">
       <div className="mx-auto max-w-4xl px-4 pt-12">
-        <Link href="/" className="text-sm text-indigo-400 hover:underline">
+        <Link href="/" className="font-mono text-sm text-cyan-400 hover:underline">
           ← 返回市场
         </Link>
-        <h1 className="mt-4 text-3xl font-black text-white">安装排行榜</h1>
+        <h1 className="mt-4 text-3xl font-black text-white">员工排行榜</h1>
         <p className="mt-2 text-sm text-zinc-500">
-          口径：去重后的真实安装事件（同设备同 Bot 24 小时计 1 次）。
+          口径：去重后的真实入职事件（同设备同 Bot 24 小时计 1 次）。
         </p>
         <div className="mt-6 flex gap-2">
           {(Object.keys(PERIODS) as Period[]).map((p) => (
             <Link
               key={p}
               href={`/leaderboard?period=${p}`}
-              className={`rounded-full px-4 py-1.5 text-sm ${
-                period === p ? "bg-indigo-600 text-white" : "bg-zinc-800 text-zinc-400"
+              className={`rounded-full px-4 py-1.5 font-mono text-sm ${
+                period === p ? "bg-cyan-600 text-white" : "bg-zinc-800 text-zinc-400"
               }`}
             >
               {PERIODS[p].label}
@@ -66,7 +66,7 @@ export default async function Leaderboard({
               <th className="py-2 pr-4">Bot</th>
               <th className="py-2 pr-4">分类</th>
               <th className="py-2 pr-4">作者</th>
-              <th className="py-2 text-right">安装数</th>
+              <th className="py-2 text-right">入职数</th>
             </tr>
           </thead>
           <tbody>
@@ -80,14 +80,14 @@ export default async function Leaderboard({
                     {bot ? (CATEGORY_LABELS[bot.category] ?? bot.category) : "—"}
                   </td>
                   <td className="py-3 pr-4 text-zinc-400">{bot?.author.github ?? "—"}</td>
-                  <td className="py-3 text-right font-bold text-indigo-400">{r.installs}</td>
+                  <td className="py-3 text-right font-bold text-cyan-400">{r.installs}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
         {rows.length === 0 && (
-          <p className="mt-10 text-center text-zinc-500">这个时间段还没有安装记录</p>
+          <p className="mt-10 text-center text-zinc-500">这个时间段还没有入职记录</p>
         )}
       </div>
     </main>
