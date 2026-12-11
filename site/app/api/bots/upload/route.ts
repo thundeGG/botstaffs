@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { currentSession } from "@/lib/auth-cookies";
 import { checkEntryNames, validateBundle } from "@/lib/bundle-validate";
+import { normalizeBundle } from "@/lib/bundle-normalize";
 import { openDb } from "@/lib/db";
 
 const execFileAsync = promisify(execFile);
@@ -35,12 +36,28 @@ export async function POST(request: Request) {
     fs.mkdirSync(extract);
     await execFileAsync("unzip", ["-q", zip, "-d", extract]);
 
+    const report = normalizeBundle(extract);
     const result = validateBundle(extract);
     if (!result.ok) return Response.json({ ok: false, error: result.error }, { status: 400 });
     const manifest = { ...result.manifest, author: { github: session.login } };
     fs.writeFileSync(path.join(extract, "bot.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
-    const sha256 = createHash("sha256").update(fs.readFileSync(zip)).digest("hex");
+    // Repack the curated tree: the published package must never contain the
+    // raw snapshot's junk or private files.
+    const epoch = new Date("2020-01-01T00:00:00Z");
+    const stamp = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const p = path.join(d, e.name);
+        if (e.isDirectory()) stamp(p);
+        fs.utimesSync(p, epoch, epoch);
+      }
+      fs.utimesSync(d, epoch, epoch);
+    };
+    stamp(extract);
+    const cleanZip = path.join(tmp, "clean.zip");
+    await execFileAsync("zip", ["-qrX", cleanZip, "."], { cwd: extract });
+
+    const sha256 = createHash("sha256").update(fs.readFileSync(cleanZip)).digest("hex");
     const db = openDb();
     try {
       const dup = db
@@ -52,11 +69,17 @@ export async function POST(request: Request) {
       const uploads = path.join(process.cwd(), "data", "uploads");
       fs.mkdirSync(uploads, { recursive: true });
       const dest = path.join(uploads, `${manifest.slug}-${manifest.version}.zip`);
-      fs.copyFileSync(zip, dest);
+      fs.copyFileSync(cleanZip, dest);
       db.prepare(
         "INSERT INTO submissions (slug, version, author_login, sha256, file, status, ts) VALUES (?, ?, ?, ?, ?, 'pending', ?)",
       ).run(manifest.slug, manifest.version, session.login, sha256, dest, Date.now());
-      return Response.json({ ok: true, slug: manifest.slug, version: manifest.version, status: "pending" });
+      return Response.json({
+        ok: true,
+        slug: manifest.slug,
+        version: manifest.version,
+        status: "pending",
+        normalized: report,
+      });
     } finally {
       db.close();
     }
