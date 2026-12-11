@@ -66,6 +66,9 @@ if (isMain && a === "--list") {
     fs.writeFileSync(indexFile, `${JSON.stringify({ bots: mergeIndex(bots, entry) }, null, 2)}\n`);
     execFileSync("git", ["add", "bots/index.json"], { cwd: root });
     execFileSync("git", ["commit", "-m", `Publish ${a} v${b} to marketplace`], { cwd: root });
+    // Converge with remote first (API pushes / other sessions leave twins);
+    // --autostash protects any unrelated work-in-progress in the checkout.
+    execFileSync("git", ["pull", "--rebase", "--autostash", "origin", "main"], { cwd: root, stdio: "inherit" });
     execFileSync("git", ["push"], { cwd: root, stdio: "inherit" });
 
     db.prepare("UPDATE submissions SET status = 'published' WHERE id = ?").run(row.id);
