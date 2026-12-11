@@ -368,6 +368,43 @@
       "sha256": "7e440b45d10af83d78c61826c0240b15be63dff43e632985d2ab98fb3b06c1a8",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-chief-of-staff-v0.1.0/grok-chief-of-staff-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-dr-eggbot",
+      "name": "dr eggbot",
+      "version": "0.1.0",
+      "title": "Designs high-quality Grok Bots. Asks a few preference questions, then creates th",
+      "description": {
+        "zh": "设计高质量 Grok Bot：先问几个偏好问题再创建。开发类 Bot 按 poteto-mode 标准（单一职责、去冗余、可验证），非开发类同样紧凑。",
+        "en": "Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job,…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/_jOdbfkB16zxu7MRcmReE",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-dr-eggbot-v0.1.0",
+      "file": "grok-dr-eggbot-0.1.0.zip",
+      "sha256": "a544ba9d07b92b0a192ba19b307f2f3921e1848effcbd8accad91700fa23f263",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-dr-eggbot-v0.1.0/grok-dr-eggbot-0.1.0.zip"
     }
   ]
 }
