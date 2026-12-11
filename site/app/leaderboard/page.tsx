@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { loadCatalog } from "@/lib/catalog-server";
 import { CATEGORY_LABELS } from "@/lib/catalog";
 import { leaderboard, openDb, totalInstalls } from "@/lib/db";
+import { fillBoard } from "@/lib/leaderboard-fill";
 
 const PERIODS = {
   week: { label: "周榜", days: 7 },
@@ -37,6 +38,7 @@ export default async function Leaderboard({
     if (period === "all") {
       rows = rows.map((r) => ({ slug: r.slug, installs: totalInstalls(db, r.slug) }));
     }
+    rows = fillBoard(rows, bots.map((b) => b.slug), TOP_N);
   } finally {
     db.close();
   }
@@ -49,7 +51,8 @@ export default async function Leaderboard({
         </Link>
         <h1 className="mt-4 text-3xl font-black text-white">员工排行榜</h1>
         <p className="mt-2 text-sm text-zinc-500">
-          口径：去重后的真实入职事件（同设备同 Bot 24 小时计 1 次）；每个榜单显示前 {TOP_N} 名。
+          口径：去重后的真实入职事件（同设备同 Bot 24 小时计 1 次）；每个榜单显示前 {TOP_N} 名，
+          不足时列出全部已发布 Bot（入职数 0，置灰显示）。
         </p>
         <div className="mt-6 flex gap-2">
           {(Object.keys(PERIODS) as Period[]).map((p) => (
@@ -78,7 +81,10 @@ export default async function Leaderboard({
             {rows.map((r, i) => {
               const bot = bySlug.get(r.slug);
               return (
-                <tr key={r.slug} className="border-b border-zinc-700 text-sm">
+                <tr
+                  key={r.slug}
+                  className={`border-b border-zinc-700 text-sm ${r.installs ? "" : "opacity-50"}`}
+                >
                   <td className="py-3 pr-4 font-bold text-zinc-500">{i + 1}</td>
                   <td className="py-3 pr-4 font-semibold text-white">{bot?.name ?? r.slug}</td>
                   <td className="py-3 pr-4 text-zinc-400">
