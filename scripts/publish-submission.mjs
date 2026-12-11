@@ -65,11 +65,28 @@ if (isMain && a === "--list") {
     const { bots } = JSON.parse(fs.readFileSync(indexFile, "utf8"));
     fs.writeFileSync(indexFile, `${JSON.stringify({ bots: mergeIndex(bots, entry) }, null, 2)}\n`);
     execFileSync("git", ["add", "bots/index.json"], { cwd: root });
-    execFileSync("git", ["commit", "-m", `Publish ${a} v${b} to marketplace`], { cwd: root });
+    try {
+      execFileSync("git", ["commit", "-m", `Publish ${a} v${b} to marketplace`], { cwd: root });
+    } catch {
+      // index already carries this version (e.g. a prior failed push was
+      // carried by another commit): nothing to commit is fine
+      console.log("索引已含该版本，跳过提交");
+    }
     // Converge with remote first (API pushes / other sessions leave twins);
     // --autostash protects any unrelated work-in-progress in the checkout.
-    execFileSync("git", ["pull", "--rebase", "--autostash", "origin", "main"], { cwd: root, stdio: "inherit" });
-    execFileSync("git", ["push"], { cwd: root, stdio: "inherit" });
+    // Retry the pull+push pair: a concurrent push between pull and push
+    // invalidates the ref lock expectation ("cannot lock ref ... expected").
+    let pushed = false;
+    for (let attempt = 1; attempt <= 3 && !pushed; attempt++) {
+      execFileSync("git", ["pull", "--rebase", "--autostash", "origin", "main"], { cwd: root, stdio: "inherit" });
+      try {
+        execFileSync("git", ["push"], { cwd: root, stdio: "inherit" });
+        pushed = true;
+      } catch (e) {
+        if (attempt === 3) throw e;
+        console.log(`push 被并发更新拒绝，第 ${attempt + 1} 次重试…`);
+      }
+    }
 
     db.prepare("UPDATE submissions SET status = 'published' WHERE id = ?").run(row.id);
     console.log(`✅ ${a}@${b} 已发布并上架（索引已推送）`);
