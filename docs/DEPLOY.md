@@ -47,6 +47,49 @@ cd botstaffs && bash scripts/deploy.sh
 
 脚本做：`git pull --ff-only` → 环境检查 → `npm ci` → 构建 → pm2 重启。
 
+## 自动部署（GitHub push 通知，不轮询）
+
+用 GitHub Webhook 触发：push（含 PR 合并）到 `main` 后，GitHub 立即请求服务器上的
+`/api/deploy-webhook`，服务器校验签名后在后台执行 `scripts/auto-deploy.sh`
+（拉取 → 构建 → pm2 重启）。
+
+一次性配置：
+
+1. 服务器上生成 secret，写入 `site/.env.local` 并重启：
+
+   ```bash
+   cd botstaffs/site
+   SECRET=$(openssl rand -hex 32)
+   printf '\nDEPLOY_WEBHOOK_SECRET=%s\n' "$SECRET" >> .env.local
+   echo "$SECRET"
+   pm2 restart botstaff
+   ```
+
+2. GitHub 仓库 → Settings → Webhooks → Add webhook：
+   - Payload URL: `https://bot.revis.cn:8443/api/deploy-webhook`
+   - Content type: `application/json`
+   - Secret: 第 1 步打印的值
+   - SSL verification: Enable
+   - Which events: **Just the push event**
+
+3. 验证：在 GitHub webhook 的 Recent Deliveries 里 Redeliver 一次，或直接 push 一个提交。
+   - GitHub 应显示 `202`
+   - 服务器日志：`tail -f site/data/auto-deploy.log`
+   - 已部署版本：`cat site/data/deployed-rev`
+
+说明：
+
+- 只处理 `refs/heads/main` 的 push；其他分支和事件返回 202 并忽略。
+- 签名校验 `X-Hub-Signature-256`（HMAC-SHA256 + `DEPLOY_WEBHOOK_SECRET`）。
+- 部署进程以 detached 方式运行，Webhook 立即返回，pm2 重启不会中断部署进程。
+- 同一版本部署成功后记录在 `site/data/deployed-rev`，GitHub 重复投递不会重复构建。
+- 首次必须先手动 `bash scripts/deploy.sh`，把包含 webhook 路由的版本部署上去。
+- 部署失败会记录 `site/data/auto-deploy-attempt`，30 分钟内不重试；日志见 `auto-deploy.log`。
+- 服务器需要能访问 GitHub 和 npm registry。如果 GitHub 投递失败，可在
+  Recent Deliveries 里 Redeliver。
+- 自动部署会在后台重建并重启 pm2，管理端「发布上架」触发的重建可能与当前请求重叠，
+  请求偶发中断属正常，刷新页面即可。
+
 ## 数据与备份
 
 - SQLite 库与上传包在 `site/data/`（已 gitignore，**拉取更新不会覆盖**）

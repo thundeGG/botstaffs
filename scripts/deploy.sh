@@ -27,4 +27,8 @@ echo "==> 重启服务（数据在 site/data/，不随代码更新丢失）"
 pm2 startOrRestart ecosystem.config.cjs
 pm2 save
 
-echo "==> 完成 https://bot.revis.cn（nginx 反代 127.0.0.1:3000）"
+# 记录已成功部署的版本，供 scripts/auto-deploy.sh 判断是否需要再次部署
+mkdir -p data
+git rev-parse HEAD > data/deployed-rev
+
+echo "==> 完成 https://bot.revis.cn（Caddy/nginx 反代 127.0.0.1:3000）"
