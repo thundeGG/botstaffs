@@ -220,6 +220,43 @@
       "sha256": "9638934549f56c262f62f2ff510d004f23b576d813daef5c5ed168ab6b823109",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-enablement-fulfillment-specialist-v0.1.0/grok-enablement-fulfillment-specialist-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-account-manager",
+      "name": "Account Manager",
+      "version": "0.1.0",
+      "title": "Keep every key account warm without rebuilding context each time. Preps every ca",
+      "description": {
+        "zh": "Keep every key account warm without rebuilding context each time. Preps every call from transcripts, notes, CRM, and Slack, drafts follow-ups, and keeps next steps current.",
+        "en": "Keep every key account warm without rebuilding context each time. Preps every call from transcripts, notes, CRM, and Slack, drafts follow-ups, and keeps next steps current."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sd4333bc337078a9752ac",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-account-manager-v0.1.0",
+      "file": "grok-account-manager-0.1.0.zip",
+      "sha256": "79f97b0d3162029abf46dbb3667a5fa5a9c9a3da8249aa2f2f02770fdb0f1bec",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-account-manager-v0.1.0/grok-account-manager-0.1.0.zip"
     }
   ]
 }
