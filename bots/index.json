@@ -146,6 +146,43 @@
       "sha256": "6692ba42db51c749e3ac1cab08a2e262fad2c740ad7fde22be9f70099388b099",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-linkedin-campaign-manager-v0.1.0/grok-linkedin-campaign-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-security-questionnaire-filler",
+      "name": "Security Questionnaire Filler",
+      "version": "0.1.0",
+      "title": "Speed through vendor security portals. Logs into the questionnaire site, pulls a",
+      "description": {
+        "zh": "快速过供应商安全问卷：登门户、从信任中心和历史标书取答案，逐项填好草稿，提交留给你。",
+        "en": "Speed through vendor security portals. Logs into the questionnaire site, pulls answers from your trust center and past RFPs, drafts every field, and parks the submit for you."
+      },
+      "category": "ops",
+      "tags": [
+        "grok-official",
+        "ops"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://www.awsomebot.com/en/bot/security-questionnaire-filler",
+      "shareUrl": "https://x.ai/bot/s1bde25ba45eca88ff276",
+      "personaKind": "official-brief + community-prompt",
+      "tag": "grok-security-questionnaire-filler-v0.1.0",
+      "file": "grok-security-questionnaire-filler-0.1.0.zip",
+      "sha256": "6bdf64bd0807016dba54ef7fc4fd05d8135bfaeed407fc0c3c3cdf36e45b47ce",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-security-questionnaire-filler-v0.1.0/grok-security-questionnaire-filler-0.1.0.zip"
     }
   ]
 }
