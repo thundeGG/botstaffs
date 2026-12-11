@@ -65,6 +65,9 @@ node scripts/publish-submission.mjs <slug> <version> # 审核通过后发布
 脚本做：sha256 复核 → 建 GitHub Release → 更新 bots/index.json 并 push → 标记 published。
 发布后市场首页/详情/安装命令即刻生效（索引随 git pull 到位）。
 
+**网页审核台**：管理员（默认 thundeGG，可用环境变量 `ADMIN_LOGINS` 逗号分隔多人）登录后访问 `/admin`，
+待审列表一键「发布上架 / 驳回」，后台调用同一发布脚本（服务器需 gh 已登录 + git push 权限）。
+
 ## 排障
 
 - `pm2 logs botstaff` 看运行日志

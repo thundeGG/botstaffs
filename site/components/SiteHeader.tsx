@@ -8,12 +8,16 @@ type User = { login: string; avatar: string } | null;
 
 export default function SiteHeader() {
   const [user, setUser] = useState<User>(null);
+  const [admin, setAdmin] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     fetch("/api/auth/me")
       .then((r) => r.json())
-      .then((d) => setUser(d.user))
+      .then((d) => {
+        setUser(d.user);
+        setAdmin(Boolean(d.admin));
+      })
       .catch(() => setUser(null))
       .finally(() => setLoaded(true));
   }, []);
@@ -37,6 +41,11 @@ export default function SiteHeader() {
           <Link href="/submit" className="text-zinc-400 hover:text-cyan-300">
             提交 Bot
           </Link>
+          {admin && (
+            <Link href="/admin" className="text-amber-400 hover:text-amber-300">
+              审核台
+            </Link>
+          )}
           {loaded &&
             (user ? (
               <span className="flex items-center gap-2">
