@@ -186,43 +186,6 @@
     },
     {
       "schemaVersion": 1,
-      "slug": "grok-enablement-fulfillment-specialist",
-      "name": "Enablement Fulfillment Specialist",
-      "version": "0.1.0",
-      "title": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-p",
-      "description": {
-        "zh": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-pagers, uploads to Drive, and drafts the reply with links.",
-        "en": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-pagers, uploads to Drive, and drafts the reply with links."
-      },
-      "category": "assistant",
-      "tags": [
-        "grok-official",
-        "assistant"
-      ],
-      "author": {
-        "github": "xAI-official"
-      },
-      "hosts": [
-        "openbot",
-        "dsh",
-        "orca",
-        "generic"
-      ],
-      "persona": "SKILL.md",
-      "skillsDir": "skills",
-      "routinesDir": "routines",
-      "card": null,
-      "source": "https://botshelf.dev/official/",
-      "shareUrl": "https://x.ai/bot/s0dfd5486dc759d409d69",
-      "personaKind": "official-summary (auto)",
-      "tag": "grok-enablement-fulfillment-specialist-v0.1.0",
-      "file": "grok-enablement-fulfillment-specialist-0.1.0.zip",
-      "sha256": "9638934549f56c262f62f2ff510d004f23b576d813daef5c5ed168ab6b823109",
-      "fileCount": 2,
-      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-enablement-fulfillment-specialist-v0.1.0/grok-enablement-fulfillment-specialist-0.1.0.zip"
-    },
-    {
-      "schemaVersion": 1,
       "slug": "grok-account-manager",
       "name": "Account Manager",
       "version": "0.1.0",
@@ -294,6 +257,43 @@
       "sha256": "99a1a2752515791016f8303616741ee0e0879156a1c1b2c79e3f2dcca0974375",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-account-health-v0.1.0/grok-account-health-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-enablement-fulfillment-specialist",
+      "name": "Enablement Fulfillment Specialist",
+      "version": "0.1.0",
+      "title": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-p",
+      "description": {
+        "zh": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-pagers, uploads to Drive, and drafts the reply with links.",
+        "en": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-pagers, uploads to Drive, and drafts the reply with links."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s0dfd5486dc759d409d69",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-enablement-fulfillment-specialist-v0.1.0",
+      "file": "grok-enablement-fulfillment-specialist-0.1.0.zip",
+      "sha256": "9638934549f56c262f62f2ff510d004f23b576d813daef5c5ed168ab6b823109",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-enablement-fulfillment-specialist-v0.1.0/grok-enablement-fulfillment-specialist-0.1.0.zip"
     }
   ]
 }
