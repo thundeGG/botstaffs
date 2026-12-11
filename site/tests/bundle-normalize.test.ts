@@ -46,7 +46,8 @@ describe("normalizeBundle", () => {
     const m = JSON.parse(fs.readFileSync(path.join(dir, "bot.json"), "utf8"));
     expect(m.slug).toBe("pony");
     expect(m.version).toBe("0.1.0");
-    expect(m.description).toEqual({ zh: "You are Pony, a lazy senior developer.", en: "You are Pony, a lazy senior developer." });
+    expect(m.description.en).toBe("You are Pony, a lazy senior developer.");
+    expect(m.description.zh).toContain("懒惰资深开发");
     expect(m.hosts).toEqual(["openbot", "dsh", "orca", "generic"]);
     expect(m.harnessIds).toBeUndefined();
     expect(m.memoryPath).toBeUndefined();

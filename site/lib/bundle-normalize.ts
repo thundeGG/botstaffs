@@ -14,6 +14,9 @@ const PRIVATE_MANIFEST_KEYS = [
   "memoryPath", "model", "reasoningEffort", "section", "source",
 ];
 const HOSTS = ["openbot", "dsh", "orca", "generic"];
+const ZH_DICT: Record<string, string> = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "..", "scripts", "description-zh.json"), "utf8"),
+);
 
 const slugify = (name: string) =>
   name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "bot";
@@ -70,7 +73,7 @@ export function normalizeBundle(dir: string): NormalizeReport {
   if (typeof m.version !== "string" || !/^\d+\.\d+\.\d+$/.test(m.version)) m.version = "0.1.0";
   if (typeof m.title !== "string") m.title = m.name;
   const d = m.description;
-  if (typeof d === "string") m.description = { zh: d, en: d };
+  if (typeof d === "string") m.description = { zh: ZH_DICT[m.slug as string] ?? d, en: d };
   else if (d && typeof d === "object") {
     const obj = d as { zh?: string; en?: string };
     m.description = { zh: obj.zh || obj.en || "", en: obj.en || obj.zh || "" };
