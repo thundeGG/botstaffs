@@ -109,6 +109,43 @@
       "sha256": "8d222186e94a1112fa8cd3e3423b840259060c3115ed4054603527dffcf48334",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-travel-coordinator-v0.1.0/grok-travel-coordinator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-linkedin-campaign-manager",
+      "name": "LinkedIn Campaign Manager",
+      "version": "0.1.0",
+      "title": "Own lead-gen funnel consistency across ads, forms, follow-up, and UTMs. Drafts c",
+      "description": {
+        "zh": "把广告、表单、跟进、UTM 串成一致的获客漏斗，投放先出草稿等你批。",
+        "en": "Own lead-gen funnel consistency across ads, forms, follow-up, and UTMs. Drafts campaigns for approval and keeps every offer and handoff clean."
+      },
+      "category": "sales",
+      "tags": [
+        "grok-official",
+        "sales"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botskillhub.com/bot/linkedin-campaign-manager",
+      "shareUrl": "https://x.ai/bot/s4d10d16bdbe2391aa753",
+      "personaKind": "official-brief + community-prompt",
+      "tag": "grok-linkedin-campaign-manager-v0.1.0",
+      "file": "grok-linkedin-campaign-manager-0.1.0.zip",
+      "sha256": "6692ba42db51c749e3ac1cab08a2e262fad2c740ad7fde22be9f70099388b099",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-linkedin-campaign-manager-v0.1.0/grok-linkedin-campaign-manager-0.1.0.zip"
     }
   ]
 }
