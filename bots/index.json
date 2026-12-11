@@ -331,6 +331,43 @@
       "sha256": "e6a756c97b23fb4ef615215c0d8e4b7cae30e8d9a3f07cf5cb2bc9577f02f5c8",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-executive-assistant-v0.1.0/grok-executive-assistant-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-chief-of-staff",
+      "name": "Chief of Staff",
+      "version": "0.1.0",
+      "title": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and de",
+      "description": {
+        "zh": "你的全天候幕僚：扫 Slack、邮件、日历与会议笔记，给出简明汇报——有什么新事、哪些对应你的优先项，每条带来源、为何重要、该做什么。",
+        "en": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what's new and what maps to your priorities, each with a clear source, why it matters, and what to do."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sc0a0ec3ce9c675824106",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-chief-of-staff-v0.1.0",
+      "file": "grok-chief-of-staff-0.1.0.zip",
+      "sha256": "7e440b45d10af83d78c61826c0240b15be63dff43e632985d2ab98fb3b06c1a8",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-chief-of-staff-v0.1.0/grok-chief-of-staff-0.1.0.zip"
     }
   ]
 }
