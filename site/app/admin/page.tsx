@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import AdminAccounts from "@/components/AdminAccounts";
 
 type Submission = {
   id: number;
@@ -12,7 +14,7 @@ type Submission = {
   ts: number;
 };
 
-type Me = { user: { login: string } | null; admin: boolean };
+type Me = { user: { login: string } | null; admin: boolean; superAdmin?: boolean };
 
 export default function AdminPage() {
   const [me, setMe] = useState<Me | null>(null);
@@ -146,12 +148,24 @@ export default function AdminPage() {
   return (
     <main className="tech-bg flex-1 bg-zinc-950 pb-20">
       <div className="mx-auto max-w-4xl px-4 pt-12">
-        <h1 className="text-3xl font-black text-white">
-          Bot <span className="brand-gradient">审核台</span>
-        </h1>
-        <p className="mt-2 text-sm text-zinc-500">
-          发布 = sha256 复核 → GitHub Release → 市场索引推送 → 即刻上架。
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-black text-white">
+              Bot <span className="brand-gradient">审核台</span>
+            </h1>
+            <p className="mt-2 text-sm text-zinc-500">
+              发布 = sha256 复核 → GitHub Release → 市场索引推送 → 即刻上架。
+            </p>
+          </div>
+          {me.superAdmin && (
+            <Link
+              href="/admin/users"
+              className="rounded-lg border border-cyan-500/40 px-4 py-2 font-mono text-sm text-cyan-300 hover:bg-cyan-500/10"
+            >
+              管理员名单 →
+            </Link>
+          )}
+        </div>
 
         <h2 className="mt-8 font-mono text-sm text-cyan-300">待审核 · {pending.length}</h2>
         {pending.length === 0 && <p className="mt-3 text-sm text-zinc-600">没有待审提交</p>}
@@ -217,6 +231,8 @@ export default function AdminPage() {
             </table>
           </>
         )}
+
+        <AdminAccounts />
       </div>
     </main>
   );
