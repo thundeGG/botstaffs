@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import AdminAccounts from "@/components/AdminAccounts";
+import AdminPublished from "@/components/AdminPublished";
 
 type Submission = {
   id: number;
@@ -233,6 +234,7 @@ export default function AdminPage() {
         )}
 
         <AdminAccounts />
+        <AdminPublished />
       </div>
     </main>
   );
