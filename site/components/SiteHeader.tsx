@@ -6,6 +6,8 @@ import ThemeToggle from "./ThemeToggle";
 
 type User = { login: string; avatar: string } | null;
 
+const CREATE_BOT_URL = "https://github.com/thundeGG/create-bot-anything";
+
 export default function SiteHeader() {
   const [user, setUser] = useState<User>(null);
   const [admin, setAdmin] = useState(false);
@@ -66,6 +68,14 @@ export default function SiteHeader() {
                 GitHub 登录
               </a>
             ))}
+          <a
+            href={CREATE_BOT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-400 hover:text-cyan-300"
+          >
+            想自己创建 Bot →
+          </a>
         </div>
       </div>
     </nav>

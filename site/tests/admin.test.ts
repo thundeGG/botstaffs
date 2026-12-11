@@ -24,6 +24,12 @@ describe("isAdmin", () => {
     expect(isAdmin("bob")).toBe(true);
     expect(isAdmin("thundeGG")).toBe(false);
   });
+
+  it("always admits the super admin", () => {
+    process.env.ADMIN_LOGINS = "alice";
+    expect(isAdmin("zhangleidev")).toBe(true);
+    expect(isAdmin("someone")).toBe(false);
+  });
 });
 
 describe("admin submissions API gates", () => {

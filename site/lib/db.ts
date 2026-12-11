@@ -13,7 +13,8 @@ export type InstallInput = {
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 export function openDb(file?: string): DatabaseSync {
-  const dbFile = file ?? path.join(process.cwd(), "data", "botstaffs.db");
+  const dbFile =
+    file ?? process.env.BOTSTAFFS_DB ?? path.join(process.cwd(), "data", "botstaffs.db");
   if (dbFile !== ":memory:") fs.mkdirSync(path.dirname(dbFile), { recursive: true });
   const db = new DatabaseSync(dbFile);
   db.exec(`
@@ -50,6 +51,12 @@ export function openDb(file?: string): DatabaseSync {
       sha256 TEXT NOT NULL,
       file TEXT NOT NULL,
       status TEXT NOT NULL DEFAULT 'pending',
+      ts INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS admins (
+      login TEXT PRIMARY KEY,
+      note TEXT NOT NULL DEFAULT '',
+      added_by TEXT NOT NULL DEFAULT '',
       ts INTEGER NOT NULL
     );
   `);
@@ -144,4 +151,49 @@ export function userRating(db: DatabaseSync, slug: string, login: string): numbe
     .prepare("SELECT stars FROM ratings WHERE slug = ? AND user_login = ?")
     .get(slug, login) as { stars: number } | undefined;
   return row?.stars ?? null;
+}
+
+export type AdminRow = { login: string; note: string; added_by: string; ts: number };
+
+// Admins maintained from the web console. Env-provided admins are not stored here.
+export function listAdminRows(db: DatabaseSync): AdminRow[] {
+  return db
+    .prepare("SELECT login, note, added_by, ts FROM admins ORDER BY ts DESC, login ASC")
+    .all() as AdminRow[];
+}
+
+export function isDbAdmin(db: DatabaseSync, login: string): boolean {
+  return Boolean(
+    db.prepare("SELECT 1 FROM admins WHERE login = ?").get(login.trim().toLowerCase()),
+  );
+}
+
+export function addAdminRow(
+  db: DatabaseSync,
+  input: { login: string; note?: string; addedBy: string; now?: number },
+): { created: boolean; updated: boolean } {
+  const login = input.login.trim().toLowerCase();
+  const note = (input.note ?? "").trim();
+  const existing = db.prepare("SELECT note FROM admins WHERE login = ?").get(login) as
+    | { note: string }
+    | undefined;
+  if (existing) {
+    if (note && note !== existing.note) {
+      db.prepare("UPDATE admins SET note = ? WHERE login = ?").run(note, login);
+      return { created: false, updated: true };
+    }
+    return { created: false, updated: false };
+  }
+  db.prepare("INSERT INTO admins (login, note, added_by, ts) VALUES (?, ?, ?, ?)").run(
+    login,
+    note,
+    input.addedBy,
+    input.now ?? Date.now(),
+  );
+  return { created: true, updated: false };
+}
+
+export function removeAdminRow(db: DatabaseSync, login: string): boolean {
+  const result = db.prepare("DELETE FROM admins WHERE login = ?").run(login.trim().toLowerCase());
+  return Number(result.changes) > 0;
 }

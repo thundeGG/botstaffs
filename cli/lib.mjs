@@ -8,7 +8,10 @@ import path from "node:path";
 
 export const DEFAULT_INDEX_URL =
   "https://raw.githubusercontent.com/thundeGG/botstaffs/main/bots/index.json";
-export const REPORT_URL = "https://bot.revis.cn/api/install";
+// The public site is served on :8443; keep this in sync with where the API is reachable.
+// Self-hosted or temporary ports can override without republishing the CLI.
+export const REPORT_URL =
+  process.env.BOTSTAFFS_REPORT_URL ?? "https://bot.revis.cn:8443/api/install";
 
 export function resolveSkillsDir(host, home = os.homedir()) {
   switch (host) {

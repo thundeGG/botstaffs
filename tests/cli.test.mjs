@@ -6,7 +6,7 @@ import http from "node:http";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { resolveSkillsDir, downloadVerified, installZip } from "../cli/lib.mjs";
+import { resolveSkillsDir, downloadVerified, installZip, reportInstall, REPORT_URL } from "../cli/lib.mjs";
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "botstaffs-cli-"));
 
@@ -65,4 +65,33 @@ test("downloadVerified accepts matching sha and rejects mismatch", async () => {
     server.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("reportInstall posts slug/version/host to the install endpoint", async () => {
+  let received;
+  const server = http.createServer((req, res) => {
+    let body = "";
+    req.on("data", (chunk) => (body += chunk));
+    req.on("end", () => {
+      received = { method: req.method, body: JSON.parse(body) };
+      res.end("ok");
+    });
+  });
+  await new Promise((r) => server.listen(0, "127.0.0.1", r));
+  try {
+    const ok = await reportInstall(
+      { slug: "dr-eggbot", version: "0.1.0" },
+      "openbot",
+      `http://127.0.0.1:${server.address().port}/api/install`,
+    );
+    assert.equal(ok, true);
+  } finally {
+    server.close();
+  }
+  assert.equal(received.method, "POST");
+  assert.deepEqual(received.body, { slug: "dr-eggbot", version: "0.1.0", host: "openbot" });
+});
+
+test("REPORT_URL targets the live site port", () => {
+  assert.equal(REPORT_URL, "https://bot.revis.cn:8443/api/install");
 });

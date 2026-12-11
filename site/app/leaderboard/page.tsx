@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { loadCatalog } from "@/lib/catalog-server";
 import { CATEGORY_LABELS } from "@/lib/catalog";
 import { leaderboard, openDb, totalInstalls } from "@/lib/db";
@@ -11,6 +12,8 @@ const PERIODS = {
 
 type Period = keyof typeof PERIODS;
 
+const TOP_N = 20;
+
 export const instant = false;
 
 export default async function Leaderboard({
@@ -18,6 +21,8 @@ export default async function Leaderboard({
 }: {
   searchParams: Promise<{ period?: string }>;
 }) {
+  // Render at request time: the window uses Date.now() and must not be cached.
+  await connection();
   const { period: raw } = await searchParams;
   const period: Period = raw && raw in PERIODS ? (raw as Period) : "week";
   const bots = loadCatalog();
@@ -27,8 +32,8 @@ export default async function Leaderboard({
   try {
     const days = PERIODS[period].days;
     rows = days
-      ? leaderboard(db, { since: Date.now() - days * 24 * 60 * 60 * 1000 })
-      : leaderboard(db);
+      ? leaderboard(db, { since: Date.now() - days * 24 * 60 * 60 * 1000, limit: TOP_N })
+      : leaderboard(db, { limit: TOP_N });
     if (period === "all") {
       rows = rows.map((r) => ({ slug: r.slug, installs: totalInstalls(db, r.slug) }));
     }
@@ -44,7 +49,7 @@ export default async function Leaderboard({
         </Link>
         <h1 className="mt-4 text-3xl font-black text-white">员工排行榜</h1>
         <p className="mt-2 text-sm text-zinc-500">
-          口径：去重后的真实入职事件（同设备同 Bot 24 小时计 1 次）。
+          口径：去重后的真实入职事件（同设备同 Bot 24 小时计 1 次）；每个榜单显示前 {TOP_N} 名。
         </p>
         <div className="mt-6 flex gap-2">
           {(Object.keys(PERIODS) as Period[]).map((p) => (

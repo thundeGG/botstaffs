@@ -28,7 +28,7 @@ function queueDeploy(repoRoot: string, expectRev: string) {
   let fd: number | undefined;
   try {
     fs.mkdirSync(path.dirname(log), { recursive: true });
-    fd = fs.openSync(log, "a");
+    fd = fs.openSync(/* turbopackIgnore: true */ log, "a");
   } catch {
     // 日志打不开也继续部署，只是没有日志
   }

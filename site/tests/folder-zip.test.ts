@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { randomBytes } from "node:crypto";
 import { unzipSync } from "fflate";
 import { bundlePath, collectFolder, shouldInclude, zipEntries, type FolderFile } from "../lib/folder-zip";
 
@@ -78,14 +79,51 @@ describe("collectFolder", () => {
     await expect(collectFolder([file("somewhere/readme.md")])).rejects.toThrow(/bot\.json/);
   });
 
-  it("rejects a folder over the size limit", async () => {
-    const huge: FolderFile = {
-      name: "bot.json",
-      size: 21 * 1024 * 1024,
-      webkitRelativePath: "big/bot.json",
-      arrayBuffer: async () => new ArrayBuffer(0),
+  it("rejects a pick the browser did not treat as a folder", async () => {
+    const plain: FolderFile = { name: "bot.json", size: 2, arrayBuffer: async () => new ArrayBuffer(2) };
+    await expect(collectFolder([plain])).rejects.toThrow(/浏览器/);
+  });
+
+  it("judges the limit by the packed zip, not the raw bytes", async () => {
+    // 25MB of highly compressible content zips far below 20MB and must pass.
+    const text = "a".repeat(1024 * 1024);
+    const many = Array.from({ length: 25 }, (_, i) => file(`bot/asset-${i}.md`, text));
+    const ok = await collectFolder([file("bot/bot.json", "{}"), ...many]);
+    expect(ok.entries).toBe(26);
+    expect(ok.size).toBeGreaterThan(25 * 1024 * 1024);
+    expect(ok.packedSize).toBeLessThan(1024 * 1024);
+
+    // Raw content past the anti-OOM ceiling (80MB) is refused before any reading happens.
+    const tooBigRaw = Array.from({ length: 90 }, (_, i) => ({
+      ...file(`bot/y-${i}.md`, "z"),
+      size: 1024 * 1024,
+    }));
+    await expect(collectFolder([file("bot/bot.json", "{}"), ...tooBigRaw])).rejects.toThrow(/原始内容/);
+  });
+
+  it("rejects a folder whose zip exceeds 20MB", async () => {
+    const random = new Uint8Array(randomBytes(21 * 1024 * 1024));
+    const blob: FolderFile = {
+      name: "blob.bin",
+      size: random.length,
+      webkitRelativePath: "bot/blob.bin",
+      arrayBuffer: async () => random.buffer as ArrayBuffer,
     };
-    await expect(collectFolder([huge])).rejects.toThrow(/20MB/);
+    await expect(collectFolder([file("bot/bot.json", "{}"), blob])).rejects.toThrow(/打包后.*20MB/);
+  }, 30000);
+
+  it("rejects duplicate paths and an oversized file count", async () => {
+    await expect(
+      collectFolder([file("bot/bot.json", "{}"), file("bot/readme.md"), file("bot/readme.md")]),
+    ).rejects.toThrow(/同名文件/);
+    const many = Array.from({ length: 2001 }, (_, i) => file(`bot/f-${i}.md`, "x"));
+    await expect(collectFolder([file("bot/bot.json", "{}"), ...many])).rejects.toThrow(/文件数/);
+  }, 30000);
+
+  it("falls back to the name bot when the pick has no folder prefix", async () => {
+    const result = await collectFolder([file("/bot.json", "{}")]);
+    expect(result.root).toBe("bot");
+    expect(result.filename).toBe("bot.zip");
   });
 });
 

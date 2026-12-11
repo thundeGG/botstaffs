@@ -47,6 +47,16 @@ describe("install stats", () => {
     expect(leaderboard(db, { since: t0 + DAY })).toEqual([{ slug: "new", installs: 1 }]);
     db.close();
   });
+
+  it("caps each leaderboard at the requested limit", () => {
+    const db = openDb(":memory:");
+    const t0 = 1_000_000_000_000;
+    for (let i = 0; i < 21; i++) {
+      recordInstall(db, { ...base, slug: `bot-${i}`, fingerprint: `fp-${i}`, now: t0 });
+    }
+    expect(leaderboard(db, { limit: 20 })).toHaveLength(20);
+    db.close();
+  });
 });
 
 describe("hire clicks", () => {

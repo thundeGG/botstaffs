@@ -111,9 +111,22 @@ node scripts/publish-submission.mjs <slug> <version> # 审核通过后发布
 **网页审核台**：管理员（默认 thundeGG，可用环境变量 `ADMIN_LOGINS` 逗号分隔多人）登录后访问 `/admin`，
 待审列表一键「发布上架 / 驳回」，后台调用同一发布脚本（服务器需 gh 已登录 + git push 权限）。
 
+页面右上角的「管理员名单」入口只对超级管理员显示（默认 `zhangleidev`，可用
+`SUPER_ADMIN_LOGINS` 覆盖），点击进入 `/admin/users` 维护名单：
+
+- 数据库名单存在 SQLite `admins` 表，添加/移除即时生效，GitHub 登录按此名单放行。
+- 环境变量 `ADMIN_LOGINS` / `ADMIN_USER` 中的管理员在页面里只读，不能移除。
+- 普通管理员看不到入口，直接请求 `/api/admin/users` 也会返回 403。
+- 超级管理员默认同时拥有审核台权限，不受 `ADMIN_LOGINS` 限制。
+
 ## 排障
 
 - `pm2 logs botstaff` 看运行日志
 - 登录 503 → `.env.local` 缺 GITHUB_CLIENT_ID
+- 安装上报：CLI 默认上报 `https://bot.revis.cn:8443/api/install`（站点实际端口）。
+  端口或域名变化时用 `BOTSTAFFS_REPORT_URL` 覆盖；上报是尽力而为，失败不会让安装失败，
+  但排行榜不会加数。
+- 排行榜不更新：先确认安装上报能到 `/api/install`，再看 `site/data/botstaffs.db` 的
+  `install_events` 是否有新记录（同一设备同一 Bot 24 小时只计 1 次）。
 - 评分/上传 401 → 未登录或 AUTH_SECRET 变更导致旧会话失效
 - 安装统计指纹依赖 nginx 传 `X-Forwarded-For`（配置已含）
