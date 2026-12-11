@@ -35,53 +35,12 @@ export function planFiles(botDir) {
   return { manifest, files };
 }
 
-export function frontmatter(text) {
-  const m = text.match(/^---\n([\s\S]*?)\n---/);
-  if (!m) return {};
-  const get = (key) => {
-    const mm = m[1].match(new RegExp(`^${key}:\\s*(.*)$`, "m"));
-    if (!mm) return undefined;
-    return mm[1].trim().replace(/^["']|["']$/g, "");
-  };
-  return { name: get("name"), description: get("description") };
-}
+export { frontmatter } from "../site/lib/bundle-meta.ts";
+import { writeBundleMeta } from "../site/lib/bundle-meta.ts";
 
-// Public resume metadata for the detail page: skill names/descriptions and
-// routine configs (ids stripped). Written next to the committed manifest.
+// Public resume metadata for the detail page (shared with the upload pipeline).
 export function emitResumeMeta(stageDir, botDir) {
-  const skills = [];
-  const skillsRoot = path.join(stageDir, "skills");
-  if (fs.existsSync(skillsRoot)) {
-    for (const ent of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
-      if (!ent.isDirectory()) continue;
-      const file = path.join(skillsRoot, ent.name, "SKILL.md");
-      if (!fs.existsSync(file)) continue;
-      const fm = frontmatter(fs.readFileSync(file, "utf8"));
-      skills.push({ name: fm.name ?? ent.name, description: fm.description ?? "" });
-    }
-  }
-  skills.sort((a, b) => a.name.localeCompare(b.name));
-  fs.writeFileSync(path.join(botDir, "skills.json"), `${JSON.stringify(skills, null, 2)}\n`);
-  const routines = [];
-  const routinesRoot = path.join(stageDir, "routines");
-  if (fs.existsSync(routinesRoot)) {
-    for (const ent of fs.readdirSync(routinesRoot)) {
-      if (!ent.endsWith(".json")) continue;
-      try {
-        const r = JSON.parse(fs.readFileSync(path.join(routinesRoot, ent), "utf8"));
-        routines.push({
-          name: r.name ?? ent.replace(/\.json$/, ""),
-          active: Boolean(r.active),
-          schedule: r.schedule ?? null,
-          instruction: r.instruction ?? "",
-        });
-      } catch {
-        // skip malformed routine snapshots
-      }
-    }
-  }
-  fs.writeFileSync(path.join(botDir, "routines.json"), `${JSON.stringify(routines, null, 2)}\n`);
-  return { skillCount: skills.length, routineCount: routines.length };
+  return writeBundleMeta(stageDir, botDir);
 }
 
 export function build(botDir, outDir) {

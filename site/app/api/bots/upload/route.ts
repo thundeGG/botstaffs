@@ -7,6 +7,7 @@ import path from "node:path";
 import { currentSession } from "@/lib/auth-cookies";
 import { checkEntryNames, validateBundle } from "@/lib/bundle-validate";
 import { normalizeBundle } from "@/lib/bundle-normalize";
+import { writeBundleMeta } from "@/lib/bundle-meta";
 import { openDb } from "@/lib/db";
 
 const execFileAsync = promisify(execFile);
@@ -41,6 +42,14 @@ export async function POST(request: Request) {
     if (!result.ok) return Response.json({ ok: false, error: result.error }, { status: 400 });
     const manifest = { ...result.manifest, author: { github: session.login } };
     fs.writeFileSync(path.join(extract, "bot.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+
+    // Resume metadata for the detail page: keep bots/<slug>/ in sync so
+    // uploaded bots show their skill/routine lists just like seed bots.
+    const botDir = path.join(process.cwd(), "..", "bots", manifest.slug);
+    fs.mkdirSync(botDir, { recursive: true });
+    fs.copyFileSync(path.join(extract, "bot.json"), path.join(botDir, "bot.json"));
+    fs.copyFileSync(path.join(extract, "SKILL.md"), path.join(botDir, "SKILL.md"));
+    writeBundleMeta(extract, botDir);
 
     // Repack the curated tree: the published package must never contain the
     // raw snapshot's junk or private files.

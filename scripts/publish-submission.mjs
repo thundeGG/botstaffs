@@ -65,6 +65,8 @@ if (isMain && a === "--list") {
     const { bots } = JSON.parse(fs.readFileSync(indexFile, "utf8"));
     fs.writeFileSync(indexFile, `${JSON.stringify({ bots: mergeIndex(bots, entry) }, null, 2)}\n`);
     execFileSync("git", ["add", "bots/index.json"], { cwd: root });
+    const metaDir = path.join(root, "bots", a);
+    if (fs.existsSync(metaDir)) execFileSync("git", ["add", `bots/${a}`], { cwd: root });
     try {
       execFileSync("git", ["commit", "-m", `Publish ${a} v${b} to marketplace`], { cwd: root });
     } catch {
