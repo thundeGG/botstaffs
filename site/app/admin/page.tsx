@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import AdminAccounts from "@/components/AdminAccounts";
 import AdminPublished from "@/components/AdminPublished";
 
 type Submission = {
@@ -154,9 +153,17 @@ export default function AdminPage() {
             <h1 className="text-3xl font-black text-white">
               Bot <span className="brand-gradient">审核台</span>
             </h1>
-            <p className="mt-2 text-sm text-zinc-500">
-              发布 = sha256 复核 → GitHub Release → 市场索引推送 → 即刻上架。
-            </p>
+        <p className="mt-2 text-sm text-zinc-500">
+          发布 = sha256 复核 → GitHub Release → 市场索引推送 → 即刻上架。
+        </p>
+        {me.superAdmin && (
+          <Link
+            href="/admin/users"
+            className="mt-3 inline-block rounded-lg border border-cyan-500/40 px-3 py-1.5 font-mono text-sm text-cyan-300 hover:bg-cyan-500/10"
+          >
+            管理员名单 →
+          </Link>
+        )}
           </div>
           {me.superAdmin && (
             <Link
@@ -233,7 +240,6 @@ export default function AdminPage() {
           </>
         )}
 
-        <AdminAccounts />
         <AdminPublished />
       </div>
     </main>
