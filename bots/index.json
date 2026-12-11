@@ -257,6 +257,43 @@
       "sha256": "79f97b0d3162029abf46dbb3667a5fa5a9c9a3da8249aa2f2f02770fdb0f1bec",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-account-manager-v0.1.0/grok-account-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-account-health",
+      "name": "Account Health",
+      "version": "0.1.0",
+      "title": "See risk and expansion before the QBR. Reads usage and signals across your book ",
+      "description": {
+        "zh": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list.",
+        "en": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s5465ebb9e192551741f7",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-account-health-v0.1.0",
+      "file": "grok-account-health-0.1.0.zip",
+      "sha256": "99a1a2752515791016f8303616741ee0e0879156a1c1b2c79e3f2dcca0974375",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-account-health-v0.1.0/grok-account-health-0.1.0.zip"
     }
   ]
 }
