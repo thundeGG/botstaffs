@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "title": "Designs high-quality Grok Bots. Asks a few preference questions, then creates th",
   "description": {
-    "zh": "Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job,…",
+    "zh": "设计高质量 Grok Bot：先问几个偏好问题再创建。开发类 Bot 按 poteto-mode 标准（单一职责、去冗余、可验证），非开发类同样紧凑。",
     "en": "Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job,…"
   },
   "category": "assistant",

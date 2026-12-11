@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "slug": "grok-account-health",
   "name": "Account Health",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "See risk and expansion before the QBR. Reads usage and signals across your book ",
   "description": {
-    "zh": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list.",
+    "zh": "QBR 之前先看清风险与扩单机会：读你客户盘的使用量与信号，把组合噪音变成一份清晰的关注清单。",
     "en": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list."
   },
   "category": "assistant",

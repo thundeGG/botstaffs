@@ -86,6 +86,7 @@ export default async function BotDetail({
             <p className="mt-6 border-t border-zinc-700 pt-4 text-sm text-zinc-400">
               {bot.description.zh}
             </p>
+            <p className="mt-2 text-xs italic text-zinc-600">{bot.description.en}</p>
 
             {skills && (
               <section className="mt-6 border-t border-zinc-700 pt-4">

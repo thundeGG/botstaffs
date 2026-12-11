@@ -1,0 +1,8 @@
+{
+  "grok-account-health": "QBR 之前先看清风险与扩单机会：读你客户盘的使用量与信号，把组合噪音变成一份清晰的关注清单。",
+  "grok-account-manager": "让每个重点客户保持温度，不必每次重建上下文：从转录、笔记、CRM 和 Slack 备妥每通电话，起草跟进，保持下一步最新。",
+  "grok-chief-of-staff": "你的全天候幕僚：扫 Slack、邮件、日历与会议笔记，给出简明汇报——有什么新事、哪些对应你的优先项，每条带来源、为何重要、该做什么。",
+  "grok-dr-eggbot": "设计高质量 Grok Bot：先问几个偏好问题再创建。开发类 Bot 按 poteto-mode 标准（单一职责、去冗余、可验证），非开发类同样紧凑。",
+  "grok-enablement-fulfillment-specialist": "不用翻找就能回复「把录像发我」：找 Zoom 资产、做单页摘要、传 Drive、起草带链接的回复。",
+  "grok-executive-assistant": "不泡在频道里也保持方向：晨间简报 + 进入新房间时自动补上下文摘要，刚进的线程不再迷路。"
+}

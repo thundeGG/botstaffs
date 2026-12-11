@@ -8,12 +8,13 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { decodeEntities } from "./backfill-descriptions.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const SHELF_URL = "https://botshelf.dev/official/";
+const ZH_DICT = JSON.parse(fs.readFileSync(path.join(root, "scripts", "description-zh.json"), "utf8"));
 
-const decode = (s) =>
-  s.replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+const decode = decodeEntities;
 
 export function parseShelf(html) {
   const bots = [];
@@ -44,7 +45,7 @@ export function summaryEntry(b) {
     shareUrl: b.shareUrl,
     personaKind: "official-summary (auto)",
     descriptionEn: b.descriptionEn,
-    descriptionZh: b.descriptionEn,
+    descriptionZh: ZH_DICT[slugify(b.name)] ?? b.descriptionEn,
     persona: `You are ${b.name}, ported from the official Grok Bot template (summary edition).\n\nJob: ${b.descriptionEn}\n\nRules:\n- Draft only; never send, publish, purchase, book, submit, delete or modify external data without explicit approval.\n- Start read-only; state missing information or connections instead of guessing.\n- This is a summary persona; the full official instructions live at the source link below.`,
   };
 }

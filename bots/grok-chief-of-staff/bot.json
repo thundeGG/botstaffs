@@ -5,8 +5,8 @@
   "version": "0.1.0",
   "title": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and de",
   "description": {
-    "zh": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what&#x27;s new and what maps to your priorities, each with a clear source, why it matters, and what to do.",
-    "en": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what&#x27;s new and what maps to your priorities, each with a clear source, why it matters, and what to do."
+    "zh": "你的全天候幕僚：扫 Slack、邮件、日历与会议笔记，给出简明汇报——有什么新事、哪些对应你的优先项，每条带来源、为何重要、该做什么。",
+    "en": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what's new and what maps to your priorities, each with a clear source, why it matters, and what to do."
   },
   "category": "assistant",
   "tags": [
