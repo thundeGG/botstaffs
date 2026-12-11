@@ -297,43 +297,6 @@
     },
     {
       "schemaVersion": 1,
-      "slug": "grok-executive-assistant",
-      "name": "Executive Assistant",
-      "version": "0.1.0",
-      "title": "Stay oriented without living in channels. Delivers a morning briefing, plus an a",
-      "description": {
-        "zh": "不泡在频道里也保持方向：晨间简报 + 进入新房间时自动补上下文摘要，刚进的线程不再迷路。",
-        "en": "Stay oriented without living in channels. Delivers a morning briefing, plus an automatic catch-up summary whenever you join a new room, so you're never lost in a thread you just entered."
-      },
-      "category": "assistant",
-      "tags": [
-        "grok-official",
-        "assistant"
-      ],
-      "author": {
-        "github": "xAI-official"
-      },
-      "hosts": [
-        "openbot",
-        "dsh",
-        "orca",
-        "generic"
-      ],
-      "persona": "SKILL.md",
-      "skillsDir": "skills",
-      "routinesDir": "routines",
-      "card": null,
-      "source": "https://botshelf.dev/official/",
-      "shareUrl": "https://x.ai/bot/sf813cbd3aadad1cfda46",
-      "personaKind": "official-summary (auto)",
-      "tag": "grok-executive-assistant-v0.1.0",
-      "file": "grok-executive-assistant-0.1.0.zip",
-      "sha256": "e6a756c97b23fb4ef615215c0d8e4b7cae30e8d9a3f07cf5cb2bc9577f02f5c8",
-      "fileCount": 2,
-      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-executive-assistant-v0.1.0/grok-executive-assistant-0.1.0.zip"
-    },
-    {
-      "schemaVersion": 1,
       "slug": "grok-chief-of-staff",
       "name": "Chief of Staff",
       "version": "0.1.0",
@@ -405,6 +368,43 @@
       "sha256": "a544ba9d07b92b0a192ba19b307f2f3921e1848effcbd8accad91700fa23f263",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-dr-eggbot-v0.1.0/grok-dr-eggbot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-executive-assistant",
+      "name": "Executive Assistant",
+      "version": "0.1.0",
+      "title": "Stay oriented without living in channels. Delivers a morning briefing, plus an a",
+      "description": {
+        "zh": "不泡在频道里也保持方向：晨间简报 + 进入新房间时自动补上下文摘要，刚进的线程不再迷路。",
+        "en": "Stay oriented without living in channels. Delivers a morning briefing, plus an automatic catch-up summary whenever you join a new room, so you're never lost in a thread you just entered."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sf813cbd3aadad1cfda46",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-executive-assistant-v0.1.0",
+      "file": "grok-executive-assistant-0.1.0.zip",
+      "sha256": "e6a756c97b23fb4ef615215c0d8e4b7cae30e8d9a3f07cf5cb2bc9577f02f5c8",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-executive-assistant-v0.1.0/grok-executive-assistant-0.1.0.zip"
     }
   ]
 }
