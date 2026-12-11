@@ -72,6 +72,43 @@
       "sha256": "192ae41b0966d12003576aef6f1a04a9ba47952b76d47cd7fa77faa2b3cbffa9",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-presentation-designer-v0.1.0/grok-presentation-designer-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-travel-coordinator",
+      "name": "Travel Coordinator",
+      "version": "0.1.0",
+      "title": "Hold the best option before it expires. Compares flights and hotels to your rule",
+      "description": {
+        "zh": "趁好价还在就锁住：按你的规则比机票酒店，订之前先确认，最后给行程和日历。",
+        "en": "Hold the best option before it expires. Compares flights and hotels to your rules, confirms before booking, and drops itinerary plus calendar."
+      },
+      "category": "travel",
+      "tags": [
+        "grok-official",
+        "travel"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botskillhub.com/bot/travel-coordinator",
+      "shareUrl": "https://x.ai/bot/sc693906bdeded166b7ba",
+      "personaKind": "official-brief + community-recipe",
+      "tag": "grok-travel-coordinator-v0.1.0",
+      "file": "grok-travel-coordinator-0.1.0.zip",
+      "sha256": "8d222186e94a1112fa8cd3e3423b840259060c3115ed4054603527dffcf48334",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-travel-coordinator-v0.1.0/grok-travel-coordinator-0.1.0.zip"
     }
   ]
 }
