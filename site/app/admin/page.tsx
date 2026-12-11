@@ -19,6 +19,10 @@ export default function AdminPage() {
   const [rows, setRows] = useState<Submission[]>([]);
   const [log, setLog] = useState<string | null>(null);
   const [busy, setBusy] = useState<number | null>(null);
+  const [pwUser, setPwUser] = useState("");
+  const [pwPass, setPwPass] = useState("");
+  const [pwMsg, setPwMsg] = useState<string | null>(null);
+  const [pwBusy, setPwBusy] = useState(false);
 
   const load = useCallback(() => {
     fetch("/api/admin/submissions")
@@ -58,18 +62,69 @@ export default function AdminPage() {
     }
   };
 
+  const passwordLogin = async () => {
+    setPwBusy(true);
+    setPwMsg(null);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ user: pwUser, password: pwPass }),
+      });
+      const d = await res.json();
+      if (d.ok) {
+        const m = await fetch("/api/auth/me").then((r) => r.json());
+        setMe(m);
+        if (m.admin) load();
+      } else {
+        setPwMsg(d.error ?? "登录失败");
+      }
+    } catch {
+      setPwMsg("网络错误");
+    } finally {
+      setPwBusy(false);
+    }
+  };
+
   if (!me) return <main className="flex-1 bg-zinc-950" />;
   if (!me.user) {
     return (
       <main className="tech-bg flex-1 bg-zinc-950 pb-20">
-        <div className="mx-auto max-w-xl px-4 pt-16 text-center">
-          <h1 className="text-2xl font-black text-white">审核台</h1>
-          <a
-            href="/api/auth/login"
-            className="mt-6 inline-block rounded-lg border border-cyan-500/40 px-4 py-2 font-mono text-cyan-300 hover:bg-cyan-500/10"
-          >
-            GitHub 登录
-          </a>
+        <div className="mx-auto max-w-sm px-4 pt-16">
+          <h1 className="text-center text-2xl font-black text-white">审核台登录</h1>
+          <div className="mt-6 space-y-3 rounded-2xl border border-cyan-500/20 bg-zinc-900/70 p-6">
+            <input
+              value={pwUser}
+              onChange={(e) => setPwUser(e.target.value)}
+              placeholder="管理员账号"
+              autoComplete="username"
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-400"
+            />
+            <input
+              value={pwPass}
+              onChange={(e) => setPwPass(e.target.value)}
+              type="password"
+              placeholder="密码"
+              autoComplete="current-password"
+              onKeyDown={(e) => e.key === "Enter" && passwordLogin()}
+              className="w-full rounded-lg border border-zinc-700 bg-zinc-950 px-3 py-2 text-sm text-white outline-none focus:border-cyan-400"
+            />
+            <button
+              onClick={passwordLogin}
+              disabled={pwBusy}
+              className="w-full rounded-lg bg-gradient-to-r from-cyan-600 to-violet-600 py-2 text-sm font-semibold text-[#fff] disabled:opacity-50"
+            >
+              {pwBusy ? "登录中…" : "登录"}
+            </button>
+            {pwMsg && <p className="text-center text-xs text-amber-400">{pwMsg}</p>}
+          </div>
+          <p className="mt-4 text-center text-xs text-zinc-600">
+            或{" "}
+            <a href="/api/auth/login" className="text-cyan-400 hover:underline">
+              GitHub 登录
+            </a>
+            （限管理员名单）
+          </p>
         </div>
       </main>
     );

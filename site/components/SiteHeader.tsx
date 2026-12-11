@@ -50,7 +50,9 @@ export default function SiteHeader() {
             (user ? (
               <span className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={user.avatar} alt={user.login} className="h-6 w-6 rounded-full" />
+                {user.avatar && (
+                  <img src={user.avatar} alt={user.login} className="h-6 w-6 rounded-full" />
+                )}
                 <span className="font-mono text-cyan-300">{user.login}</span>
                 <button onClick={logout} className="text-zinc-500 hover:text-zinc-300">
                   退出

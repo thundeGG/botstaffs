@@ -6,5 +6,6 @@ export function adminLogins(): string[] {
 }
 
 export function isAdmin(login: string | undefined | null): boolean {
-  return Boolean(login) && adminLogins().includes(login!);
+  if (!login) return false;
+  return login === process.env.ADMIN_USER || adminLogins().includes(login);
 }
