@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-security-questionnaire-filler",
+  "name": "Security Questionnaire Filler",
+  "version": "0.1.0",
+  "title": "Speed through vendor security portals. Logs into the questionnaire site, pulls a",
+  "description": {
+    "zh": "快速过供应商安全问卷：登门户、从信任中心和历史标书取答案，逐项填好草稿，提交留给你。",
+    "en": "Speed through vendor security portals. Logs into the questionnaire site, pulls answers from your trust center and past RFPs, drafts every field, and parks the submit for you."
+  },
+  "category": "ops",
+  "tags": [
+    "grok-official",
+    "ops"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://www.awsomebot.com/en/bot/security-questionnaire-filler",
+  "shareUrl": "https://x.ai/bot/s1bde25ba45eca88ff276",
+  "personaKind": "official-brief + community-prompt"
+}

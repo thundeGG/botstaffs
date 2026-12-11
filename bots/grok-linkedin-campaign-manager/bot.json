@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-linkedin-campaign-manager",
+  "name": "LinkedIn Campaign Manager",
+  "version": "0.1.0",
+  "title": "Own lead-gen funnel consistency across ads, forms, follow-up, and UTMs. Drafts c",
+  "description": {
+    "zh": "把广告、表单、跟进、UTM 串成一致的获客漏斗，投放先出草稿等你批。",
+    "en": "Own lead-gen funnel consistency across ads, forms, follow-up, and UTMs. Drafts campaigns for approval and keeps every offer and handoff clean."
+  },
+  "category": "sales",
+  "tags": [
+    "grok-official",
+    "sales"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botskillhub.com/bot/linkedin-campaign-manager",
+  "shareUrl": "https://x.ai/bot/s4d10d16bdbe2391aa753",
+  "personaKind": "official-brief + community-prompt"
+}

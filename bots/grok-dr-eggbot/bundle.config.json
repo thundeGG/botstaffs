@@ -1,0 +1,8 @@
+{
+  "source": "/Volumes/Ray/botstaffs/bots/grok-dr-eggbot",
+  "copyDirs": [],
+  "excludeSkills": [],
+  "excludePatterns": [
+    ".DS_Store"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-account-manager",
+  "name": "Account Manager",
+  "version": "0.1.0",
+  "title": "Keep every key account warm without rebuilding context each time. Preps every ca",
+  "description": {
+    "zh": "Keep every key account warm without rebuilding context each time. Preps every call from transcripts, notes, CRM, and Slack, drafts follow-ups, and keeps next steps current.",
+    "en": "Keep every key account warm without rebuilding context each time. Preps every call from transcripts, notes, CRM, and Slack, drafts follow-ups, and keeps next steps current."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sd4333bc337078a9752ac",
+  "personaKind": "official-summary (auto)"
+}

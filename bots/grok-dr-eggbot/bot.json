@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-dr-eggbot",
+  "name": "dr eggbot",
+  "version": "0.1.0",
+  "title": "Designs high-quality Grok Bots. Asks a few preference questions, then creates th",
+  "description": {
+    "zh": "Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job,…",
+    "en": "Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job,…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/_jOdbfkB16zxu7MRcmReE",
+  "personaKind": "official-summary (auto)"
+}

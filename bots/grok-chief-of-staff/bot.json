@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-chief-of-staff",
+  "name": "Chief of Staff",
+  "version": "0.1.0",
+  "title": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and de",
+  "description": {
+    "zh": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what&#x27;s new and what maps to your priorities, each with a clear source, why it matters, and what to do.",
+    "en": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what&#x27;s new and what maps to your priorities, each with a clear source, why it matters, and what to do."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sc0a0ec3ce9c675824106",
+  "personaKind": "official-summary (auto)"
+}

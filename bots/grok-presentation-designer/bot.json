@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-presentation-designer",
+  "name": "Presentation Designer",
+  "version": "0.1.0",
+  "title": "Build on-brand decks without starting from a blank slide. Uses your master templ",
+  "description": {
+    "zh": "不从空白页做 PPT：套你的母版与品牌规范，交一个可继续改的链接。只起草不发布，绝不覆盖母版。",
+    "en": "Build on-brand decks without starting from a blank slide. Uses your master template and brand system and delivers an editable link ready to refine and present."
+  },
+  "category": "design",
+  "tags": [
+    "grok-official",
+    "design"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/templates/2f217e87f765/",
+  "shareUrl": "https://x.ai/bot/s2cfcbb8a38b8e22b7d18",
+  "personaKind": "official-brief + community-recipe"
+}

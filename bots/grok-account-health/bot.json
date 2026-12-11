@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-account-health",
+  "name": "Account Health",
+  "version": "0.1.0",
+  "title": "See risk and expansion before the QBR. Reads usage and signals across your book ",
+  "description": {
+    "zh": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list.",
+    "en": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s5465ebb9e192551741f7",
+  "personaKind": "official-summary (auto)"
+}

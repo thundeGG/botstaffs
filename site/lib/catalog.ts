@@ -25,6 +25,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
   learning: "学习教育",
   finance: "理财投资",
   design: "视频设计音频",
+  travel: "旅行出行",
 };
 
 export const HOST_LABELS: Record<string, string> = {
