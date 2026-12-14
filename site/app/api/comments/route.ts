@@ -38,6 +38,14 @@ export async function GET(request: Request) {
   if (!Number.isInteger(after) || after < 0) {
     return Response.json({ ok: false, error: "after 参数无效" }, { status: 400 });
   }
+  const beforeRaw = params.get("before");
+  const before = beforeRaw == null ? 0 : Number(beforeRaw);
+  if (beforeRaw != null && (!Number.isInteger(before) || before < 1)) {
+    return Response.json({ ok: false, error: "before 参数无效" }, { status: 400 });
+  }
+  if (afterRaw != null && beforeRaw != null) {
+    return Response.json({ ok: false, error: "after 与 before 不能同时使用" }, { status: 400 });
+  }
   const limitRaw = params.get("limit");
   const limit = limitRaw == null ? 50 : Number(limitRaw);
   if (!Number.isInteger(limit) || limit < 1) {
@@ -47,7 +55,7 @@ export async function GET(request: Request) {
   const db = openDb();
   try {
     const admin = isAdmin(session?.login, db);
-    const comments = listComments(db, bot.slug, { afterId: after, limit }).map(shape);
+    const comments = listComments(db, bot.slug, { afterId: after, beforeId: before, limit }).map(shape);
     return Response.json({
       ok: true,
       comments,

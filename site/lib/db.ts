@@ -279,10 +279,19 @@ export function addComment(
 export function listComments(
   db: DatabaseSync,
   slug: string,
-  opts: { afterId?: number; limit?: number } = {},
+  opts: { afterId?: number; beforeId?: number; limit?: number } = {},
 ): CommentRow[] {
   const afterId = opts.afterId ?? 0;
+  const beforeId = opts.beforeId ?? 0;
   const limit = Math.min(Math.max(opts.limit ?? 50, 1), 100);
+  if (beforeId > 0) {
+    // 往更早翻页：取 id < beforeId 的最新 limit 条，再按 id 升序返回（最新在最后）。
+    return db
+      .prepare(
+        "SELECT * FROM (SELECT * FROM comments WHERE slug = ? AND id < ? ORDER BY id DESC LIMIT ?) ORDER BY id ASC",
+      )
+      .all(slug, beforeId, limit) as CommentRow[];
+  }
   if (afterId > 0) {
     return db
       .prepare("SELECT * FROM comments WHERE slug = ? AND id > ? ORDER BY id ASC LIMIT ?")

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import LoginLink from "./LoginLink";
 
 type Comment = {
@@ -12,9 +13,31 @@ type Comment = {
   ts: number;
 };
 
+// 轮询用最新页作为服务端真相：最新页非空时，丢掉其最早 id 之后的旧条目，
+// 这样服务端已删除的留言不会残留；最新页为空时保留已加载内容。
+export function mergeComments(older: Comment[], latest: Comment[]): Comment[] {
+  if (latest.length === 0) return older;
+  const cutoff = latest[0].id;
+  const byId = new Map<number, Comment>();
+  for (const c of older) {
+    if (c.id < cutoff) byId.set(c.id, c);
+  }
+  for (const c of latest) byId.set(c.id, c);
+  return [...byId.values()].sort((a, b) => a.id - b.id);
+}
+
+// 翻页前插必须是纯并集，不能应用轮询的删除收敛语义。
+function unionComments(left: Comment[], right: Comment[]): Comment[] {
+  const byId = new Map<number, Comment>();
+  for (const c of left) byId.set(c.id, c);
+  for (const c of right) byId.set(c.id, c);
+  return [...byId.values()].sort((a, b) => a.id - b.id);
+}
+
 type Channel = {
   comments: Comment[];
   count: number;
+  hasMore: boolean;
   loggedIn: boolean;
   me: { login: string; name: string; avatar: string } | null;
   admin: boolean;
@@ -24,6 +47,7 @@ type Channel = {
 type Status = "loading" | "ready" | "error";
 
 const MAX_LEN = 500;
+const PAGE_SIZE = 50;
 const POLL_MS = 10_000;
 const NEAR_BOTTOM_PX = 80;
 
@@ -62,11 +86,13 @@ export default function FanZone({ slug }: { slug: string }) {
 }
 
 function FanZoneChannel({ slug }: { slug: string }) {
+  const router = useRouter();
   const [status, setStatus] = useState<Status>("loading");
   const [channel, setChannel] = useState<Channel | null>(null);
   const [draft, setDraft] = useState("");
   const [posting, setPosting] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [loadingOlder, setLoadingOlder] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -76,7 +102,8 @@ function FanZoneChannel({ slug }: { slug: string }) {
   const mutationSeq = useRef(0);
   const loadSeq = useRef(0);
 
-  // 每次都取最新一页并整体替换：别人删掉的留言也会从所有人的列表里消失，数量与行数一致。
+  // 每次都取最新一页并与已加载的更早留言合并：别人删掉/新发的留言会同步进来，
+  // 但已翻出来的历史页不会丢。是否还有更早留言以最新一页拉满与否为准。
   const load = useCallback(() => {
     const seq = mutationSeq.current;
     const my = ++loadSeq.current;
@@ -85,13 +112,15 @@ function FanZoneChannel({ slug }: { slug: string }) {
       .then((d) => {
         if (!d.ok) throw new Error("bad response");
         if (my !== loadSeq.current || seq !== mutationSeq.current) return;
-        setChannel({
-          comments: d.comments,
+        const latest = d.comments as Comment[];
+        setChannel((prev) => ({
+          comments: prev ? mergeComments(prev.comments, latest) : latest,
           count: d.count,
+          hasMore: latest.length >= PAGE_SIZE,
           loggedIn: d.loggedIn,
           me: d.me,
           admin: d.admin,
-        });
+        }));
         setStatus("ready");
       })
       .catch(() => {
@@ -123,6 +152,34 @@ function FanZoneChannel({ slug }: { slug: string }) {
     void load();
   };
 
+  // 往更早翻一页：以当前最早一条的 id 为锚点前插，忙锁挡住连点。
+  const loadOlder = async () => {
+    const oldest = channel?.comments[0]?.id;
+    if (loadingOlder || oldest == null) return;
+    setLoadingOlder(true);
+    setError(null);
+    try {
+      const res = await fetch(
+        `/api/comments?slug=${encodeURIComponent(slug)}&before=${oldest}&limit=${PAGE_SIZE}`,
+      );
+      const d = await res.json();
+      if (!d.ok) throw new Error("bad response");
+      const older = d.comments as Comment[];
+      mutationSeq.current++;
+      setChannel((prev) =>
+        prev && {
+          ...prev,
+          comments: unionComments(older, prev.comments),
+          hasMore: older.length >= PAGE_SIZE,
+        },
+      );
+    } catch {
+      setError("加载更早留言失败，稍后再试");
+    } finally {
+      setLoadingOlder(false);
+    }
+  };
+
   const send = async () => {
     const submitted = draft;
     const text = submitted.trim();
@@ -147,6 +204,8 @@ function FanZoneChannel({ slug }: { slug: string }) {
         );
         // 等待期间用户又敲了字就保留，只清掉刚发出去的那一版。
         setDraft((prev) => (prev === submitted ? "" : prev));
+        // 头部「N 位粉丝 · N 条留言」是服务端快照，让服务端重渲染跟上。
+        router.refresh();
       } else {
         setError(d.error ?? "发送失败，稍后再试");
       }
@@ -178,6 +237,8 @@ function FanZoneChannel({ slug }: { slug: string }) {
             },
         );
         void load(); // 再和服务端对一次账，数量以服务端为准
+        // 头部留言数同样是服务端快照，删除后同步重渲染。
+        router.refresh();
         listRef.current?.focus();
       } else {
         setError(d?.error ?? "删除失败");
@@ -231,6 +292,19 @@ function FanZoneChannel({ slug }: { slug: string }) {
             className="mt-4 max-h-[420px] overflow-y-auto pr-1 focus-visible:outline focus-visible:outline-1 focus-visible:outline-cyan-500/50"
           >
             <div role="log" aria-live="polite" className="space-y-3">
+              {channel.hasMore && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={loadOlder}
+                    disabled={loadingOlder}
+                    aria-label="加载更早的留言"
+                    className="rounded-lg border border-zinc-700 px-3 py-1 text-xs text-zinc-300 hover:border-cyan-500/40 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {loadingOlder ? "加载中…" : "加载更早的留言"}
+                  </button>
+                </div>
+              )}
               {channel.comments.length === 0 && (
                 <p className="py-8 text-center text-sm text-zinc-400">还没有人留言，来抢第一条。</p>
               )}

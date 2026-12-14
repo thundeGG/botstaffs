@@ -145,6 +145,37 @@ describe("proposals API", () => {
     expect(res.status).toBe(400);
   });
 
+  it("GET honors days and limit within their allowed sets", async () => {
+    const slug = "grok-linkedin-campaign-manager";
+    const db = openDb();
+    // 30 天前和 40 天前各一条：days=7 都看不到，days=30 看到一条，days=90 看到两条。
+    insertProposal(db, { slug, day: shanghaiDay(Date.now() - 30 * DAY), title: "三十天前的提案" });
+    insertProposal(db, { slug, day: shanghaiDay(Date.now() - 40 * DAY), title: "四十天前的提案" });
+    db.close();
+    const get = (q: string) =>
+      GET(new Request(`http://x/api/proposals?slug=${slug}&${q}`)).then((r) => r.json());
+    expect((await get("")).proposals.some((p: { title: string }) => p.title === "三十天前的提案")).toBe(false);
+    const d30 = await get("days=30");
+    expect(d30.proposals.some((p: { title: string }) => p.title === "三十天前的提案")).toBe(true);
+    expect(d30.proposals.some((p: { title: string }) => p.title === "四十天前的提案")).toBe(false);
+    const d90 = await get("days=90&limit=50");
+    expect(d90.proposals.some((p: { title: string }) => p.title === "四十天前的提案")).toBe(true);
+    // limit=1 只回一条。
+    expect((await get("days=90&limit=1")).proposals).toHaveLength(1);
+  });
+
+  it("GET rejects invalid days and limit with 400", async () => {
+    const bad = ["days=0", "days=8", "days=91", "days=abc", "limit=0", "limit=51", "limit=2.5", "limit=xyz"];
+    for (const q of bad) {
+      const res = await GET(new Request(`http://x/api/proposals?slug=dr-eggbot&${q}`));
+      expect(res.status, q).toBe(400);
+    }
+    for (const q of ["days=7", "days=30", "days=90", "limit=1", "limit=50"]) {
+      const res = await GET(new Request(`http://x/api/proposals?slug=dr-eggbot&${q}`));
+      expect(res.status, q).toBe(200);
+    }
+  });
+
   it("GET is public: returns shaped proposals, loggedIn false, canDecide false", async () => {
     const id = seedProposal("公开可见的提案");
     const res = await GET(new Request(`http://x/api/proposals?slug=${SLUG}`));

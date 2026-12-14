@@ -53,16 +53,30 @@ function validId(v: unknown): v is number {
   return typeof v === "number" && Number.isInteger(v) && v >= 1;
 }
 
+// days 只允许 7/30/90：db 的 days=0 表示「今天起」而不是全时段，所以不能用 0 表示全部。
+const DAY_WINDOWS = [7, 30, 90];
+
 export async function GET(request: Request) {
-  const slug = new URL(request.url).searchParams.get("slug");
+  const params = new URL(request.url).searchParams;
+  const slug = params.get("slug");
   const bot = loadCatalog().find((b) => b.slug === slug);
   if (!bot) return Response.json({ ok: false, error: "unknown bot" }, { status: 400 });
+  const daysRaw = params.get("days");
+  const days = daysRaw == null ? 7 : Number(daysRaw);
+  if (!DAY_WINDOWS.includes(days)) {
+    return Response.json({ ok: false, error: "days 参数无效" }, { status: 400 });
+  }
+  const limitRaw = params.get("limit");
+  const limit = limitRaw == null ? 10 : Number(limitRaw);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 50) {
+    return Response.json({ ok: false, error: "limit 参数无效" }, { status: 400 });
+  }
   const session = currentSession(request);
   const db = openDb();
   try {
     const proposals = listProposals(db, bot.slug, {
-      days: 7,
-      limit: 10,
+      days,
+      limit,
       login: session?.login,
     }).map(shape);
     const canDecide = Boolean(

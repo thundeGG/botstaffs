@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import LoginLink from "./LoginLink";
 
 type Status = "proposed" | "accepted" | "shelved";
@@ -46,27 +47,40 @@ const STATUS_STYLE: Record<Status, string> = {
 };
 
 const REFRESH_MS = 30_000;
+// 「加载更多」按 10→20→30→50 递增（单次上限 50）；「查看更早」把窗口 7→30→90 天。
+const LIMIT_STEPS = [10, 20, 30, 50];
+const DAY_STEPS = [7, 30, 90];
 
 export default function ProposalPanel({ slug, author }: { slug: string; author: string }) {
   return <ProposalPanelInner key={slug} slug={slug} author={author} />;
 }
 
 function ProposalPanelInner({ slug, author }: { slug: string; author: string }) {
+  const router = useRouter();
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [state, setState] = useState<PanelState | null>(null);
   const [voting, setVoting] = useState(false);
   const [deciding, setDeciding] = useState<Set<number>>(new Set());
   const [error, setError] = useState<string | null>(null);
+  const [days, setDays] = useState(DAY_STEPS[0]);
+  const [limit, setLimit] = useState(LIMIT_STEPS[0]);
+  const [fullPage, setFullPage] = useState(false);
+  const [growing, setGrowing] = useState(false);
   // 每次本地投票/处理成功后递增：请求期间被它「超车」的加载结果已经过期，直接丢弃，
   // 否则慢返回的旧列表会把刚做的操作盖掉。
   const mutationSeq = useRef(0);
   const loadSeq = useRef(0);
   const pendingDecides = useRef(new Map<number, Status>());
 
-  const load = useCallback((opts: { force?: boolean } = {}) => {
+  // 轮询与手动展开共用同一个加载：沿用当前 days/limit，返回条数 < limit 视为没有更多。
+  const load = useCallback((opts: { force?: boolean; days?: number; limit?: number } = {}) => {
     const seq = mutationSeq.current;
     const my = ++loadSeq.current;
-    return fetch(`/api/proposals?slug=${encodeURIComponent(slug)}`)
+    const wantDays = opts.days ?? DAY_STEPS[0];
+    const wantLimit = opts.limit ?? LIMIT_STEPS[0];
+    return fetch(
+      `/api/proposals?slug=${encodeURIComponent(slug)}&days=${wantDays}&limit=${wantLimit}`,
+    )
       .then((r) => r.json())
       .then((d) => {
         if (!d.ok) throw new Error("bad response");
@@ -76,6 +90,7 @@ function ProposalPanelInner({ slug, author }: { slug: string; author: string }) 
           return pending ? { ...p, status: pending } : p;
         });
         setState({ proposals, loggedIn: d.loggedIn, canDecide: d.canDecide });
+        setFullPage(proposals.length >= wantLimit);
         setStatus("ready");
       })
       .catch(() => {
@@ -85,14 +100,32 @@ function ProposalPanelInner({ slug, author }: { slug: string; author: string }) 
   }, [slug]);
 
   useEffect(() => {
-    load();
-    const timer = setInterval(load, REFRESH_MS);
+    const run = () => load({ days, limit });
+    run();
+    const timer = setInterval(run, REFRESH_MS);
     return () => clearInterval(timer);
-  }, [load]);
+  }, [load, days, limit]);
 
   const retry = () => {
     setStatus("loading");
-    void load();
+    void load({ days, limit });
+  };
+
+  // 加载更多：limit 沿台阶递增；查看更早：days 沿台阶放宽。都不回退现有状态。
+  const grow = async (kind: "limit" | "days") => {
+    if (growing) return;
+    const nextLimit = kind === "limit" ? LIMIT_STEPS[LIMIT_STEPS.indexOf(limit) + 1] : limit;
+    const nextDays = kind === "days" ? DAY_STEPS[DAY_STEPS.indexOf(days) + 1] : days;
+    if (nextLimit == null || nextDays == null) return;
+    setGrowing(true);
+    setError(null);
+    try {
+      await load({ force: true, days: nextDays, limit: nextLimit });
+      setDays(nextDays);
+      setLimit(nextLimit);
+    } finally {
+      setGrowing(false);
+    }
   };
 
   const patch = (id: number, fn: (p: Proposal) => Proposal) =>
@@ -150,17 +183,19 @@ function ProposalPanelInner({ slug, author }: { slug: string; author: string }) 
         pendingDecides.current.delete(id);
         mutationSeq.current++;
         patch(id, (p) => ({ ...p, status: d.status ?? next }));
+        // 头部「已采纳 N 条」是服务端快照，采纳/搁置/恢复后让服务端重渲染。
+        router.refresh();
       } else {
         pendingDecides.current.delete(id);
         mutationSeq.current++;
         setError(d.error ?? "操作失败");
-        void load({ force: true });
+        void load({ force: true, days, limit });
       }
     } catch {
       pendingDecides.current.delete(id);
       mutationSeq.current++;
       setError("网络错误，稍后再试");
-      void load({ force: true });
+      void load({ force: true, days, limit });
     } finally {
       setPending(id, false);
     }
@@ -204,7 +239,7 @@ function ProposalPanelInner({ slug, author }: { slug: string; author: string }) 
         <p className="py-8 text-center text-sm text-zinc-400">还没有提案，等今晚的提炼。</p>
       )}
 
-      {status === "ready" && state && (
+      {status === "ready" && state && state.proposals.length > 0 && (
         <ul className="mt-4 space-y-3">
           {state.proposals.map((p) => (
             <li
@@ -294,6 +329,33 @@ function ProposalPanelInner({ slug, author }: { slug: string; author: string }) 
             </li>
           ))}
         </ul>
+      )}
+
+      {status === "ready" && state && (limit < 50 || days < 90) && (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          {limit < 50 && fullPage && (
+            <button
+              type="button"
+              onClick={() => grow("limit")}
+              disabled={growing}
+              aria-label="加载更多提案"
+              className="rounded-lg border border-zinc-700 px-3 py-1 text-xs text-zinc-300 hover:border-cyan-500/40 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {growing ? "加载中…" : "加载更多"}
+            </button>
+          )}
+          {days < 90 && (
+            <button
+              type="button"
+              onClick={() => grow("days")}
+              disabled={growing}
+              aria-label="查看更早的提案"
+              className="rounded-lg border border-zinc-700 px-3 py-1 text-xs text-zinc-300 hover:border-violet-500/40 hover:text-violet-300 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {growing ? "加载中…" : `查看更早（近 ${DAY_STEPS[DAY_STEPS.indexOf(days) + 1]} 天）`}
+            </button>
+          )}
+        </div>
       )}
     </section>
   );

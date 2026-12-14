@@ -8,6 +8,7 @@ import {
   listComments,
   openDb,
 } from "../lib/db";
+import { mergeComments } from "../components/FanZone";
 import { signSession } from "../lib/session";
 import { DELETE, GET, POST } from "../app/api/comments/route";
 
@@ -73,6 +74,38 @@ describe("comment helpers", () => {
     expect(ids).toEqual(Array.from({ length: 50 }, (_, i) => i + 11));
     expect(listComments(db, "dr-eggbot", { afterId: 60, limit: 10 })).toEqual([]);
     db.close();
+  });
+
+  it("supports beforeId pagination: page before the anchor, ascending, newest last", () => {
+    const db = openDb(":memory:");
+    for (let i = 0; i < 60; i++) {
+      addComment(db, { slug: "dr-eggbot", login: "u", body: `m${i}`, now: t0 + i });
+    }
+    addComment(db, { slug: "pony", login: "u", body: "别的 bot", now: t0 });
+    // 打开最新一页后，最早一条是 m10（id 11）：往前翻应是 m0..m9，升序。
+    const newest = listComments(db, "dr-eggbot");
+    expect(newest[0].body).toBe("m10");
+    const older = listComments(db, "dr-eggbot", { beforeId: newest[0].id });
+    expect(older.map((c) => c.body)).toEqual(Array.from({ length: 10 }, (_, i) => `m${i}`));
+    // 翻到最前面就没有了；其它 slug 的留言不会混进来。
+    expect(listComments(db, "dr-eggbot", { beforeId: older[0].id })).toEqual([]);
+    // 只取前 3 条更早：仍是离锚点最近的 m7..m9，升序。
+    const three = listComments(db, "dr-eggbot", { beforeId: newest[0].id, limit: 3 });
+    expect(three.map((c) => c.body)).toEqual(["m7", "m8", "m9"]);
+    db.close();
+  });
+
+  it("merges loaded-older comments with the latest page by id, deduped and ascending", () => {
+    const c = (id: number) => ({ id, login: "u", name: "u", avatar: "", body: `m${id}`, ts: id });
+    // 已加载更早 1-5 和最新页 6-10，中间有重叠 5-6：去重、升序。
+    const merged = mergeComments([c(1), c(2), c(3), c(4), c(5)], [c(5), c(6), c(7), c(8), c(9), c(10)]);
+    expect(merged.map((x) => x.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    // 最新页里有人删掉了 7：合并后 7 消失，更早的 1-5 保留。
+    const afterDelete = mergeComments(merged, [c(5), c(6), c(8), c(9), c(10), c(11)]);
+    expect(afterDelete.map((x) => x.id)).toEqual([1, 2, 3, 4, 5, 6, 8, 9, 10, 11]);
+    // 空列表两侧都安全。
+    expect(mergeComments([], [c(1)]).map((x) => x.id)).toEqual([1]);
+    expect(mergeComments([c(1)], []).map((x) => x.id)).toEqual([1]);
   });
 
   it("counts comments by user since a timestamp", () => {
@@ -174,6 +207,56 @@ describe("comments API", () => {
   it("POST without a session returns 401", async () => {
     const res = await post("dr-eggbot", { slug: "dr-eggbot", body: "hi" });
     expect(res.status).toBe(401);
+  });
+
+  it("GET pages backwards with before and caps the limit", async () => {
+    const slug = "grok-executive-assistant";
+    const db = openDb();
+    const base = commentCount(db, slug);
+    db.close();
+    for (let i = 1; i <= 120; i++) {
+      const res = await post(slug, { slug, body: `翻页 ${base + i}` }, `pager${i}`);
+      expect(res.status).toBe(200);
+    }
+    const first = await (await GET(new Request(`http://x/api/comments?slug=${slug}`))).json();
+    expect(first.comments).toHaveLength(50);
+    expect(first.count).toBe(base + 120);
+    const oldest = first.comments[0];
+    const older = await (
+      await GET(new Request(`http://x/api/comments?slug=${slug}&before=${oldest.id}&limit=5`))
+    ).json();
+    expect(older.comments).toHaveLength(5);
+    expect(older.comments.map((c: { id: number }) => c.id)).toEqual([
+      oldest.id - 5,
+      oldest.id - 4,
+      oldest.id - 3,
+      oldest.id - 2,
+      oldest.id - 1,
+    ]);
+    expect(older.count).toBe(base + 120);
+    // 上限 100：limit=200 只回 100 条。
+    const capped = await (
+      await GET(new Request(`http://x/api/comments?slug=${slug}&limit=200`))
+    ).json();
+    expect(capped.comments).toHaveLength(100);
+  });
+
+  it("GET rejects invalid before and after+before together with 400", async () => {
+    const bad = [
+      "before=0",
+      "before=-3",
+      "before=abc",
+      "before=1.5",
+      "after=5&before=9",
+      "after=0&before=9",
+    ];
+    for (const q of bad) {
+      const res = await GET(new Request(`http://x/api/comments?slug=dr-eggbot&${q}`));
+      expect(res.status, q).toBe(400);
+    }
+    // 合法的单独使用仍然 200。
+    const ok = await GET(new Request("http://x/api/comments?slug=dr-eggbot&before=999999"));
+    expect(ok.status).toBe(200);
   });
 
   it("POST rejects empty and overlong bodies with 400", async () => {
