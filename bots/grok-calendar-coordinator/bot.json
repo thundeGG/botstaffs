@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-calendar-coordinator",
+  "name": "Calendar Coordinator",
+  "version": "0.1.0",
+  "title": "Get people in the same room. Schedules across calendars and chases the holds nob",
+  "description": {
+    "zh": "把人凑进同一个会议室：跨日历排期，替你去追那些没人有空跟的占位与确认。",
+    "en": "Get people in the same room. Schedules across calendars and chases the holds nobody else has time to chase."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s634fd63ee875502d8df9",
+  "personaKind": "official-summary (auto)"
+}

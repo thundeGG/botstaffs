@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-bug-reproduction",
+  "name": "Bug Reproduction",
+  "version": "0.1.0",
+  "title": "Give engineers reports they can trust. Catches the thread, clicks the same path ",
+  "description": {
+    "zh": "给工程师可信的复现报告：接住线程，在 staging 走同一条路径，抓下失败，产出复现包（步骤、截图、网络记录）。",
+    "en": "Give engineers reports they can trust. Catches the thread, clicks the same path in staging, captures the failure, and drops a repro pack (steps, screenshots, network notes)."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s2d62197e15bd11a1bd63",
+  "personaKind": "official-summary (auto)"
+}

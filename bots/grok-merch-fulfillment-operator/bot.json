@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-merch-fulfillment-operator",
+  "name": "Merch Fulfillment Operator",
+  "version": "0.1.0",
+  "title": "Send merch to the right prospects. Runs outreach, watches the redemption form, p",
+  "description": {
+    "zh": "把周边发给对的潜客：跑外联、盯报名表、在聊天里让你批或驳，每天给供应商发订单表说明何时寄往哪。",
+    "en": "Send merch to the right prospects. Runs outreach, watches the redemption form, pings you to approve/reject submission in chat, and sends your swag vendor a daily order form so they know when and where to dispatch swag."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/se479952f3c9e373dfd64",
+  "personaKind": "official-summary (auto)"
+}

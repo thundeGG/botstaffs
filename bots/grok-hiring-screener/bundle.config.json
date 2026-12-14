@@ -1,0 +1,8 @@
+{
+  "source": "/Volumes/Ray/botstaffs/bots/grok-hiring-screener",
+  "copyDirs": [],
+  "excludeSkills": [],
+  "excludePatterns": [
+    ".DS_Store"
+  ]
+}

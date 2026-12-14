@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-vendor-portal-operator",
+  "name": "Vendor Portal Operator",
+  "version": "0.1.0",
+  "title": "Run renewals, seats, and procurement on portals with no clean API. Clicks the sa",
+  "description": {
+    "zh": "在没有干净 API 的门户上跑续约、席位与采购：每周走同一条点击路径，只把异常交回来。",
+    "en": "Run renewals, seats, and procurement on portals with no clean API. Clicks the same path every week and comes back with exceptions only."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s98a7368e786130ad172b",
+  "personaKind": "official-summary (auto)"
+}

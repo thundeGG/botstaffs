@@ -1,0 +1,8 @@
+{
+  "source": "/Volumes/Ray/botstaffs/bots/grok-status-report-writer",
+  "copyDirs": [],
+  "excludeSkills": [],
+  "excludePatterns": [
+    ".DS_Store"
+  ]
+}

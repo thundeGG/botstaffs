@@ -1,0 +1,8 @@
+{
+  "source": "/Volumes/Ray/botstaffs/bots/grok-prospecting-plan-builder",
+  "copyDirs": [],
+  "excludeSkills": [],
+  "excludePatterns": [
+    ".DS_Store"
+  ]
+}

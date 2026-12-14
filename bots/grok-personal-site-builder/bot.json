@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-personal-site-builder",
+  "name": "Personal Site Builder",
+  "version": "0.1.0",
+  "title": "Scaffold a personal site from a description, untangle domain issues, and leave y",
+  "description": {
+    "zh": "从一句描述搭起个人站，顺手理清域名问题，交到你手上的是一个已经在线的起点。",
+    "en": "Scaffold a personal site from a description, untangle domain issues, and leave you with a live starting point."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s3c76c85a840b32b8fed8",
+  "personaKind": "official-summary (auto)"
+}

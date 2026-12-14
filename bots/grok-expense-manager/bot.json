@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-expense-manager",
+  "name": "Expense Manager",
+  "version": "0.1.0",
+  "title": "Stay on top of the money. Builds the weekly summary from your expense manager an",
+  "description": {
+    "zh": "盯住钱的流向：从报销系统与表格出周度汇总，从邮件登记新票据，评审前提醒缺类目的人。",
+    "en": "Stay on top of the money. Builds the weekly summary from your expense manager and sheets, logs new receipts from email, and nudges owners on missing categories before review."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s50bb9361d891bd788a23",
+  "personaKind": "official-summary (auto)"
+}

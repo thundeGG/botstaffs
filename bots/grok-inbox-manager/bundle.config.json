@@ -1,0 +1,8 @@
+{
+  "source": "/Volumes/Ray/botstaffs/bots/grok-inbox-manager",
+  "copyDirs": [],
+  "excludeSkills": [],
+  "excludePatterns": [
+    ".DS_Store"
+  ]
+}

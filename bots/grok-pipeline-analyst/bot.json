@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-pipeline-analyst",
+  "name": "Pipeline Analyst",
+  "version": "0.1.0",
+  "title": "Walk into pipe with a clean view. Scrubs Salesforce + sheets, flags stalls and c",
+  "description": {
+    "zh": "带着干净的视图进管道评审：清洗 Salesforce 与表格，标出停滞和承诺风险，每周一放上一块记分板。",
+    "en": "Walk into pipe with a clean view. Scrubs Salesforce + sheets, flags stalls and commit risk, and drops a Monday scoreboard."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s98af8b9dcde521e1a9fa",
+  "personaKind": "official-summary (auto)"
+}

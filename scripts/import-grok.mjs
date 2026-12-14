@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 导入 Grok 官方 Bot 到 BotStaff（pending 审核队列，/admin 或 CLI 发布）。
 //   node scripts/import-grok.mjs                 # 导入精选目录（完整 persona 整理稿）
-//   node scripts/import-grok.mjs --crawl [--limit 8] [--allow-summary]
+//   node scripts/import-grok.mjs --crawl [--limit 8] [--allow-summary] [--author SpaceX]
 //                                                # 爬 botshelf 官方列表；目录优先，其余需 --allow-summary 出摘要版
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -98,6 +98,22 @@ export function planImport(entries, takenSlugs) {
   return out;
 }
 
+/**
+ * 从爬到的列表里挑要导入的条目：先按作者过滤（"SpaceX" 即 xAI 官方号），
+ * 再截 limit 条；精选目录里有同名条目就用整理稿，否则 --allow-summary 才出摘要版。
+ * 返回 { entries, pool, missing }：pool 是过滤后的全部官方 Bot，missing 是目录未收录的名称。
+ */
+export function selectFromShelf({ bots, catalog = [], limit = 8, allowSummary = false, author = "" } = {}) {
+  const pool = author ? bots.filter((b) => b.author === author) : bots;
+  const byName = new Map(catalog.map((e) => [e.name, e]));
+  const entries = pool
+    .slice(0, limit)
+    .map((b) => byName.get(b.name) ?? (allowSummary ? summaryEntry(b) : null))
+    .filter(Boolean);
+  const missing = pool.filter((b) => !byName.has(b.name)).map((b) => b.name);
+  return { entries, pool, missing };
+}
+
 function takenSlugs() {
   const slugs = new Set();
   const indexFile = path.join(root, "bots", "index.json");
@@ -157,14 +173,27 @@ if (isMain) {
   const limit = Number(argv[argv.indexOf("--limit") + 1] ?? 8) || 8;
   const catalog = JSON.parse(fs.readFileSync(path.join(root, "scripts", "grok-official.json"), "utf8"));
   let entries = catalog;
+  const author = has("--author") ? argv[argv.indexOf("--author") + 1] : "";
   if (has("--crawl")) {
     const html = execFileSync("curl", ["-fsSL", "--max-time", "30", SHELF_URL], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
     const discovered = parseShelf(html).filter((b) => b.official);
-    console.log(`爬取到 ${discovered.length} 个官方 Bot（botshelf.dev/official）`);
-    const byName = new Map(catalog.map((e) => [e.name, e]));
-    entries = discovered.slice(0, limit).map((b) => byName.get(b.name) ?? (has("--allow-summary") ? summaryEntry(b) : null)).filter(Boolean);
-    const missing = discovered.filter((b) => !byName.has(b.name)).map((b) => b.name);
-    if (missing.length) console.log(`目录未收录（可补充精选 persona）：${missing.slice(0, 20).join(", ")}${missing.length > 20 ? " …" : ""}`);
+    const picked = selectFromShelf({
+      bots: discovered,
+      catalog,
+      limit,
+      allowSummary: has("--allow-summary"),
+      author,
+    });
+    entries = picked.entries;
+    console.log(
+      `爬取到 ${discovered.length} 个官方 Bot（botshelf.dev/official）` +
+        (author ? `，其中作者 ${author} 的 ${picked.pool.length} 个` : ""),
+    );
+    console.log(`本次取 ${entries.length} 个（--limit ${limit}${has("--allow-summary") ? "，允许摘要版" : "，仅精选目录"}）`);
+    if (picked.missing.length)
+      console.log(
+        `目录未收录（可补充精选 persona）：${picked.missing.slice(0, 20).join(", ")}${picked.missing.length > 20 ? " …" : ""}`,
+      );
   }
   const todo = planImport(entries, takenSlugs());
   if (todo.length === 0) {

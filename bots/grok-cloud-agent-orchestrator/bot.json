@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-cloud-agent-orchestrator",
+  "name": "Cloud Agent Orchestrator",
+  "version": "0.1.0",
+  "title": "Keep many cloud agent runs moving without babysitting each one. Kicks off runs, ",
+  "description": {
+    "zh": "同时跑一堆云端 agent 不用逐个盯：发起任务、监控进度、催卡住的，最后汇总成一份报告。",
+    "en": "Keep many cloud agent runs moving without babysitting each one. Kicks off runs, monitors, chases what's stuck, and summarizes the report."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s20b2c65ebeebb7362fa7",
+  "personaKind": "official-summary (auto)"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-find-unused-subscriptions",
+  "name": "Find unused subscriptions",
+  "version": "0.1.0",
+  "title": "See which paid plans you still pay for and no longer use. Reads receipt mail, sh",
+  "description": {
+    "zh": "揪出还在扣钱却不再用的订阅：读账单邮件，列出金额与日期，你挑中哪个才取消哪个。",
+    "en": "See which paid plans you still pay for and no longer use. Reads receipt mail, shows the charge and the date, and cancels one only after you pick it."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s3489a5b1cfc8330c880a",
+  "personaKind": "official-summary (auto)"
+}

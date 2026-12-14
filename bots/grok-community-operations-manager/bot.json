@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-community-operations-manager",
+  "name": "Community Operations Manager",
+  "version": "0.1.0",
+  "title": "Keep the ambassador loop moving. Screens apps, triages DMs across channels, and ",
+  "description": {
+    "zh": "让大使闭环一直转：筛申请、跨频道分流私信、按节奏起草培育内容，社区不再靠人追。",
+    "en": "Keep the ambassador loop moving. Screens apps, triages DMs across channels, and drafts nurture on a cadence so community isn't a full-time chase."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/seb9d6ba6765c64113941",
+  "personaKind": "official-summary (auto)"
+}

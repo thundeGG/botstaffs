@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-seo-aeo-auditor",
+  "name": "SEO / AEO Auditor",
+  "version": "0.1.0",
+  "title": "Track keyword, technical, AI-prompt, and competitor movement in one place. Surfa",
+  "description": {
+    "zh": "关键词、技术、AI 提问与竞品动向一屏看全：说清你在涨还是在丢，标出要修的站点问题，给出能落地的优化方案。",
+    "en": "Track keyword, technical, AI-prompt, and competitor movement in one place. Surfaces whether you're gaining or losing ground, flags site issues that need a fix, and returns an optimization plan you can act on."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sb6d579c33f7a32d0e7af",
+  "personaKind": "official-summary (auto)"
+}

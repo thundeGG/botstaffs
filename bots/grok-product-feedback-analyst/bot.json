@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-product-feedback-analyst",
+  "name": "Product Feedback Analyst",
+  "version": "0.1.0",
+  "title": "Turn scattered product signal into a prioritized view. Collects and clusters fee",
+  "description": {
+    "zh": "把散落的反馈变成有优先级的视图：从已连的数据源收集并聚类，权衡证据与紧迫度，起草分流建议等你批。",
+    "en": "Turn scattered product signal into a prioritized view. Collects and clusters feedback from connected sources, weighs evidence and urgency, and drafts routing recommendations for approval."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s9e2a2591b97ca74fbeaa",
+  "personaKind": "official-summary (auto)"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-try-it-don-t-pay-for-it",
+  "name": "Try it, don't pay for it",
+  "version": "0.1.0",
+  "title": "Start a free trial and leave before it bills. Reads the terms, signs up only aft",
+  "description": {
+    "zh": "试用可以，别被扣费：读条款，你确认续费价与日期之后才注册，在权限还在时取消或提前提醒，并留好取消凭证。",
+    "en": "Start a free trial and leave before it bills. Reads the terms, signs up only after you approve the renewal price and date, cancels while access lasts or reminds you before the charge, and keeps proof of the cancellation."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sb05a64dbd67d4323dcbb",
+  "personaKind": "official-summary (auto)"
+}

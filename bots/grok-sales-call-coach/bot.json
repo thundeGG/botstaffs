@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-sales-call-coach",
+  "name": "Sales Call Coach",
+  "version": "0.1.0",
+  "title": "Leave every call with homework. Reviews Gong calls and leaves timestamped coachi",
+  "description": {
+    "zh": "每通电话都留下作业：复盘 Gong 录音，在挖需、异议与高管气场上打时间戳点评，并给出通话评分。",
+    "en": "Leave every call with homework. Reviews Gong calls and leaves timestamped coaching on discovery, objections, and executive presence, plus a call score."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s8173b3a9c49917de5b2d",
+  "personaKind": "official-summary (auto)"
+}

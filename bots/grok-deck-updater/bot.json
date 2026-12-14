@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-deck-updater",
+  "name": "Deck Updater",
+  "version": "0.1.0",
+  "title": "Leave the room with the slide already moving. Updates your deck from discovery n",
+  "description": {
+    "zh": "会还没散，幻灯片已经在改：会中或会后立刻按纪要更新你的 deck，把下一步一并写进去。",
+    "en": "Leave the room with the slide already moving. Updates your deck from discovery notes mid-call or right after, with next steps baked in."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s2a289081613e5e361c79",
+  "personaKind": "official-summary (auto)"
+}

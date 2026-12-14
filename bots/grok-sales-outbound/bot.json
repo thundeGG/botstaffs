@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-sales-outbound",
+  "name": "Sales Outbound",
+  "version": "0.1.0",
+  "title": "Hand off research and outbound. Researches accounts overnight, scores contacts w",
+  "description": {
+    "zh": "把调研和外联接走：整夜研究客户，按意图给联系人打分，用你的语气起草邮件与 LinkedIn，留一份待批清单。",
+    "en": "Hand off research and outbound. Researches accounts overnight, scores contacts with intent, drafts email and LinkedIn in your voice, and leaves a review list for you to approve."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s8ff03023f140bab479f7",
+  "personaKind": "official-summary (auto)"
+}

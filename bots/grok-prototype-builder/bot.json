@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-prototype-builder",
+  "name": "Prototype Builder",
+  "version": "0.1.0",
+  "title": "Go from ask to something clickable fast. Writes on its computer and comes back w",
+  "description": {
+    "zh": "从一句话需求到能点的东西要很快：在自己的电脑上写，回来时带一张截图和一个在线地址。",
+    "en": "Go from ask to something clickable fast. Writes on its computer and comes back with a screenshot plus a live URL."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s2e4acfb8db3cc0669a1b",
+  "personaKind": "official-summary (auto)"
+}

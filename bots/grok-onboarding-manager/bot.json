@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-onboarding-manager",
+  "name": "Onboarding Manager",
+  "version": "0.1.0",
+  "title": "Give new hires a path, not a pile of links. Builds the checklist, pulls the righ",
+  "description": {
+    "zh": "给新人一条路径，不是一堆链接：建清单、取对的文档、答第一天的问题，把每个诉求转给能解开的人。",
+    "en": "Give new hires a path, not a pile of links. Builds the checklist, pulls the right docs, answers day-one questions, and routes each ask to whoever can unblock it."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s9c881536413c0bbfa776",
+  "personaKind": "official-summary (auto)"
+}

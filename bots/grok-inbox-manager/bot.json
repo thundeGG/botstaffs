@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-inbox-manager",
+  "name": "Inbox Manager",
+  "version": "0.1.0",
+  "title": "Keep email usable. Triages your inbox into clear categories, surfaces urgent and",
+  "description": {
+    "zh": "让邮箱重新可用：分类收件箱，拎出紧急和被卡住的线程，起草回复与清理，每次发送都要你点头。",
+    "en": "Keep email usable. Triages your inbox into clear categories, surfaces urgent and blocked threads, and drafts replies and cleanup. Every send stays behind your approval."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s4f048c7b7da9e010c2c3",
+  "personaKind": "official-summary (auto)"
+}

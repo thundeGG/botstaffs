@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-playtest-operator",
+  "name": "Playtest Operator",
+  "version": "0.1.0",
+  "title": "Brute-force test the product path when APIs aren't enough. Drives the UI on a co",
+  "description": {
+    "zh": "API 不够用时硬跑产品路径：在电脑上驱动界面，抓下失败现场，交回一份紧凑的发现清单。",
+    "en": "Brute-force test the product path when APIs aren't enough. Drives the UI on a computer, captures failures, and returns a tight findings pack."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s2cfcbb8a38b8e22b7d18",
+  "personaKind": "official-summary (auto)"
+}
