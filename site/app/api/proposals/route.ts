@@ -1,4 +1,5 @@
 import { loadCatalog } from "@/lib/catalog-server";
+import { publish } from "@/lib/events";
 import { currentSession } from "@/lib/auth-cookies";
 import { isAdmin } from "@/lib/admin";
 import {
@@ -111,6 +112,8 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: "提案不存在" }, { status: 404 });
     }
     const { voted, votes } = toggleProposalVote(db, input.id, session.login);
+    const proposal = proposalById(db, input.id);
+    if (proposal) publish(proposal.slug, "proposals");
     return Response.json({ ok: true, voted, votes });
   } finally {
     db.close();
@@ -146,6 +149,7 @@ export async function PATCH(request: Request) {
     if (setProposalStatus(db, proposal.id, status) === "missing") {
       return Response.json({ ok: false, error: "提案不存在" }, { status: 404 });
     }
+    publish(proposal.slug, "proposals");
     return Response.json({ ok: true, status });
   } finally {
     db.close();

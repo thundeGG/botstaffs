@@ -71,6 +71,23 @@ function parseArgs(argv) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+async function notifyProposals(slug) {
+  const url = process.env.EVENTS_NOTIFY_URL;
+  const secret = process.env.EVENTS_NOTIFY_SECRET;
+  if (!url || !secret) return;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-events-secret": secret },
+      body: JSON.stringify({ slug }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) console.log(`[通知] ${slug} notify HTTP ${res.status}`);
+  } catch (err) {
+    console.log(`[通知] ${slug} notify 失败：${err instanceof Error ? err.message : String(err)}`);
+  }
+}
+
 async function callLlm({ baseUrl, apiKey, model }, messages) {
   const res = await fetch(`${baseUrl.replace(/\/+$/, "")}/chat/completions`, {
     method: "POST",
@@ -261,6 +278,7 @@ async function main() {
             ? `${bot.slug}  留言 ${total}  提案 ${proposals.length}（dry-run，未写入）`
             : `${bot.slug}  留言 ${total}  新增 ${inserted}  已存在跳过 ${skipped}`,
         );
+        if (!opts.dryRun && inserted > 0) await notifyProposals(bot.slug);
       } catch (err) {
         failures++;
         console.log(`${bot.slug}  出错: ${err instanceof Error ? err.message : String(err)}`);

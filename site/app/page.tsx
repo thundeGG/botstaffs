@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import MarketGrid from "@/components/MarketGrid";
+import RefreshOnReturn from "@/components/RefreshOnReturn";
 import { loadCatalog } from "@/lib/catalog-server";
 import { hireCounts, openDb, ratingSummaries } from "@/lib/db";
 
@@ -41,6 +42,7 @@ export default async function Home() {
       </header>
 
       <MarketGrid bots={bots} hires={hires} ratings={ratings} />
+      <RefreshOnReturn />
 
       <section className="mx-auto mt-20 max-w-6xl px-4">
         <h2 className="text-center text-2xl font-bold text-white">

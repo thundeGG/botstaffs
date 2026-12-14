@@ -21,6 +21,7 @@ cp site/.env.example site/.env.local
 # 编辑 site/.env.local：
 #   GITHUB_CLIENT_ID / GITHUB_CLIENT_SECRET  ← GitHub OAuth App
 #   AUTH_SECRET                              ← openssl rand -hex 32
+#   EVENTS_NOTIFY_SECRET                     ← 站点与提炼脚本共用的随机值
 
 # 3. 一键部署
 bash scripts/deploy.sh
@@ -130,6 +131,10 @@ node scripts/publish-submission.mjs <slug> <version> # 审核通过后发布
 - `LLM_BASE_URL`：如 `http://127.0.0.1:3425/v1`（脚本会请求 `${LLM_BASE_URL}/chat/completions`）
 - `LLM_API_KEY`
 - `LLM_MODEL`
+- `EVENTS_NOTIFY_SECRET`：站点与提炼脚本共用的通知密钥；仅通过环境变量配置
+- `EVENTS_NOTIFY_URL`：提炼脚本侧的通知地址，默认建议为 `https://bot.revis.cn:8443/api/events/notify`
+
+详情页 SSE 需要反向代理不缓冲响应；Caddy 可使用 `flush_interval -1`（或确认默认流式）。站点按单实例运行（如 pm2 单进程），多实例间 SSE 事件不会跨进程同步。
 
 可选：`BOTSTAFFS_DB` 指定库文件，默认是仓库内的 `site/data/botstaffs.db`（按脚本位置解析，与当前目录无关）。
 

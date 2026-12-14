@@ -1,4 +1,5 @@
 import { loadCatalog } from "@/lib/catalog-server";
+import { publish } from "@/lib/events";
 import { currentSession } from "@/lib/auth-cookies";
 import { isAdmin } from "@/lib/admin";
 import {
@@ -117,6 +118,7 @@ export async function POST(request: Request) {
       body: text,
       now,
     });
+    publish(bot.slug, "comments");
     return Response.json({ ok: true, comment: shape(row) });
   } finally {
     db.close();
@@ -132,11 +134,15 @@ export async function DELETE(request: Request) {
   }
   const db = openDb();
   try {
+    const row = db.prepare("SELECT slug FROM comments WHERE id = ?").get(id) as { slug?: string } | undefined;
     const result = deleteComment(db, id, {
       login: session.login,
       admin: isAdmin(session.login, db),
     });
-    if (result === "deleted") return Response.json({ ok: true });
+    if (result === "deleted") {
+      if (row?.slug) publish(row.slug, "comments");
+      return Response.json({ ok: true });
+    }
     if (result === "forbidden") {
       return Response.json({ ok: false, error: "只能删除自己的留言" }, { status: 403 });
     }

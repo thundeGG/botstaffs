@@ -4,6 +4,7 @@ import { loadCatalog } from "@/lib/catalog-server";
 import { CATEGORY_LABELS } from "@/lib/catalog";
 import { leaderboard, openDb, totalInstalls } from "@/lib/db";
 import { fillBoard } from "@/lib/leaderboard-fill";
+import RefreshOnReturn from "@/components/RefreshOnReturn";
 
 const PERIODS = {
   week: { label: "周榜", days: 7 },
@@ -46,6 +47,7 @@ export default async function Leaderboard({
   return (
     <main className="flex-1 bg-zinc-950 pb-20">
       <div className="mx-auto max-w-4xl px-4 pt-12">
+        <RefreshOnReturn />
         <Link href="/" className="font-mono text-sm text-cyan-400 hover:underline">
           ← 返回市场
         </Link>

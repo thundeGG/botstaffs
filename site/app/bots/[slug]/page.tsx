@@ -7,6 +7,8 @@ import InstallPanel from "@/components/InstallPanel";
 import RatingPanel from "@/components/RatingPanel";
 import FanZone from "@/components/FanZone";
 import ProposalPanel from "@/components/ProposalPanel";
+import BotLiveRefresh from "@/components/BotLiveRefresh";
+import RefreshOnReturn from "@/components/RefreshOnReturn";
 import BotTabs from "@/components/BotTabs";
 import { CATEGORY_LABELS } from "@/lib/catalog";
 import { loadCatalog } from "@/lib/catalog-server";
@@ -93,6 +95,8 @@ export default async function BotDetail({
             </div>
             <InstallPanel bot={bot} />
             <RatingPanel slug={bot.slug} />
+            <RefreshOnReturn />
+            <BotLiveRefresh slug={slug} />
             <div className="rounded-2xl border border-cyan-500/15 bg-zinc-900/70 p-5 text-xs text-zinc-400">
               <p className="font-mono text-cyan-300">档案校验</p>
               <p className="mt-2 break-all font-mono">SHA-256 {bot.sha256}</p>

@@ -50,6 +50,15 @@ const MAX_LEN = 500;
 const PAGE_SIZE = 50;
 const POLL_MS = 10_000;
 const NEAR_BOTTOM_PX = 80;
+const FULL_REFRESH_EVERY = 6;
+
+export function pollingMode(maxId: number | null, pollCount: number): "full" | "incremental" {
+  return maxId == null || pollCount % FULL_REFRESH_EVERY === 0 ? "full" : "incremental";
+}
+
+export function nextPollCount(pollCount: number): number {
+  return pollCount + 1;
+}
 
 function timeText(ts: number): string {
   const diff = Date.now() - ts;
@@ -101,22 +110,36 @@ function FanZoneChannel({ slug }: { slug: string }) {
   // 本地发送/删除时递增；请求期间发生过本地变更的轮询结果可能已过期，直接丢弃。
   const mutationSeq = useRef(0);
   const loadSeq = useRef(0);
+  const channelRef = useRef<Channel | null>(null);
+  const liveRef = useRef(false);
+  useEffect(() => {
+    channelRef.current = channel;
+  }, [channel]);
 
   // 每次都取最新一页并与已加载的更早留言合并：别人删掉/新发的留言会同步进来，
   // 但已翻出来的历史页不会丢。是否还有更早留言以最新一页拉满与否为准。
-  const load = useCallback(() => {
+  const pollCount = useRef(0);
+  const load = useCallback((mode: "full" | "incremental" = "full") => {
     const seq = mutationSeq.current;
     const my = ++loadSeq.current;
-    return fetch(`/api/comments?slug=${encodeURIComponent(slug)}`)
+    const maxId = channelRef.current?.comments.at(-1)?.id;
+    const query = mode === "incremental" && maxId != null ? `&after=${maxId}` : "";
+    return fetch(`/api/comments?slug=${encodeURIComponent(slug)}${query}`)
       .then((r) => r.json())
       .then((d) => {
         if (!d.ok) throw new Error("bad response");
         if (my !== loadSeq.current || seq !== mutationSeq.current) return;
         const latest = d.comments as Comment[];
         setChannel((prev) => ({
-          comments: prev ? mergeComments(prev.comments, latest) : latest,
+          comments:
+            mode === "incremental" && prev
+              ? unionComments(prev.comments, latest)
+              : prev
+                ? mergeComments(prev.comments, latest)
+                : latest,
           count: d.count,
-          hasMore: latest.length >= PAGE_SIZE,
+          hasMore:
+            mode === "incremental" && prev ? prev.hasMore : latest.length >= PAGE_SIZE,
           loggedIn: d.loggedIn,
           me: d.me,
           admin: d.admin,
@@ -130,9 +153,46 @@ function FanZoneChannel({ slug }: { slug: string }) {
   }, [slug]);
 
   useEffect(() => {
-    load();
-    const timer = setInterval(load, POLL_MS);
-    return () => clearInterval(timer);
+    let timer: number | null = null;
+    const pause = () => {
+      if (timer != null) { window.clearInterval(timer); timer = null; }
+    };
+    const run = () => {
+      if (document.visibilityState === "hidden" || liveRef.current) return;
+      pollCount.current = nextPollCount(pollCount.current);
+      void load(pollingMode(channelRef.current?.comments.at(-1)?.id ?? null, pollCount.current));
+    };
+    const onLive = (event: Event) => {
+      const detail = (event as CustomEvent<{ kind: string; connected?: boolean; type?: string }>).detail;
+      if (detail.kind === "status") {
+        liveRef.current = Boolean(detail.connected);
+        if (liveRef.current) {
+          pause();
+          void load("full");
+        } else {
+          start();
+        }
+      } else if (detail.kind === "update" && detail.type === "comments") void load("full");
+    };
+    const start = () => {
+      if (timer == null && document.visibilityState === "visible" && !liveRef.current) timer = window.setInterval(run, POLL_MS);
+    };
+    const resume = () => {
+      if (document.visibilityState === "visible") { void load("full"); start(); }
+    };
+    start();
+    void load("full");
+    window.addEventListener("focus", resume);
+    window.addEventListener("pageshow", resume);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("botstaff:live", onLive);
+    return () => {
+      pause();
+      window.removeEventListener("focus", resume);
+      window.removeEventListener("pageshow", resume);
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("botstaff:live", onLive);
+    };
   }, [load]);
 
   const comments = channel?.comments;

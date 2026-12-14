@@ -71,6 +71,7 @@ function ProposalPanelInner({ slug, author }: { slug: string; author: string }) 
   const mutationSeq = useRef(0);
   const loadSeq = useRef(0);
   const pendingDecides = useRef(new Map<number, Status>());
+  const liveRef = useRef(false);
 
   // 轮询与手动展开共用同一个加载：沿用当前 days/limit，返回条数 < limit 视为没有更多。
   const load = useCallback((opts: { force?: boolean; days?: number; limit?: number } = {}) => {
@@ -100,10 +101,33 @@ function ProposalPanelInner({ slug, author }: { slug: string; author: string }) 
   }, [slug]);
 
   useEffect(() => {
-    const run = () => load({ days, limit });
-    run();
+    const run = () => {
+      if (document.visibilityState === "hidden" || liveRef.current) return;
+      void load({ days, limit });
+    };
+    const onLive = (event: Event) => {
+      const detail = (event as CustomEvent<{ kind: string; connected?: boolean; type?: string }>).detail;
+      if (detail.kind === "status") {
+        liveRef.current = Boolean(detail.connected);
+        if (detail.connected) void load({ force: true, days, limit });
+      } else if (detail.kind === "update" && detail.type === "proposals") void load({ force: true, days, limit });
+    };
+    const resume = () => {
+      if (document.visibilityState === "visible") void load({ force: true, days, limit });
+    };
+    void load({ days, limit });
     const timer = setInterval(run, REFRESH_MS);
-    return () => clearInterval(timer);
+    window.addEventListener("focus", resume);
+    window.addEventListener("pageshow", resume);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("botstaff:live", onLive);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", resume);
+      window.removeEventListener("pageshow", resume);
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("botstaff:live", onLive);
+    };
   }, [load, days, limit]);
 
   const retry = () => {
