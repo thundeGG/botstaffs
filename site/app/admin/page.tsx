@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import AdminPublished from "@/components/AdminPublished";
+import LoginLink from "@/components/LoginLink";
 
 type Submission = {
   id: number;
@@ -122,9 +123,7 @@ export default function AdminPage() {
           </div>
           <p className="mt-4 text-center text-xs text-zinc-600">
             或{" "}
-            <a href="/api/auth/login" className="text-cyan-400 hover:underline">
-              GitHub 登录
-            </a>
+            <LoginLink className="text-cyan-400 hover:underline">GitHub 登录</LoginLink>
             （限管理员名单）
           </p>
         </div>

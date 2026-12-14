@@ -128,6 +128,14 @@ body {
   color: #155e75;
 }
 
+.persona {
+  overflow-wrap: anywhere;
+}
+
+.persona pre {
+  overflow-x: auto;
+}
+
 .persona h1 {
   font-size: 1.4rem;
   font-weight: 800;

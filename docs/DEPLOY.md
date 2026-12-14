@@ -94,7 +94,8 @@ cd botstaffs && bash scripts/deploy.sh
 
 - SQLite 库与上传包在 `site/data/`（已 gitignore，**拉取更新不会覆盖**）
 - 备份：`tar czf botstaff-data-$(date +%F).tar.gz site/data`
-- 表：install_events（去重安装）、hire_events（聘请点击）、ratings（评分）、submissions（待审核上传）
+- 表：install_events（去重安装）、hire_events（聘请点击）、ratings（评分）、submissions（待审核上传）、
+  comments（粉丝留言）、proposals / proposal_votes（共建提案与应援）
 
 ## 待审核上传的发布
 
@@ -118,6 +119,56 @@ node scripts/publish-submission.mjs <slug> <version> # 审核通过后发布
 - 环境变量 `ADMIN_LOGINS` / `ADMIN_USER` 中的管理员在页面里只读，不能移除。
 - 普通管理员看不到入口，直接请求 `/api/admin/users` 也会返回 403。
 - 超级管理员默认同时拥有审核台权限，不受 `ADMIN_LOGINS` 限制。
+
+## 夜间提炼
+
+每个 Bot 详情页的「共建提案」来自粉丝留言：每晚把前一天（东八区）的留言交给大模型，提炼成最多 5 条优化建议，
+写入 SQLite 的 `proposals` 表（作者在页面上采纳 / 搁置，粉丝可以应援）。
+
+脚本需要三个环境变量（OpenAI 兼容接口），不读 dotenv，也不要把 key 写进仓库：
+
+- `LLM_BASE_URL`：如 `http://127.0.0.1:3425/v1`（脚本会请求 `${LLM_BASE_URL}/chat/completions`）
+- `LLM_API_KEY`
+- `LLM_MODEL`
+
+可选：`BOTSTAFFS_DB` 指定库文件，默认是仓库内的 `site/data/botstaffs.db`（按脚本位置解析，与当前目录无关）。
+
+建议把三个变量写进一个只有部署用户可读的文件（如 `~/.botstaff-llm.env`，每行 `export KEY=value`，`chmod 600`），
+crontab 里先 source 再运行。凌晨 1 点提炼「前一天」的留言，需要显式传昨天的日期。
+
+cron 的 PATH 很短，通常找不到 nvm / 自装的 node，所以 crontab 里要写 **node 的绝对路径**。
+在服务器上先查出来：`command -v node`，把结果填进下面的 `/usr/local/bin/node`（以你查到的为准）：
+
+```cron
+0 1 * * * . ~/.botstaff-llm.env && cd /path/to/botstaffs && /usr/local/bin/node scripts/extract-proposals.mjs --day "$(TZ=Asia/Shanghai date -d yesterday +\%F)" >> site/data/extract.log 2>&1
+```
+
+（macOS 的 `date` 没有 `-d`，改用 `date -v-1d +\%F`。）不带 `--day` 时处理的是「今天」，凌晨跑会几乎没有留言。
+也可以把 crontab 改到每天 23:50 运行，此时默认的「今天」就是当天。cron 里 `%` 要写成 `\%`。
+升级 node 或换 nvm 版本后记得回来更新这个绝对路径。
+
+```bash
+node scripts/extract-proposals.mjs --help                        # 用法
+node scripts/extract-proposals.mjs --day 2026-12-13 --dry-run    # 只看结果，不写库
+node scripts/extract-proposals.mjs --slug dr-eggbot --min-comments 1
+node scripts/extract-proposals.mjs --day 2026-12-13 --slug pony --force  # 明知会多出近义提案时才用
+```
+
+- **已结束的日子，每个 Bot 只提炼一次**：该日（早于东八区今天）已有提案就跳过（日志
+  `已有提案，跳过（--force 可重跑）`），不再调用模型。所以 cron 跑过之后再手动跑同一天是安全的，不会翻倍。
+- **进行中的「今天」不受这条限制**：白天手动跑一次（只有部分留言）不会挡住次日凌晨对完整一天的提炼；
+  但今天反复手动跑，模型换了说法就会多出近义提案（标题完全相同的仍被唯一索引挡掉）。
+- `--force` 才会重跑一个已结束且已有提案的日子。`(slug, day, title)` 唯一索引只挡得住**标题完全相同**的提案，
+  真实模型第二次往往换一种说法，于是会多出一批近义提案 —— 这正是 `--force` 平时（含 cron）不要加的原因。
+- 留言正文对模型来说是不可信数据：规则放在 system 消息里，留言只以 JSON 数据块的形式放在 user 消息里；
+  页面上的提案标有「AI 提炼」，作者可以采纳或搁置，没有额外的人工预审。
+- 任一 Bot 出错（模型超时、返回异常等）时，脚本仍会处理完其余 Bot，最后以退出码 1 结束，方便 cron / 监控发现。
+- 同一个库同时只允许一个写库的提炼进程：库文件旁会建 `<库>.extract.lock`（`--dry-run` 不加锁）。
+  再启动第二个会报错退出（退出码 1）；锁文件超过 10 分钟会提示旧锁并同样退出，**不会自动删除**，
+  确认没有提炼进程在跑后手动删除该文件即可。
+- 已采纳 / 已搁置的提案不受重跑影响，状态保持原样。
+- 当天留言少于 `--min-comments`（默认 3）的 Bot 会跳过；某个 Bot 出错只记一行日志，不影响其他 Bot。
+- LLM 环境变量缺失时脚本直接报错退出（退出码 1），不会碰数据库。
 
 ## 排障
 

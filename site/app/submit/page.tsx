@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { collectFolder } from "@/lib/folder-zip";
+import LoginLink from "@/components/LoginLink";
 
 type User = { login: string; avatar: string } | null;
 
@@ -163,12 +164,9 @@ export default function SubmitPage() {
         ) : (
           <div className="mt-8 rounded-2xl border border-cyan-500/20 bg-zinc-900/70 p-6 text-center">
             <p className="text-zinc-400">提交 Bot 需要先登录</p>
-            <a
-              href="/api/auth/login"
-              className="mt-4 inline-block rounded-lg border border-cyan-500/40 px-4 py-2 font-mono text-cyan-300 hover:bg-cyan-500/10"
-            >
+            <LoginLink className="mt-4 inline-block rounded-lg border border-cyan-500/40 px-4 py-2 font-mono text-cyan-300 hover:bg-cyan-500/10">
               GitHub 登录
-            </a>
+            </LoginLink>
           </div>
         )}
       </div>

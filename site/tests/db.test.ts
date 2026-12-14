@@ -91,3 +91,37 @@ describe("ratings", () => {
     db.close();
   });
 });
+describe("connection setup", () => {
+  it("waits up to 5s on a locked database instead of failing immediately", () => {
+    const db = openDb(":memory:");
+    const row = db.prepare("PRAGMA busy_timeout").get() as { timeout: number };
+    expect(row.timeout).toBe(5000);
+    db.close();
+  });
+});
+
+describe("bot page idol stats", () => {
+  it("counts distinct commenters and recent proposals per bot", async () => {
+    const { addComment, proposalCountSince, fanCount } = await import("../lib/db");
+    const { insertProposal } = await import("../lib/db");
+    const db = openDb(":memory:");
+    const t0 = 1_700_000_000_000;
+    addComment(db, { slug: "pony", login: "alice", body: "a", now: t0 });
+    addComment(db, { slug: "pony", login: "alice", body: "b", now: t0 + 1 });
+    addComment(db, { slug: "pony", login: "bob", body: "c", now: t0 + 2 });
+    addComment(db, { slug: "other", login: "carol", body: "d", now: t0 + 3 });
+    expect(fanCount(db, "pony")).toBe(2);
+    expect(fanCount(db, "other")).toBe(1);
+    expect(fanCount(db, "nobody")).toBe(0);
+
+    insertProposal(db, { slug: "pony", day: "2026-12-01", title: "old", now: t0 - DAY });
+    insertProposal(db, { slug: "pony", day: "2026-12-13", title: "new", now: t0 });
+    insertProposal(db, { slug: "pony", day: "2026-12-13", title: "newer", now: t0 + 1 });
+    insertProposal(db, { slug: "other", day: "2026-12-13", title: "elsewhere", now: t0 });
+    expect(proposalCountSince(db, "pony", t0 - DAY)).toBe(3);
+    expect(proposalCountSince(db, "pony", t0 - 1000)).toBe(2);
+    expect(proposalCountSince(db, "pony", t0)).toBe(2);
+    expect(proposalCountSince(db, "pony", t0 + 5)).toBe(0);
+    db.close();
+  });
+});

@@ -1,6 +1,13 @@
 import { exchangeCode, fetchGithubUser } from "@/lib/github-oauth";
 import { signSession } from "@/lib/session";
-import { getCookie, sessionCookie, STATE_COOKIE } from "@/lib/auth-cookies";
+import {
+  clearedNextCookie,
+  getCookie,
+  NEXT_COOKIE,
+  safeNextPath,
+  sessionCookie,
+  STATE_COOKIE,
+} from "@/lib/auth-cookies";
 
 const WEEK_SEC = 7 * 24 * 60 * 60;
 
@@ -24,13 +31,18 @@ export async function GET(request: Request) {
       { login: user.login, id: user.id, avatar: user.avatar_url, exp: Date.now() + WEEK_SEC * 1000 },
       authSecret,
     );
-    return new Response(null, {
-      status: 302,
-      headers: {
-        location: "/",
-        "set-cookie": sessionCookie(session, WEEK_SEC),
-      },
-    });
+    const rawNext = getCookie(request, NEXT_COOKIE) ?? "";
+    let decodedNext = "";
+    try {
+      decodedNext = decodeURIComponent(rawNext);
+    } catch {
+      // Malformed cookie: fall back to the home page.
+    }
+    const next = safeNextPath(decodedNext);
+    const headers = new Headers({ location: next });
+    headers.append("set-cookie", sessionCookie(session, WEEK_SEC));
+    headers.append("set-cookie", clearedNextCookie());
+    return new Response(null, { status: 302, headers });
   } catch {
     return Response.json({ ok: false, error: "oauth exchange failed" }, { status: 502 });
   }

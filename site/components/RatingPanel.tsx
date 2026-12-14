@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import LoginLink from "./LoginLink";
 
 type RatingState = {
   avg: number;
@@ -49,7 +50,7 @@ export default function RatingPanel({ slug }: { slug: string }) {
         {state && state.count > 0 && (
           <span className="font-mono text-sm text-amber-400">
             ★ {state.avg.toFixed(1)}{" "}
-            <span className="text-xs text-zinc-500">({state.count} 人)</span>
+            <span className="text-xs text-zinc-400">({state.count} 人)</span>
           </span>
         )}
       </div>
@@ -69,20 +70,18 @@ export default function RatingPanel({ slug }: { slug: string }) {
         ))}
       </div>
       {state?.mine != null && (
-        <p className="mt-2 text-xs text-zinc-500">你的评分：{state.mine} ★（可修改）</p>
+        <p className="mt-2 text-xs text-zinc-400">你的评分：{state.mine} ★（可修改）</p>
       )}
       {msg && (
         <p className="mt-2 text-xs text-zinc-400">
           {msg}{" "}
           {!state?.loggedIn && (
-            <a href="/api/auth/login" className="text-cyan-400 hover:underline">
-              GitHub 登录 →
-            </a>
+            <LoginLink className="text-cyan-400 hover:underline">GitHub 登录 →</LoginLink>
           )}
         </p>
       )}
       {state?.count === 0 && !msg && (
-        <p className="mt-2 text-xs text-zinc-600">暂无评分，登录后来打第一颗星</p>
+        <p className="mt-2 text-xs text-zinc-400">暂无评分，登录后来打第一颗星</p>
       )}
     </div>
   );

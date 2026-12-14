@@ -7,6 +7,19 @@ describe("loadPersona", () => {
     expect(text).toContain("Dr. Eggbot");
     expect(text?.startsWith("---")).toBe(false);
   });
+  it("drops only the leading H1s that repeat the bot name", () => {
+    const text = loadPersona("pony", "Pony") ?? "";
+    expect(text.startsWith("#")).toBe(false);
+    expect(text).not.toMatch(/^Pony\s*$/m);
+    // Everything after the headings is kept.
+    expect(text).toContain("来源：OpenBot");
+
+    // A different leading H1 (e.g. an uploaded pack's "# 快速开始") is content.
+    const other = loadPersona("dr-eggbot", "Not The Bot Name") ?? "";
+    expect(other.startsWith("# Dr. Eggbot")).toBe(true);
+    // Without a name nothing is stripped (backwards-compatible default).
+    expect(loadPersona("dr-eggbot")?.startsWith("# Dr. Eggbot")).toBe(true);
+  });
   it("rejects traversal and unknown slugs", () => {
     expect(loadPersona("../etc")).toBeNull();
     expect(loadPersona("no-such-bot")).toBeNull();

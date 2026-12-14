@@ -34,8 +34,8 @@ export default function InstallPanel({ bot }: { bot: Bot }) {
           </button>
         ))}
       </div>
-      <p className="mt-4 text-xs text-zinc-500">复制命令到终端运行（需 Node.js ≥ 20）：</p>
-      <code className="mt-1 block break-all rounded-lg bg-black p-3 font-mono text-xs text-emerald-400">
+      <p className="mt-4 text-xs text-zinc-400">复制命令到终端运行（需 Node.js ≥ 20）：</p>
+      <code className="mt-1 block overflow-x-auto whitespace-pre-wrap break-words rounded-lg bg-black p-3 font-mono text-xs text-emerald-400">
         {installCommand(bot, host)}
       </code>
       <div className="mt-4 flex gap-2">
