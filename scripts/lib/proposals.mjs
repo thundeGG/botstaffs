@@ -105,9 +105,12 @@ export function buildMessages({ botName, slug, day, comments, limit = 5 }) {
  * 某个 Bot 要不要跑提炼。纯函数，便于单测。
  * 入参：{commentCount, minComments, existingProposals, force, dayEnded}
  * 返回：{run, reason}，reason ∈ run | few-comments | already-done
- * 已结束的自然日（dayEnded）只提炼一次：模型换个说法就会绕过 (slug, day, title) 唯一索引，
- * 重跑会堆出一批近义提案，所以按天拦住，除非 --force。
- * 进行中的「今天」不拦：当天手动跑过一次（可能只有部分留言）不应该挡住次日凌晨对完整一天的提炼。
+ * existingProposals 的含义由调用方决定（extract-proposals.mjs）：已结束的一天只统计
+ * 「该日结束之后写入」的提案，所以白天手动跑出的部分结果不算已提炼，不会挡住凌晨补跑；
+ * 代价是补跑会把同一天重新提炼一遍，可能多出措辞相近的重复提案（唯一索引只挡完全相同的标题）。
+ * 已结束的一天完整提炼过一次就不再调用模型：模型换个说法就能绕过 (slug, day, title) 唯一索引，
+ * 重复调用只会堆近义提案，所以拦住，除非 --force。
+ * 还没结束的一天（进行中的今天、或未来的日期）不拦，可以反复补跑。
  */
 export function shouldRun({ commentCount, minComments, existingProposals = 0, force = false, dayEnded = true }) {
   if (commentCount < minComments) return { run: false, reason: "few-comments" };

@@ -186,6 +186,16 @@ describe("comments API", () => {
     ).toBe(200);
   });
 
+  it("POST rejects a JSON body that is not a plain object with 400", async () => {
+    // request.json() 会老实返回 null / [] / 数字，直接读 input.slug 会抛 TypeError 变成 500。
+    expect((await post("dr-eggbot", null, "null-body")).status).toBe(400);
+    expect((await post("dr-eggbot", [], "array-body")).status).toBe(400);
+    expect((await post("dr-eggbot", "文本", "string-body")).status).toBe(400);
+    expect((await post("dr-eggbot", 42, "number-body")).status).toBe(400);
+    // 没登录时仍然是 401，登录检查优先于 body 校验。
+    expect((await post("dr-eggbot", null)).status).toBe(401);
+  });
+
   it("POST returns the inserted comment", async () => {
     const res = await post("dr-eggbot", { slug: "dr-eggbot", body: "  带空格  " }, "shaper");
     expect(res.status).toBe(200);

@@ -144,9 +144,9 @@ test("parseProposals dedupes titles and honors the limit", () => {
   assert.equal(parseProposals(JSON.stringify({ proposals: items })).length, 5);
 });
 
-test("shouldRun skips a bot that already has proposals on a finished day", () => {
-  // 真实模型第二次会把同样的建议换个说法，绕过 (slug, day, title) 唯一索引，
-  // 所以已结束的那天一旦有提案就不再调用模型。
+test("shouldRun skips a bot that was already distilled after a finished day ended", () => {
+  // 调用方给 existingProposals 计数时只算「该日结束之后写入」的提案（见 extract-proposals.mjs），
+  // 所以这里 existingProposals > 0 就代表这一夜已经完整提炼过，再跑只会堆近义提案。
   assert.deepEqual(
     shouldRun({ commentCount: 10, minComments: 3, existingProposals: 3, dayEnded: true }),
     { run: false, reason: "already-done" },
@@ -159,8 +159,8 @@ test("shouldRun skips a bot that already has proposals on a finished day", () =>
   assert.equal(shouldRun({ commentCount: 10, minComments: 3, existingProposals: 1 }).reason, "already-done");
 });
 
-test("shouldRun does not block an in-progress day", () => {
-  // 当天白天手动跑过一次（只有部分留言），不应挡住次日凌晨对完整一天的提炼。
+test("shouldRun does not block a day that has not ended", () => {
+  // 白天/进行中的日子手动跑过一次（只有部分留言）不算已提炼，不该挡住次日凌晨对完整一天的提炼。
   assert.deepEqual(
     shouldRun({ commentCount: 10, minComments: 3, existingProposals: 3, dayEnded: false }),
     { run: true, reason: "run" },
@@ -203,6 +203,18 @@ test("shouldRun gates on the comment threshold first", () => {
 const PAST_DAY = "2026-01-15"; // 早已结束的一天
 const scriptFile = path.join(here, "..", "scripts", "extract-proposals.mjs");
 
+// 不带 --slug 时脚本按 bots/index.json 的顺序处理，取首尾两个来验证「失败后继续」。
+const catalogSlugs = JSON.parse(
+  fs.readFileSync(path.join(here, "..", "bots", "index.json"), "utf8"),
+).bots.map((b) => b.slug);
+const FIRST_BOT = catalogSlugs[0];
+const LAST_BOT = catalogSlugs[catalogSlugs.length - 1];
+
+const COMMENTS_DDL = `CREATE TABLE comments (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, user_login TEXT NOT NULL,
+  user_name TEXT NOT NULL DEFAULT '', user_avatar TEXT NOT NULL DEFAULT '',
+  body TEXT NOT NULL, created_at INTEGER NOT NULL);`;
+
 // 假模型跑在单独进程里（spawnSync 会阻塞本进程的事件循环，同进程的 server 无法应答）。
 // 每次请求都记到 requests.jsonl；title 逐次换说法；failSlug 对应的 Bot 返回 HTTP 500。
 async function makeEnv(t, { schema = "full", seed = { pony: 3 }, day = PAST_DAY, failSlug = "", titles } = {}) {
@@ -217,11 +229,18 @@ async function makeEnv(t, { schema = "full", seed = { pony: 3 }, day = PAST_DAY,
   if (schema === "full") {
     // PROPOSALS_DDL 现在也建 comments 表，这里同时验证了「新库先跑 cron」不会缺表。
     db.exec(PROPOSALS_DDL);
+  } else if (schema === "comments-only") {
+    db.exec(COMMENTS_DDL);
+  } else if (schema === "broken-proposals") {
+    // comments 正常，proposals 表存在但缺列：脚本的 CREATE TABLE IF NOT EXISTS 会跳过它，
+    // 于是 INSERT 的预处理抛错。用来验证「拿到锁之后才遇到的致命错误」也会释放锁。
+    db.exec(`${COMMENTS_DDL}
+CREATE TABLE proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT, day TEXT, title TEXT);`);
+  } else if (schema === "empty") {
+    // 站点从没跑过的库：一张表都没有（dry-run 只读，不能顺手建表）。
+    db.exec("CREATE TABLE unrelated (x INTEGER);");
   } else {
-    db.exec(`CREATE TABLE comments (
-      id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL, user_login TEXT NOT NULL,
-      user_name TEXT NOT NULL DEFAULT '', user_avatar TEXT NOT NULL DEFAULT '',
-      body TEXT NOT NULL, created_at INTEGER NOT NULL);`);
+    throw new Error(`未知 schema: ${schema}`);
   }
   for (const [slug, n] of Object.entries(seed)) {
     for (let i = 0; i < n; i++) {
@@ -347,12 +366,15 @@ test("extract-proposals reruns partial daytime proposals after day end", async (
   assert.equal(e.requests().length, 1);
 });
 
-test("extract-proposals still re-runs an in-progress day (guard is for finished days only)", async (t) => {
-  const today = todayInShanghai();
-  const e = await makeEnv(t, { day: today });
-  const args = ["--slug", "pony", "--day", today];
+test("extract-proposals keeps re-running a day that has not ended", async (t) => {
+  // 「未结束的一天」取东八区的明天：走的是和「今天」一样的 dayEnded=false 分支，
+  // 但要过 24 小时才会翻页成已结束，所以三次 spawn 之间绝不会因为跨午夜而突然被守卫拦下。
+  const openDay = todayInShanghai(Date.now() + 24 * 60 * 60 * 1000);
+  assert.equal(isDayEnded(openDay), false);
+  const e = await makeEnv(t, { day: openDay });
+  const args = ["--slug", "pony", "--day", openDay];
   assert.match(e.run(...args), /新增 1/);
-  // 当天再跑：不被拦；模型换了说法所以多一条，标题相同的仍被唯一索引挡掉。
+  // 同一天再跑：不被拦；模型换了说法所以多一条，标题相同的仍被唯一索引挡掉。
   assert.match(e.run(...args), /新增 1/);
   assert.equal(e.count(), 2);
   assert.match(e.run(...args), /新增 0  已存在跳过 1/);
@@ -398,19 +420,23 @@ test("extract-proposals --dry-run prints proposals but writes nothing (no tables
 });
 
 test("extract-proposals keeps going when one bot fails, then exits 1", async (t) => {
-  const e = await makeEnv(t, { seed: { "dr-eggbot": 3, pony: 3 }, failSlug: "pony" });
+  // 让清单里「第一个」Bot 失败，再断言「最后一个」仍被处理：失败点在前面，才能证明循环
+  // 没有在中途 break 或提前退出（反过来让最后一个失败，前面的早已跑完，什么都验不到）。
+  assert.notEqual(FIRST_BOT, LAST_BOT, "bots/index.json 至少要有两个 Bot 才能验失败隔离");
+  const e = await makeEnv(t, { seed: { [FIRST_BOT]: 3, [LAST_BOT]: 3 }, failSlug: FIRST_BOT });
   const r = e.runRaw("--day", e.day);
   assert.equal(r.status, 1, `应以 1 退出\n${r.stdout}\n${r.stderr}`);
-  assert.match(r.stdout, /pony  出错: LLM HTTP 500/);
-  assert.match(r.stdout, /dr-eggbot  留言 3  新增 1/);
+  assert.match(r.stdout, new RegExp(`${FIRST_BOT}  出错: LLM HTTP 500`));
+  assert.match(r.stdout, new RegExp(`${LAST_BOT}  留言 3  新增 1`));
   assert.match(r.stdout, /完成，1 个 Bot 出错/);
-  // 另一个 Bot 照常处理并入库；失败的没有写入。
-  assert.equal(e.count("dr-eggbot"), 1);
-  assert.equal(e.count("pony"), 0);
+  // 失败之后的 Bot 照常处理并入库；失败的那个没有写入。
+  assert.equal(e.requests().length, 2, "两个 Bot 都应调用模型");
+  assert.equal(e.count(FIRST_BOT), 0);
+  assert.equal(e.count(LAST_BOT), 1);
   assert.equal(fs.existsSync(e.lockFile), false, "出错退出后锁也要释放");
 
   // 全部成功时退出码为 0。
-  const ok = await makeEnv(t, { seed: { "dr-eggbot": 3, pony: 3 } });
+  const ok = await makeEnv(t, { seed: { [FIRST_BOT]: 3, [LAST_BOT]: 3 } });
   assert.equal(ok.runRaw("--day", ok.day).status, 0);
 });
 
@@ -442,6 +468,80 @@ test("extract-proposals lock blocks a concurrent run and never auto-deletes a st
   fs.rmSync(e.lockFile);
   assert.match(e.run(...args), /新增 1/);
   assert.equal(fs.existsSync(e.lockFile), false);
+});
+
+test("extract-proposals releases the lock when a fatal error hits after acquiring it", async (t) => {
+  // proposals 表存在但缺列：脚本的 CREATE TABLE IF NOT EXISTS 会跳过它，
+  // 于是 INSERT 的预处理在「已经拿到锁、还没进循环」这一步抛错——历史上这条路径会漏掉 release()。
+  const e = await makeEnv(t, { schema: "broken-proposals" });
+  const r = e.runRaw("--slug", "pony", "--day", e.day);
+  assert.equal(r.status, 1, `应以 1 退出\n${r.stdout}\n${r.stderr}`);
+  assert.match(r.stderr, /错误: /);
+  assert.equal(e.requests().length, 0, "还没调用模型就该失败");
+  assert.equal(fs.existsSync(e.lockFile), false, "致命错误之后不能留下锁文件");
+});
+
+test("extract-proposals --dry-run on a DB without a comments table explains itself and exits 0", async (t) => {
+  // 站点从没跑过的库：dry-run 只读、不能建表，逐 Bot 报 no such table 只会让人以为脚本坏了。
+  const e = await makeEnv(t, { schema: "empty", seed: {} });
+  const r = e.runRaw("--day", e.day, "--dry-run");
+  assert.equal(r.status, 0, `应正常退出\n${r.stdout}\n${r.stderr}`);
+  assert.match(r.stdout, /还没有 comments 表/);
+  assert.equal(r.stdout.includes("出错"), false, "不该把缺表当成 Bot 出错");
+  assert.equal(e.requests().length, 0);
+  const tables = e.query("SELECT name FROM sqlite_master WHERE type = 'table'").map((x) => x.name);
+  assert.deepEqual(tables, ["unrelated"], "dry-run 不能建表");
+});
+
+test("acquireLock removes a lock file it created when writing or closing it fails", async (t) => {
+  // 注入 fs 失败只能在同进程里做（子进程里没法稳定地让 writeSync 出错），所以直接测导出的 acquireLock。
+  const os = await import("node:os");
+  const { acquireLock } = await import("../scripts/extract-proposals.mjs");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "botstaffs-lock-"));
+  const dbFile = path.join(dir, "t.db");
+  const lockFile = `${dbFile}.extract.lock`;
+  fs.writeFileSync(dbFile, "");
+  const real = { openSync: fs.openSync, writeSync: fs.writeSync, closeSync: fs.closeSync };
+  t.after(() => {
+    Object.assign(fs, real);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  fs.writeSync = () => {
+    throw Object.assign(new Error("write failed"), { code: "EIO" });
+  };
+  assert.throws(() => acquireLock(dbFile), /write failed/);
+  assert.equal(fs.existsSync(lockFile), false, "writeSync 失败后要清掉自己建的锁");
+  Object.assign(fs, real);
+
+  fs.closeSync = () => {
+    throw Object.assign(new Error("close failed"), { code: "EIO" });
+  };
+  assert.throws(() => acquireLock(dbFile), /close failed/);
+  assert.equal(fs.existsSync(lockFile), false, "closeSync 失败后同样要清掉锁");
+  Object.assign(fs, real);
+
+  // 锁不是本进程建的（openSync 自己失败）时，绝不能顺手删掉别人正在用的锁。
+  fs.writeFileSync(lockFile, "12345 other\n");
+  fs.openSync = () => {
+    throw Object.assign(new Error("permission denied"), { code: "EACCES" });
+  };
+  assert.throws(() => acquireLock(dbFile), /permission denied/);
+  assert.ok(fs.existsSync(lockFile), "openSync 失败时不能删别人的锁文件");
+  Object.assign(fs, real);
+});
+
+test("extract-proposals says so when it trims a busy day to the newest 200 comments", async (t) => {
+  // 提示词有 200 条上限：超量必须说出来，并且真的只喂最新的那 200 条（编号递增即最新在后）。
+  const e = await makeEnv(t, { seed: { pony: 205 } });
+  const out = e.run("--slug", "pony", "--day", e.day);
+  assert.match(out, /留言超过 200 条（取最新 200 条）/);
+  const [req] = e.requests();
+  const payload = JSON.parse(req.messages[1].content.split("\n")[1]);
+  assert.equal(payload.comments.length, 200);
+  assert.equal(payload.comments[0].id, 6);
+  assert.equal(payload.comments.at(-1).id, 205);
+  assert.equal(e.count(), 1);
 });
 
 test("script DDL stays in sync with site/lib/db.ts (proposals, votes and comments)", () => {

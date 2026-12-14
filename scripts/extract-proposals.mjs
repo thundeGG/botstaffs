@@ -30,7 +30,7 @@ const USAGE = `用法: node scripts/extract-proposals.mjs [选项]
   --min-comments <n>    当天留言少于 n 条的 Bot 跳过，默认 3
   --limit <n>           每个 Bot 最多写入几条提案，默认 5（上限 10）
   --dry-run             只打印，不写库
-  --force               该 Bot 在已结束的那天已有提案时也重跑（见下）
+  --force               该 Bot 在该日结束之后已有提案时也照样重跑（见下）
   --help                显示本说明
 环境变量: LLM_BASE_URL  LLM_API_KEY  LLM_MODEL（必填）；BOTSTAFFS_DB（可选）
 
@@ -87,11 +87,15 @@ async function callLlm({ baseUrl, apiKey, model }, messages) {
 
 // 独占锁：库文件旁的 <库>.extract.lock，防止两个进程同时提炼同一天。
 // 已有锁就报错退出；锁超过 10 分钟只告警，不自动删除，交给运维确认后手动清理。
+// 只有在本进程真的建出锁文件之后失败时才删掉它（写内容、关描述符出错也不能留死锁）；
+// openSync 自己失败（例如 EACCES）时锁文件不是我们建的，绝不能删别人的锁。
 function acquireLock(dbFile) {
   const lockFile = `${dbFile}.extract.lock`;
   let fd = null;
+  let created = false;
   try {
     fd = fs.openSync(lockFile, "wx");
+    created = true;
     fs.writeSync(fd, `${process.pid} ${new Date().toISOString()}\n`);
     fs.closeSync(fd);
     fd = null;
@@ -100,7 +104,9 @@ function acquireLock(dbFile) {
       try { fs.closeSync(fd); } catch { /* unlink below still cleans up */ }
     }
     if (err?.code !== "EEXIST") {
-      try { fs.rmSync(lockFile, { force: true }); } catch { /* best effort */ }
+      if (created) {
+        try { fs.rmSync(lockFile, { force: true }); } catch { /* best effort */ }
+      }
       throw err;
     }
     let ageMs = 0;
@@ -269,10 +275,18 @@ async function main() {
   return failures > 0 ? 1 : 0;
 }
 
-main().then(
-  (code) => process.exit(code),
-  (err) => {
-    console.error(`错误: ${err instanceof Error ? err.message : String(err)}`);
-    process.exit(1);
-  },
-);
+// 被 `node scripts/extract-proposals.mjs` 直接运行时才执行主流程；
+// 测试会 import 本模块单独验证加锁/释放逻辑（那种失败在子进程里很难复现），不该顺带跑一遍提炼。
+export { acquireLock };
+
+const invokedDirectly =
+  process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (invokedDirectly) {
+  main().then(
+    (code) => process.exit(code),
+    (err) => {
+      console.error(`错误: ${err instanceof Error ? err.message : String(err)}`);
+      process.exit(1);
+    },
+  );
+}
