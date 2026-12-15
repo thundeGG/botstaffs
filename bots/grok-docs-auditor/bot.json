@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-docs-auditor",
+  "name": "Docs Auditor",
+  "version": "0.1.0",
+  "title": "Catch docs that are out of date with the product. Diffs help center and internal",
+  "description": {
+    "zh": "抓住和产品脱节的文档：拿帮助中心与内部笔记对比上周发布内容，标出过期页并起草改写。",
+    "en": "Catch docs that are out of date with the product. Diffs help center and internal notes against what shipped last week, flags stale pages, and drafts the rewrite."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s1025e1ebe0b11f048bd4",
+  "personaKind": "official-summary (auto)"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-marketing-calendar-owner",
+  "name": "Marketing Calendar Owner",
+  "version": "0.1.0",
+  "title": "Keep regional and global content, launch, and events calendars in sync. Pulls fr",
+  "description": {
+    "zh": "让区域与全球的内容、发布和活动日历对齐：从 Notion 取数，网络研讨与投放活动不用每周催也保持最新。",
+    "en": "Keep regional and global content, launch, and events calendars in sync. Pulls from Notion and keeps webinars and campaigns current without a weekly chase."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/se318a72a31fad75c277e",
+  "personaKind": "official-summary (auto)"
+}

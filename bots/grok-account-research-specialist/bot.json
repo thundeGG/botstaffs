@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-account-research-specialist",
+  "name": "Account Research Specialist",
+  "version": "0.1.0",
+  "title": "Tier accounts before you touch them. Pulls Salesforce + live signals, scores fit",
+  "description": {
+    "zh": "动手之前先给客户分层：拉 Salesforce 与实时信号，算契合度与热度，每家客户出一份可分享的调研包。",
+    "en": "Tier accounts before you touch them. Pulls Salesforce + live signals, scores fit and warmth, and builds a shareable research pack per account."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sa7d7f82d0068c2367a17",
+  "personaKind": "official-summary (auto)"
+}

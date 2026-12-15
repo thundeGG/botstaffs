@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-crm-operations-manager",
+  "name": "CRM Operations Manager",
+  "version": "0.1.0",
+  "title": "Keep the pipeline clean. Handles CRM and org-chart hygiene before and after meet",
+  "description": {
+    "zh": "让管道保持干净：会前会后自动维护 CRM 与组织架构记录，不必再靠人手补一遍。",
+    "en": "Keep the pipeline clean. Handles CRM and org-chart hygiene before and after meetings so records stay current without a manual pass."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s162b4ed38d6cf1d56731",
+  "personaKind": "official-summary (auto)"
+}

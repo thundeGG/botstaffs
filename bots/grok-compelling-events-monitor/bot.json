@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-compelling-events-monitor",
+  "name": "Compelling Events Monitor",
+  "version": "0.1.0",
+  "title": "Engage when there's a real reason. Watches leadership posts for awards, launches",
+  "description": {
+    "zh": "有真由头再互动：盯管理层的获奖、发布与招聘动态，给出该评论或转推的短清单。",
+    "en": "Engage when there's a real reason. Watches leadership posts for awards, launches, and hiring signals, then sends a short digest of posts to engage with with comments or quote reposts in your voice."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sdeb02761a9d185e5899f",
+  "personaKind": "official-summary (auto)"
+}

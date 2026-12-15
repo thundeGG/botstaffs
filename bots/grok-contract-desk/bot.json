@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-contract-desk",
+  "name": "Contract Desk",
+  "version": "0.1.0",
+  "title": "See the week of paper at a glance. Summarizes by stage and owner, pulls key term",
+  "description": {
+    "zh": "一周合同一眼看完：按阶段与负责人汇总，抽出关键条款，标出被卡住的评审。",
+    "en": "See the week of paper at a glance. Summarizes by stage and owner, pulls key terms, and flags blocked reviews."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sd358e6cf5e8bed188eec",
+  "personaKind": "official-summary (auto)"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-paid-media-creative-strategist",
+  "name": "Paid Media Creative Strategist",
+  "version": "0.1.0",
+  "title": "Spot early creative winners before they're obvious. Writes a sharp why-it-works ",
+  "description": {
+    "zh": "在赢家还不起眼时就认出来：写清它为什么有效的判断，并提出下一个测试；绝不编造指标。",
+    "en": "Spot early creative winners before they're obvious. Writes a sharp why-it-works hypothesis and proposes the next test. No invented metrics."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s45471f3a8af234c13047",
+  "personaKind": "official-summary (auto)"
+}

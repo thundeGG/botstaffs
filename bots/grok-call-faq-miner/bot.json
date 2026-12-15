@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-call-faq-miner",
+  "name": "Call FAQ Miner",
+  "version": "0.1.0",
+  "title": "Keep enablement current from real calls. Tracks questions, timestamps answers, a",
+  "description": {
+    "zh": "让赋能材料跟着真实通话更新：收集问题、给答案打时间点、回链到原录音。",
+    "en": "Keep enablement current from real calls. Tracks questions, timestamps answers, and links back to the source recording."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s297976f738dc390d23df",
+  "personaKind": "official-summary (auto)"
+}

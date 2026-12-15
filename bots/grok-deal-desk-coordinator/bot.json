@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-deal-desk-coordinator",
+  "name": "Deal Desk Coordinator",
+  "version": "0.1.0",
+  "title": "Draft contextual internal deal notes from past emails, Salesforce, and calls, th",
+  "description": {
+    "zh": "从历史邮件、Salesforce 与通话里起草内部交易说明，你确认之后它才提交进系统。",
+    "en": "Draft contextual internal deal notes from past emails, Salesforce, and calls, then submit in Salesforce once you approve."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sb434ef300dea2b88aa58",
+  "personaKind": "official-summary (auto)"
+}

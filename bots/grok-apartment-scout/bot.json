@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-apartment-scout",
+  "name": "Apartment Scout",
+  "version": "0.1.0",
+  "title": "Book tours with a shortlist of eligible apartments as soon as they go on the mar",
+  "description": {
+    "zh": "新上架就约看房：按条件筛房源，发邮件订看房时间，只在你选中的那些上继续申请。",
+    "en": "Book tours with a shortlist of eligible apartments as soon as they go on the market. Filters listings, emails to book tour times, and applies for the ones you pick."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sd6f165284d7fd2f25e56",
+  "personaKind": "official-summary (auto)"
+}

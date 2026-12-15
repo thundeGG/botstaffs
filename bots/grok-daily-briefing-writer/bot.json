@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-daily-briefing-writer",
+  "name": "Daily Briefing Writer",
+  "version": "0.1.0",
+  "title": "Start the day with high quality inputs instead of noise. Delivers a tight daily ",
+  "description": {
+    "zh": "用高质量信息开始一天，而不是噪音：只推与你真正相关的那几条，简短成报。",
+    "en": "Start the day with high quality inputs instead of noise. Delivers a tight daily brief of only the stories that matter to you."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sb94d44175e650dbb703e",
+  "personaKind": "official-summary (auto)"
+}

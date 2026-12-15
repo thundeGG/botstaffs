@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-hiring-screener",
+  "name": "Hiring Screener",
+  "version": "0.1.0",
+  "title": "Interview the strong ones, not the whole pile. Scores applications or work sampl",
+  "description": {
+    "zh": "只面强的那批：按既定标准给简历或作品打分，交出可以直接进 ATS 的评审结论。",
+    "en": "Interview the strong ones, not the whole pile. Scores applications or work samples against a defined bar and hands off an ATS-ready review."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/scfddc8ad204a669484d0",
+  "personaKind": "official-summary (auto)"
+}

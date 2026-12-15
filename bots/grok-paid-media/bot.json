@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-paid-media",
+  "name": "Paid Media",
+  "version": "0.1.0",
+  "title": "Pulls live channel and campaign data, Slacks a recommended reallocation against ",
+  "description": {
+    "zh": "拉取实时的渠道与投放数据，按月度预算在 Slack 给出重分配建议，改动之前等你批准。",
+    "en": "Pulls live channel and campaign data, Slacks a recommended reallocation against your monthly budget, and holds for your approval before making adjustments."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s59facc90a46a8b4f59da",
+  "personaKind": "official-summary (auto)"
+}

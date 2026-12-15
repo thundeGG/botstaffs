@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-beta-adoption-watcher",
+  "name": "Beta Adoption Watcher",
+  "version": "0.1.0",
+  "title": "See who's actually trying the new feature. Monitors usage and surfaces which cus",
+  "description": {
+    "zh": "看清谁真的在用新功能：监测使用量，点出哪些客户已经进组，方便团队跟进。",
+    "en": "See who's actually trying the new feature. Monitors usage and surfaces which customers are in, so the team can follow up."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/sfcf5d046a2784045938d",
+  "personaKind": "official-summary (auto)"
+}

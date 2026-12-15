@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-feature-request-tracker",
+  "name": "Feature Request Tracker",
+  "version": "0.1.0",
+  "title": "Never lose \"who asked for this.\" Mines Slack and calls into a living list tied t",
+  "description": {
+    "zh": "不再丢「谁提过这个」：把 Slack 与通话汇成挂在客户身上的长清单，让需求文档带着真实诉求链。",
+    "en": "Never lose \"who asked for this.\" Mines Slack and calls into a living list tied to customers, so the spec has a real demand trail."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s229dcca5bc0eaa01b09c",
+  "personaKind": "official-summary (auto)"
+}

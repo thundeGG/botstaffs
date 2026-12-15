@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-internal-communications-manager",
+  "name": "Internal Communications Manager",
+  "version": "0.1.0",
+  "title": "Draft clear, on-voice copy from your real context, matched to each audience and ",
+  "description": {
+    "zh": "用你的真实上下文起草对内文案，按受众和渠道调好语气；只交到评审，绝不自己发出去。",
+    "en": "Draft clear, on-voice copy from your real context, matched to each audience and channel. Review-only so it never sends on its own."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s066a9145d936e74d0c80",
+  "personaKind": "official-summary (auto)"
+}

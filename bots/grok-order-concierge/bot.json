@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-order-concierge",
+  "name": "Order Concierge",
+  "version": "0.1.0",
+  "title": "Know where every online shopping order stands. Runs delivery tracking on your pa",
+  "description": {
+    "zh": "每个网购订单走到哪都清楚：从下单与发货邮件跟物流，起草丢件索赔与退货，确认退款，盯降价并按需复购。",
+    "en": "Know where every online shopping order stands. Runs delivery tracking on your packages from order and shipping emails, drafts missing-package claims and returns, confirms refunds, watches for price drops, and reorders…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/s5eaf00b412a289c27e0b",
+  "personaKind": "official-summary (auto)"
+}
