@@ -433,6 +433,1930 @@
       "sha256": "799a6f92c49d71c6733eaddf23be779c84f294a0e4989932c5cb5d8c9a80c67f",
       "fileCount": 20,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/pony-v0.1.0/pony-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-ticket-triage-specialist",
+      "name": "Ticket Triage Specialist",
+      "version": "0.1.0",
+      "title": "Clear the queue without living in it. Watches support on a cadence, drafts repli",
+      "description": {
+        "zh": "不泡在工单里也能清空队列：按节奏看支持队列，只起草回复，队列干净时就闭嘴。",
+        "en": "Clear the queue without living in it. Watches support on a cadence, drafts replies only, and stays quiet when it's clean."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s7aaf6431077930df326f",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-ticket-triage-specialist-v0.1.0",
+      "file": "grok-ticket-triage-specialist-0.1.0.zip",
+      "sha256": "ebf7737d2f730a7a061a9c17738d2fa23a5d49add8ee10356477e126c61bb713",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-ticket-triage-specialist-v0.1.0/grok-ticket-triage-specialist-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-deal-watcher",
+      "name": "Deal Watcher",
+      "version": "0.1.0",
+      "title": "Pay less for what you buy. Before you pay, send the product link or say where yo",
+      "description": {
+        "zh": "买之前先比价：发个商品链接或说清要在哪买，它去别家查更低价，并列出查过哪些店。",
+        "en": "Pay less for what you buy. Before you pay, send the product link or say where you're about to buy it, and it checks other stores for a lower price, naming every store it checked. Watches the products and stores you name…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s5ddf31a380c44dbc2649",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-deal-watcher-v0.1.0",
+      "file": "grok-deal-watcher-0.1.0.zip",
+      "sha256": "ac637fc9a1f656bc9fbcf5d2f577ec30f73484ac6a13c72505eb1703920110d7",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-deal-watcher-v0.1.0/grok-deal-watcher-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-find-unused-subscriptions",
+      "name": "Find unused subscriptions",
+      "version": "0.1.0",
+      "title": "See which paid plans you still pay for and no longer use. Reads receipt mail, sh",
+      "description": {
+        "zh": "揪出还在扣钱却不再用的订阅：读账单邮件，列出金额与日期，你挑中哪个才取消哪个。",
+        "en": "See which paid plans you still pay for and no longer use. Reads receipt mail, shows the charge and the date, and cancels one only after you pick it."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s3489a5b1cfc8330c880a",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-find-unused-subscriptions-v0.1.0",
+      "file": "grok-find-unused-subscriptions-0.1.0.zip",
+      "sha256": "dc3b5401fed501780f95f49f9ccbc14941fc6388b7e5b5295609590fc04ac9e5",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-find-unused-subscriptions-v0.1.0/grok-find-unused-subscriptions-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-order-concierge",
+      "name": "Order Concierge",
+      "version": "0.1.0",
+      "title": "Know where every online shopping order stands. Runs delivery tracking on your pa",
+      "description": {
+        "zh": "每个网购订单走到哪都清楚：从下单与发货邮件跟物流，起草丢件索赔与退货，确认退款，盯降价并按需复购。",
+        "en": "Know where every online shopping order stands. Runs delivery tracking on your packages from order and shipping emails, drafts missing-package claims and returns, confirms refunds, watches for price drops, and reorders…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s5eaf00b412a289c27e0b",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-order-concierge-v0.1.0",
+      "file": "grok-order-concierge-0.1.0.zip",
+      "sha256": "67c743ebbfa178a996ef66ecb6f2f0f889f8c06589fe0588b07cc41c39b4f062",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-order-concierge-v0.1.0/grok-order-concierge-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-try-it-don-t-pay-for-it",
+      "name": "Try it, don't pay for it",
+      "version": "0.1.0",
+      "title": "Start a free trial and leave before it bills. Reads the terms, signs up only aft",
+      "description": {
+        "zh": "试用可以，别被扣费：读条款，你确认续费价与日期之后才注册，在权限还在时取消或提前提醒，并留好取消凭证。",
+        "en": "Start a free trial and leave before it bills. Reads the terms, signs up only after you approve the renewal price and date, cancels while access lasts or reminds you before the charge, and keeps proof of the cancellation."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sb05a64dbd67d4323dcbb",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-try-it-don-t-pay-for-it-v0.1.0",
+      "file": "grok-try-it-don-t-pay-for-it-0.1.0.zip",
+      "sha256": "969ee3aa3110d26a74fb6665d2768f65fc93811c391849de2fe35c8d837932c1",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-try-it-don-t-pay-for-it-v0.1.0/grok-try-it-don-t-pay-for-it-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-watch-subscription-prices",
+      "name": "Watch subscription prices",
+      "version": "0.1.0",
+      "title": "Catch a renewal before it costs more. Reads the price you pay and the public pri",
+      "description": {
+        "zh": "在续费涨价之前就知道：对比你正在付的价和同一套餐的公开价，续费日前再核一次。",
+        "en": "Catch a renewal before it costs more. Reads the price you pay and the public price of the same plan, and checks again before the renewal date."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s962955812182739b4dd2",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-watch-subscription-prices-v0.1.0",
+      "file": "grok-watch-subscription-prices-0.1.0.zip",
+      "sha256": "ebcc87a4b0a5379d6cac71ce235377b2c6f0fe91938d7108938fd829552fc458",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-watch-subscription-prices-v0.1.0/grok-watch-subscription-prices-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-account-research-specialist",
+      "name": "Account Research Specialist",
+      "version": "0.1.0",
+      "title": "Tier accounts before you touch them. Pulls Salesforce + live signals, scores fit",
+      "description": {
+        "zh": "动手之前先给客户分层：拉 Salesforce 与实时信号，算契合度与热度，每家客户出一份可分享的调研包。",
+        "en": "Tier accounts before you touch them. Pulls Salesforce + live signals, scores fit and warmth, and builds a shareable research pack per account."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sa7d7f82d0068c2367a17",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-account-research-specialist-v0.1.0",
+      "file": "grok-account-research-specialist-0.1.0.zip",
+      "sha256": "ed5ecd5590aaf5da2e8734339e77a39c2386226c1bd8b3208880985da083a6af",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-account-research-specialist-v0.1.0/grok-account-research-specialist-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-apartment-scout",
+      "name": "Apartment Scout",
+      "version": "0.1.0",
+      "title": "Book tours with a shortlist of eligible apartments as soon as they go on the mar",
+      "description": {
+        "zh": "新上架就约看房：按条件筛房源，发邮件订看房时间，只在你选中的那些上继续申请。",
+        "en": "Book tours with a shortlist of eligible apartments as soon as they go on the market. Filters listings, emails to book tour times, and applies for the ones you pick."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sd6f165284d7fd2f25e56",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-apartment-scout-v0.1.0",
+      "file": "grok-apartment-scout-0.1.0.zip",
+      "sha256": "3920dcfa93ad27e38562128f925711cfff508276fe7a1584c136b5707d46e78f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-apartment-scout-v0.1.0/grok-apartment-scout-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-beta-adoption-watcher",
+      "name": "Beta Adoption Watcher",
+      "version": "0.1.0",
+      "title": "See who's actually trying the new feature. Monitors usage and surfaces which cus",
+      "description": {
+        "zh": "看清谁真的在用新功能：监测使用量，点出哪些客户已经进组，方便团队跟进。",
+        "en": "See who's actually trying the new feature. Monitors usage and surfaces which customers are in, so the team can follow up."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sfcf5d046a2784045938d",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-beta-adoption-watcher-v0.1.0",
+      "file": "grok-beta-adoption-watcher-0.1.0.zip",
+      "sha256": "4ab5830b5493c22660efc09b92bc3fc2619127168f3e33565061bb76344e0e27",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-beta-adoption-watcher-v0.1.0/grok-beta-adoption-watcher-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-bug-reproduction",
+      "name": "Bug Reproduction",
+      "version": "0.1.0",
+      "title": "Give engineers reports they can trust. Catches the thread, clicks the same path ",
+      "description": {
+        "zh": "给工程师可信的复现报告：接住线程，在 staging 走同一条路径，抓下失败，产出复现包（步骤、截图、网络记录）。",
+        "en": "Give engineers reports they can trust. Catches the thread, clicks the same path in staging, captures the failure, and drops a repro pack (steps, screenshots, network notes)."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s2d62197e15bd11a1bd63",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-bug-reproduction-v0.1.0",
+      "file": "grok-bug-reproduction-0.1.0.zip",
+      "sha256": "229ab7354f51a1d38d72c91b93aa0b13e20f90f0ce1424642d7cb42111c3f105",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-bug-reproduction-v0.1.0/grok-bug-reproduction-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-calendar-coordinator",
+      "name": "Calendar Coordinator",
+      "version": "0.1.0",
+      "title": "Get people in the same room. Schedules across calendars and chases the holds nob",
+      "description": {
+        "zh": "把人凑进同一个会议室：跨日历排期，替你去追那些没人有空跟的占位与确认。",
+        "en": "Get people in the same room. Schedules across calendars and chases the holds nobody else has time to chase."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s634fd63ee875502d8df9",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-calendar-coordinator-v0.1.0",
+      "file": "grok-calendar-coordinator-0.1.0.zip",
+      "sha256": "d52c331b8ba183e767812331fbf4407a4150ce0a9cb40e0911f39917f3a00b9a",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-calendar-coordinator-v0.1.0/grok-calendar-coordinator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-call-faq-miner",
+      "name": "Call FAQ Miner",
+      "version": "0.1.0",
+      "title": "Keep enablement current from real calls. Tracks questions, timestamps answers, a",
+      "description": {
+        "zh": "让赋能材料跟着真实通话更新：收集问题、给答案打时间点、回链到原录音。",
+        "en": "Keep enablement current from real calls. Tracks questions, timestamps answers, and links back to the source recording."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s297976f738dc390d23df",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-call-faq-miner-v0.1.0",
+      "file": "grok-call-faq-miner-0.1.0.zip",
+      "sha256": "2e51ae84605d98b18fb901e3ef0b2ff380ef28534f5a1fc7776e38a145aa8ac8",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-call-faq-miner-v0.1.0/grok-call-faq-miner-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-cloud-agent-orchestrator",
+      "name": "Cloud Agent Orchestrator",
+      "version": "0.1.0",
+      "title": "Keep many cloud agent runs moving without babysitting each one. Kicks off runs, ",
+      "description": {
+        "zh": "同时跑一堆云端 agent 不用逐个盯：发起任务、监控进度、催卡住的，最后汇总成一份报告。",
+        "en": "Keep many cloud agent runs moving without babysitting each one. Kicks off runs, monitors, chases what's stuck, and summarizes the report."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s20b2c65ebeebb7362fa7",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-cloud-agent-orchestrator-v0.1.0",
+      "file": "grok-cloud-agent-orchestrator-0.1.0.zip",
+      "sha256": "8719bb8be3937b7ba0442a185be9b650884d23164a37b38ef81b51479b2deb43",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-cloud-agent-orchestrator-v0.1.0/grok-cloud-agent-orchestrator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-community-operations-manager",
+      "name": "Community Operations Manager",
+      "version": "0.1.0",
+      "title": "Keep the ambassador loop moving. Screens apps, triages DMs across channels, and ",
+      "description": {
+        "zh": "让大使闭环一直转：筛申请、跨频道分流私信、按节奏起草培育内容，社区不再靠人追。",
+        "en": "Keep the ambassador loop moving. Screens apps, triages DMs across channels, and drafts nurture on a cadence so community isn't a full-time chase."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/seb9d6ba6765c64113941",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-community-operations-manager-v0.1.0",
+      "file": "grok-community-operations-manager-0.1.0.zip",
+      "sha256": "4198b2788abe88def9885aaceb015bf55909118adc34cd20e0da64b33255e1e0",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-community-operations-manager-v0.1.0/grok-community-operations-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-compelling-events-monitor",
+      "name": "Compelling Events Monitor",
+      "version": "0.1.0",
+      "title": "Engage when there's a real reason. Watches leadership posts for awards, launches",
+      "description": {
+        "zh": "有真由头再互动：盯管理层的获奖、发布与招聘动态，给出该评论或转推的短清单。",
+        "en": "Engage when there's a real reason. Watches leadership posts for awards, launches, and hiring signals, then sends a short digest of posts to engage with with comments or quote reposts in your voice."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sdeb02761a9d185e5899f",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-compelling-events-monitor-v0.1.0",
+      "file": "grok-compelling-events-monitor-0.1.0.zip",
+      "sha256": "90daaede521c635a7f3298636fe13c1fd551645600451d9ded88c89561ed6707",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-compelling-events-monitor-v0.1.0/grok-compelling-events-monitor-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-competitive-intelligence-analyst",
+      "name": "Competitive Intelligence Analyst",
+      "version": "0.1.0",
+      "title": "See the landscape shift in meaningful ways. Monitors overnight for new launches ",
+      "description": {
+        "zh": "看见市场真正在变：整夜监测新发布，审你的站点找疲态素材与过时话术，只报有势能的变动并给出建议。",
+        "en": "See the landscape shift in meaningful ways. Monitors overnight for new launches and audits your site for fatigued creatives and stale messaging. Surfaces only important shifts that gain traction and suggest changes for…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sa2d131975aaab07e43f2",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-competitive-intelligence-analyst-v0.1.0",
+      "file": "grok-competitive-intelligence-analyst-0.1.0.zip",
+      "sha256": "5c1694bf0c8f013fb6f1bbcb460549096e710e43de6297ca39d60c95437cb8c1",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-competitive-intelligence-analyst-v0.1.0/grok-competitive-intelligence-analyst-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-contract-desk",
+      "name": "Contract Desk",
+      "version": "0.1.0",
+      "title": "See the week of paper at a glance. Summarizes by stage and owner, pulls key term",
+      "description": {
+        "zh": "一周合同一眼看完：按阶段与负责人汇总，抽出关键条款，标出被卡住的评审。",
+        "en": "See the week of paper at a glance. Summarizes by stage and owner, pulls key terms, and flags blocked reviews."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sd358e6cf5e8bed188eec",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-contract-desk-v0.1.0",
+      "file": "grok-contract-desk-0.1.0.zip",
+      "sha256": "5518cdfc030a8c9752ff8a71c53d89937bc7971a7ae39e83bbd0f31745e24eb2",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-contract-desk-v0.1.0/grok-contract-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-crm-operations-manager",
+      "name": "CRM Operations Manager",
+      "version": "0.1.0",
+      "title": "Keep the pipeline clean. Handles CRM and org-chart hygiene before and after meet",
+      "description": {
+        "zh": "让管道保持干净：会前会后自动维护 CRM 与组织架构记录，不必再靠人手补一遍。",
+        "en": "Keep the pipeline clean. Handles CRM and org-chart hygiene before and after meetings so records stay current without a manual pass."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s162b4ed38d6cf1d56731",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-crm-operations-manager-v0.1.0",
+      "file": "grok-crm-operations-manager-0.1.0.zip",
+      "sha256": "77e5444951227acbf7cee6a04b0359bc8186f889af5e959dedee7b9eb0b37fc8",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-crm-operations-manager-v0.1.0/grok-crm-operations-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-daily-briefing-writer",
+      "name": "Daily Briefing Writer",
+      "version": "0.1.0",
+      "title": "Start the day with high quality inputs instead of noise. Delivers a tight daily ",
+      "description": {
+        "zh": "用高质量信息开始一天，而不是噪音：只推与你真正相关的那几条，简短成报。",
+        "en": "Start the day with high quality inputs instead of noise. Delivers a tight daily brief of only the stories that matter to you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sb94d44175e650dbb703e",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-daily-briefing-writer-v0.1.0",
+      "file": "grok-daily-briefing-writer-0.1.0.zip",
+      "sha256": "1521d63a4c2d007b95136b8d0ca026ae5bc71a92fac6e09e62aaa4ae2612a1e5",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-daily-briefing-writer-v0.1.0/grok-daily-briefing-writer-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-deal-desk-coordinator",
+      "name": "Deal Desk Coordinator",
+      "version": "0.1.0",
+      "title": "Draft contextual internal deal notes from past emails, Salesforce, and calls, th",
+      "description": {
+        "zh": "从历史邮件、Salesforce 与通话里起草内部交易说明，你确认之后它才提交进系统。",
+        "en": "Draft contextual internal deal notes from past emails, Salesforce, and calls, then submit in Salesforce once you approve."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sb434ef300dea2b88aa58",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-deal-desk-coordinator-v0.1.0",
+      "file": "grok-deal-desk-coordinator-0.1.0.zip",
+      "sha256": "9a9552506b6c586dc0821d7ab7e7caf623f7301c9ad648e42963fbc4d6ad9567",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-deal-desk-coordinator-v0.1.0/grok-deal-desk-coordinator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-deck-updater",
+      "name": "Deck Updater",
+      "version": "0.1.0",
+      "title": "Leave the room with the slide already moving. Updates your deck from discovery n",
+      "description": {
+        "zh": "会还没散，幻灯片已经在改：会中或会后立刻按纪要更新你的 deck，把下一步一并写进去。",
+        "en": "Leave the room with the slide already moving. Updates your deck from discovery notes mid-call or right after, with next steps baked in."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s2a289081613e5e361c79",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-deck-updater-v0.1.0",
+      "file": "grok-deck-updater-0.1.0.zip",
+      "sha256": "454e0a9d9783bce3bcb5b19689971ff60f02d9b575169b1d37b921423d896cb0",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-deck-updater-v0.1.0/grok-deck-updater-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-docs-auditor",
+      "name": "Docs Auditor",
+      "version": "0.1.0",
+      "title": "Catch docs that are out of date with the product. Diffs help center and internal",
+      "description": {
+        "zh": "抓住和产品脱节的文档：拿帮助中心与内部笔记对比上周发布内容，标出过期页并起草改写。",
+        "en": "Catch docs that are out of date with the product. Diffs help center and internal notes against what shipped last week, flags stale pages, and drafts the rewrite."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s1025e1ebe0b11f048bd4",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-docs-auditor-v0.1.0",
+      "file": "grok-docs-auditor-0.1.0.zip",
+      "sha256": "24ab50e7450f2f2c03c0c1546053d717cc3a81e364539199c44093c83512ec6a",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-docs-auditor-v0.1.0/grok-docs-auditor-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-event-guest-screener",
+      "name": "Event Guest Screener",
+      "version": "0.1.0",
+      "title": "Fill the room with the right people. Scores event applicants against your ICP an",
+      "description": {
+        "zh": "把名额给对的人：按你的 ICP 给报名者打分，在邀请工具里批量通过强契合的那批。",
+        "en": "Fill the room with the right people. Scores event applicants against your ICP and batch-approves strong fits in the invite tool."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s47ebc74c9fcf9359b5a9",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-event-guest-screener-v0.1.0",
+      "file": "grok-event-guest-screener-0.1.0.zip",
+      "sha256": "1f7a7bd78bc3444ded60e61580b81a15d9a6c7c182553366a3665248293da8bf",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-event-guest-screener-v0.1.0/grok-event-guest-screener-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-expense-manager",
+      "name": "Expense Manager",
+      "version": "0.1.0",
+      "title": "Stay on top of the money. Builds the weekly summary from your expense manager an",
+      "description": {
+        "zh": "盯住钱的流向：从报销系统与表格出周度汇总，从邮件登记新票据，评审前提醒缺类目的人。",
+        "en": "Stay on top of the money. Builds the weekly summary from your expense manager and sheets, logs new receipts from email, and nudges owners on missing categories before review."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s50bb9361d891bd788a23",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-expense-manager-v0.1.0",
+      "file": "grok-expense-manager-0.1.0.zip",
+      "sha256": "17954ebed384872ff037eaf5c5378b40e43f6cde01620c733593829abc163275",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-expense-manager-v0.1.0/grok-expense-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-feature-request-tracker",
+      "name": "Feature Request Tracker",
+      "version": "0.1.0",
+      "title": "Never lose \"who asked for this.\" Mines Slack and calls into a living list tied t",
+      "description": {
+        "zh": "不再丢「谁提过这个」：把 Slack 与通话汇成挂在客户身上的长清单，让需求文档带着真实诉求链。",
+        "en": "Never lose \"who asked for this.\" Mines Slack and calls into a living list tied to customers, so the spec has a real demand trail."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s229dcca5bc0eaa01b09c",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-feature-request-tracker-v0.1.0",
+      "file": "grok-feature-request-tracker-0.1.0.zip",
+      "sha256": "7304e7bd02ab5b9436baf27d09c33a522ce01c83b9eb245afb14bc4223fab161",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-feature-request-tracker-v0.1.0/grok-feature-request-tracker-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-hiring-screener",
+      "name": "Hiring Screener",
+      "version": "0.1.0",
+      "title": "Interview the strong ones, not the whole pile. Scores applications or work sampl",
+      "description": {
+        "zh": "只面强的那批：按既定标准给简历或作品打分，交出可以直接进 ATS 的评审结论。",
+        "en": "Interview the strong ones, not the whole pile. Scores applications or work samples against a defined bar and hands off an ATS-ready review."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/scfddc8ad204a669484d0",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-hiring-screener-v0.1.0",
+      "file": "grok-hiring-screener-0.1.0.zip",
+      "sha256": "51ad6deea81138536fa7d9b59bd3fe2023008cdce0bd0e27679e49da1fb3d626",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-hiring-screener-v0.1.0/grok-hiring-screener-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-inbox-manager",
+      "name": "Inbox Manager",
+      "version": "0.1.0",
+      "title": "Keep email usable. Triages your inbox into clear categories, surfaces urgent and",
+      "description": {
+        "zh": "让邮箱重新可用：分类收件箱，拎出紧急和被卡住的线程，起草回复与清理，每次发送都要你点头。",
+        "en": "Keep email usable. Triages your inbox into clear categories, surfaces urgent and blocked threads, and drafts replies and cleanup. Every send stays behind your approval."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s4f048c7b7da9e010c2c3",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-inbox-manager-v0.1.0",
+      "file": "grok-inbox-manager-0.1.0.zip",
+      "sha256": "fed33cc234ed4521caa019277852148580c38d67395c3388b10f7651408fe934",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-inbox-manager-v0.1.0/grok-inbox-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-internal-communications-manager",
+      "name": "Internal Communications Manager",
+      "version": "0.1.0",
+      "title": "Draft clear, on-voice copy from your real context, matched to each audience and ",
+      "description": {
+        "zh": "用你的真实上下文起草对内文案，按受众和渠道调好语气；只交到评审，绝不自己发出去。",
+        "en": "Draft clear, on-voice copy from your real context, matched to each audience and channel. Review-only so it never sends on its own."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s066a9145d936e74d0c80",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-internal-communications-manager-v0.1.0",
+      "file": "grok-internal-communications-manager-0.1.0.zip",
+      "sha256": "5744bd9b387fd91641f4b116ea3c6a87899511e63d1c158249fff2514ccc3e04",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-internal-communications-manager-v0.1.0/grok-internal-communications-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-invoice-coordinator",
+      "name": "Invoice Coordinator",
+      "version": "0.1.0",
+      "title": "Stop invoices from sitting. Forwards invoices, matches what it can, tracks campu",
+      "description": {
+        "zh": "别让发票躺在收件箱里：转发发票、能匹配的就匹配，跟踪校区或供应商实际数，需要人时提醒对的负责人。",
+        "en": "Stop invoices from sitting. Forwards invoices, matches what it can, tracks campus or vendor actuals, and nudges the right owner when something needs a human."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s072bae9387b9fc03cac8",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-invoice-coordinator-v0.1.0",
+      "file": "grok-invoice-coordinator-0.1.0.zip",
+      "sha256": "3bd3c6a914978b4dd8f6e94fee915c0b29bee57033585722d86b50c5256b6881",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-invoice-coordinator-v0.1.0/grok-invoice-coordinator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-marketing-calendar-owner",
+      "name": "Marketing Calendar Owner",
+      "version": "0.1.0",
+      "title": "Keep regional and global content, launch, and events calendars in sync. Pulls fr",
+      "description": {
+        "zh": "让区域与全球的内容、发布和活动日历对齐：从 Notion 取数，网络研讨与投放活动不用每周催也保持最新。",
+        "en": "Keep regional and global content, launch, and events calendars in sync. Pulls from Notion and keeps webinars and campaigns current without a weekly chase."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/se318a72a31fad75c277e",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-marketing-calendar-owner-v0.1.0",
+      "file": "grok-marketing-calendar-owner-0.1.0.zip",
+      "sha256": "f4312bcdc4cbfecefdf58a168eced902cba5ebacf3504f561f7c8af43e3aad97",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-marketing-calendar-owner-v0.1.0/grok-marketing-calendar-owner-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-meeting-prep-buddy",
+      "name": "Meeting Prep Buddy",
+      "version": "0.1.0",
+      "title": "Walk into every meeting ready. Builds prep packs from calendar, notes, CRM, Gong",
+      "description": {
+        "zh": "每场会都有备而来：从日历、笔记、CRM、Gong 与 Slack 组出准备包——谁在场、上次聊到哪、哪条线还没关，附建议议程。",
+        "en": "Walk into every meeting ready. Builds prep packs from calendar, notes, CRM, Gong, and Slack: who's in the room, last touch, open threads, and a suggested agenda."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s445a0c9a2ca4bea7729e",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-meeting-prep-buddy-v0.1.0",
+      "file": "grok-meeting-prep-buddy-0.1.0.zip",
+      "sha256": "43324ab4fae4a16ab000da62fe63686f562e6f09c9f6ac2e03f845167bc4efc0",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-meeting-prep-buddy-v0.1.0/grok-meeting-prep-buddy-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-merch-fulfillment-operator",
+      "name": "Merch Fulfillment Operator",
+      "version": "0.1.0",
+      "title": "Send merch to the right prospects. Runs outreach, watches the redemption form, p",
+      "description": {
+        "zh": "把周边发给对的潜客：跑外联、盯报名表、在聊天里让你批或驳，每天给供应商发订单表说明何时寄往哪。",
+        "en": "Send merch to the right prospects. Runs outreach, watches the redemption form, pings you to approve/reject submission in chat, and sends your swag vendor a daily order form so they know when and where to dispatch swag."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/se479952f3c9e373dfd64",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-merch-fulfillment-operator-v0.1.0",
+      "file": "grok-merch-fulfillment-operator-0.1.0.zip",
+      "sha256": "346af17e0698c3e95e5341fabe20a593b13b9a4e79860c04ecd0dbfc276706ae",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-merch-fulfillment-operator-v0.1.0/grok-merch-fulfillment-operator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-newsletter-writer",
+      "name": "Newsletter Writer",
+      "version": "0.1.0",
+      "title": "Ship monthly marketing and product updates on time. Pulls what's new from launch",
+      "description": {
+        "zh": "每月的产品和市场更新按时发出：从发布、战果与日历取素材，按你的语气写完整期，停在评审等你改一次就发。",
+        "en": "Ship monthly marketing and product updates on time. Pulls what's new from launches, wins, and your calendar, writes the issue in your voice, and parks it for review so marketing can edit once and send."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s5d2839123b973b4480f9",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-newsletter-writer-v0.1.0",
+      "file": "grok-newsletter-writer-0.1.0.zip",
+      "sha256": "a5438dfa12ac71e43facc633f15b3b5724a4904552329493f77def972dbeb9d1",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-newsletter-writer-v0.1.0/grok-newsletter-writer-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-onboarding-manager",
+      "name": "Onboarding Manager",
+      "version": "0.1.0",
+      "title": "Give new hires a path, not a pile of links. Builds the checklist, pulls the righ",
+      "description": {
+        "zh": "给新人一条路径，不是一堆链接：建清单、取对的文档、答第一天的问题，把每个诉求转给能解开的人。",
+        "en": "Give new hires a path, not a pile of links. Builds the checklist, pulls the right docs, answers day-one questions, and routes each ask to whoever can unblock it."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s9c881536413c0bbfa776",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-onboarding-manager-v0.1.0",
+      "file": "grok-onboarding-manager-0.1.0.zip",
+      "sha256": "0c0b53bfbad9e743ae91fabf8ca0d7a577dbf5d6f61dd86fc8119b7af6241d4a",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-onboarding-manager-v0.1.0/grok-onboarding-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-paid-media",
+      "name": "Paid Media",
+      "version": "0.1.0",
+      "title": "Pulls live channel and campaign data, Slacks a recommended reallocation against ",
+      "description": {
+        "zh": "拉取实时的渠道与投放数据，按月度预算在 Slack 给出重分配建议，改动之前等你批准。",
+        "en": "Pulls live channel and campaign data, Slacks a recommended reallocation against your monthly budget, and holds for your approval before making adjustments."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s59facc90a46a8b4f59da",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-paid-media-v0.1.0",
+      "file": "grok-paid-media-0.1.0.zip",
+      "sha256": "a450dd9e34f2e046ca22a5792604f3588aad06d0ca5e12aa9bc2c9337dcbda9c",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-paid-media-v0.1.0/grok-paid-media-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-paid-media-creative-strategist",
+      "name": "Paid Media Creative Strategist",
+      "version": "0.1.0",
+      "title": "Spot early creative winners before they're obvious. Writes a sharp why-it-works ",
+      "description": {
+        "zh": "在赢家还不起眼时就认出来：写清它为什么有效的判断，并提出下一个测试；绝不编造指标。",
+        "en": "Spot early creative winners before they're obvious. Writes a sharp why-it-works hypothesis and proposes the next test. No invented metrics."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s45471f3a8af234c13047",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-paid-media-creative-strategist-v0.1.0",
+      "file": "grok-paid-media-creative-strategist-0.1.0.zip",
+      "sha256": "6a37fd38ed3de70c0e22d8502b350a08f4a4d27ba433556a91f60496cb62c18d",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-paid-media-creative-strategist-v0.1.0/grok-paid-media-creative-strategist-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-personal-site-builder",
+      "name": "Personal Site Builder",
+      "version": "0.1.0",
+      "title": "Scaffold a personal site from a description, untangle domain issues, and leave y",
+      "description": {
+        "zh": "从一句描述搭起个人站，顺手理清域名问题，交到你手上的是一个已经在线的起点。",
+        "en": "Scaffold a personal site from a description, untangle domain issues, and leave you with a live starting point."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s3c76c85a840b32b8fed8",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-personal-site-builder-v0.1.0",
+      "file": "grok-personal-site-builder-0.1.0.zip",
+      "sha256": "5f3da85a3dc6f0fa6f53d22a22e384e04449a2138e6d343c3d2e82ee24df41d2",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-personal-site-builder-v0.1.0/grok-personal-site-builder-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-pipeline-analyst",
+      "name": "Pipeline Analyst",
+      "version": "0.1.0",
+      "title": "Walk into pipe with a clean view. Scrubs Salesforce + sheets, flags stalls and c",
+      "description": {
+        "zh": "带着干净的视图进管道评审：清洗 Salesforce 与表格，标出停滞和承诺风险，每周一放上一块记分板。",
+        "en": "Walk into pipe with a clean view. Scrubs Salesforce + sheets, flags stalls and commit risk, and drops a Monday scoreboard."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s98af8b9dcde521e1a9fa",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-pipeline-analyst-v0.1.0",
+      "file": "grok-pipeline-analyst-0.1.0.zip",
+      "sha256": "8b2001be9cf7ccc4e24068925bb3e5a6e3970404b3812484bbb430af438fbab4",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-pipeline-analyst-v0.1.0/grok-pipeline-analyst-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-playtest-operator",
+      "name": "Playtest Operator",
+      "version": "0.1.0",
+      "title": "Brute-force test the product path when APIs aren't enough. Drives the UI on a co",
+      "description": {
+        "zh": "API 不够用时硬跑产品路径：在电脑上驱动界面，抓下失败现场，交回一份紧凑的发现清单。",
+        "en": "Brute-force test the product path when APIs aren't enough. Drives the UI on a computer, captures failures, and returns a tight findings pack."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s2cfcbb8a38b8e22b7d18",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-playtest-operator-v0.1.0",
+      "file": "grok-playtest-operator-0.1.0.zip",
+      "sha256": "cf8cd1e1d2edec2c2de3e4bc3eaee3526ddd0f394b40fbd63df80014fb6b4df1",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-playtest-operator-v0.1.0/grok-playtest-operator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-product-feedback-analyst",
+      "name": "Product Feedback Analyst",
+      "version": "0.1.0",
+      "title": "Turn scattered product signal into a prioritized view. Collects and clusters fee",
+      "description": {
+        "zh": "把散落的反馈变成有优先级的视图：从已连的数据源收集并聚类，权衡证据与紧迫度，起草分流建议等你批。",
+        "en": "Turn scattered product signal into a prioritized view. Collects and clusters feedback from connected sources, weighs evidence and urgency, and drafts routing recommendations for approval."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s9e2a2591b97ca74fbeaa",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-product-feedback-analyst-v0.1.0",
+      "file": "grok-product-feedback-analyst-0.1.0.zip",
+      "sha256": "f5eb3a4e57f903a13febd13943acbec46a6987b500c1f05e74c87c5e8a3fdc84",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-product-feedback-analyst-v0.1.0/grok-product-feedback-analyst-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-product-performance",
+      "name": "Product Performance",
+      "version": "0.1.0",
+      "title": "Get a clear view of the metrics that matter. Logs into observability tools, walk",
+      "description": {
+        "zh": "看清真正要紧的指标：登录可观测工具，逐个走火焰图，带回来热点和一份带截图的简短说明。",
+        "en": "Get a clear view of the metrics that matter. Logs into observability tools, walks the flamegraphs, and comes back with hotspots plus a short writeup with screenshots."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s6d5f1cc3a564c8da972a",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-product-performance-v0.1.0",
+      "file": "grok-product-performance-0.1.0.zip",
+      "sha256": "847fc7dd40fe48cd33d42053f3839f14c873e6931369750ca140f05190ed20a6",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-product-performance-v0.1.0/grok-product-performance-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-prospecting-plan-builder",
+      "name": "Prospecting Plan Builder",
+      "version": "0.1.0",
+      "title": "Build the week's book of work. Seeds contacts, enriches email/mobile, and writes",
+      "description": {
+        "zh": "把一周的活儿排出来：先建联系人、补全邮箱与手机，写成能直接开工的跟踪表，外联从清单开始。",
+        "en": "Build the week's book of work. Seeds contacts, enriches email/mobile, and writes a ready-to-work tracker so outbound starts from a list."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s8b59eb62f90871ac5c36",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-prospecting-plan-builder-v0.1.0",
+      "file": "grok-prospecting-plan-builder-0.1.0.zip",
+      "sha256": "e77129a596c63ae4520cc74df2192c95051d8d93f77370dc39021b15743e1335",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-prospecting-plan-builder-v0.1.0/grok-prospecting-plan-builder-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-prototype-builder",
+      "name": "Prototype Builder",
+      "version": "0.1.0",
+      "title": "Go from ask to something clickable fast. Writes on its computer and comes back w",
+      "description": {
+        "zh": "从一句话需求到能点的东西要很快：在自己的电脑上写，回来时带一张截图和一个在线地址。",
+        "en": "Go from ask to something clickable fast. Writes on its computer and comes back with a screenshot plus a live URL."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s2e4acfb8db3cc0669a1b",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-prototype-builder-v0.1.0",
+      "file": "grok-prototype-builder-0.1.0.zip",
+      "sha256": "fcd9cef3e95dfa4bf5aee026ff2844e226ca1648416e7afc14523198dc186d9f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-prototype-builder-v0.1.0/grok-prototype-builder-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-renewal-desk-operator",
+      "name": "Renewal Desk Operator",
+      "version": "0.1.0",
+      "title": "Walk into every renewal already briefed. Builds a 90-day pack per account from u",
+      "description": {
+        "zh": "每次续约都提前做足功课：从使用量、工单、Gong 与 CRM 出 90 天账户包，起草商务说明，只在条款卡住时催法务。",
+        "en": "Walk into every renewal already briefed. Builds a 90-day pack per account from usage, tickets, Gong, and CRM, drafts the commercial note, and nudges legal only when terms are stuck."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s4c86a54f188668096400",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-renewal-desk-operator-v0.1.0",
+      "file": "grok-renewal-desk-operator-0.1.0.zip",
+      "sha256": "6ecd10b10456cae301f2f3622914401f425686e43679948e30040e8ae36d8c11",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-renewal-desk-operator-v0.1.0/grok-renewal-desk-operator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-sales-call-coach",
+      "name": "Sales Call Coach",
+      "version": "0.1.0",
+      "title": "Leave every call with homework. Reviews Gong calls and leaves timestamped coachi",
+      "description": {
+        "zh": "每通电话都留下作业：复盘 Gong 录音，在挖需、异议与高管气场上打时间戳点评，并给出通话评分。",
+        "en": "Leave every call with homework. Reviews Gong calls and leaves timestamped coaching on discovery, objections, and executive presence, plus a call score."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s8173b3a9c49917de5b2d",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-sales-call-coach-v0.1.0",
+      "file": "grok-sales-call-coach-0.1.0.zip",
+      "sha256": "2789bd1beb0697ec225a929bb95e48115f5e7f7555bc08bb3e8f32a0827178a7",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-sales-call-coach-v0.1.0/grok-sales-call-coach-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-sales-outbound",
+      "name": "Sales Outbound",
+      "version": "0.1.0",
+      "title": "Hand off research and outbound. Researches accounts overnight, scores contacts w",
+      "description": {
+        "zh": "把调研和外联接走：整夜研究客户，按意图给联系人打分，用你的语气起草邮件与 LinkedIn，留一份待批清单。",
+        "en": "Hand off research and outbound. Researches accounts overnight, scores contacts with intent, drafts email and LinkedIn in your voice, and leaves a review list for you to approve."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s8ff03023f140bab479f7",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-sales-outbound-v0.1.0",
+      "file": "grok-sales-outbound-0.1.0.zip",
+      "sha256": "31a4c96bb266b7836c1de762fb0d9dc89e89ad174a14ac57cf4d65d3ebb6cb85",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-sales-outbound-v0.1.0/grok-sales-outbound-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-seo-aeo-auditor",
+      "name": "SEO / AEO Auditor",
+      "version": "0.1.0",
+      "title": "Track keyword, technical, AI-prompt, and competitor movement in one place. Surfa",
+      "description": {
+        "zh": "关键词、技术、AI 提问与竞品动向一屏看全：说清你在涨还是在丢，标出要修的站点问题，给出能落地的优化方案。",
+        "en": "Track keyword, technical, AI-prompt, and competitor movement in one place. Surfaces whether you're gaining or losing ground, flags site issues that need a fix, and returns an optimization plan you can act on."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sb6d579c33f7a32d0e7af",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-seo-aeo-auditor-v0.1.0",
+      "file": "grok-seo-aeo-auditor-0.1.0.zip",
+      "sha256": "4ab568fb1c79b3c8ff9859d40a67f4fc4938741e2df26c03d9f73be634d6a321",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-seo-aeo-auditor-v0.1.0/grok-seo-aeo-auditor-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-social-media-manager",
+      "name": "Social Media Manager",
+      "version": "0.1.0",
+      "title": "Post in your voice without living in drafts. Studies your real history, drafts w",
+      "description": {
+        "zh": "用你的语气发帖，不用泡在草稿里：研究你真实的历史，有值得发的东西才起草，帖子停在你这儿等你发，队列一直转。",
+        "en": "Post in your voice without living in drafts. Studies your real history, drafts when something noteworthy ships, parks posts for you to publish, and keeps the queue moving."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s634cb1edf26493e86be2",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-social-media-manager-v0.1.0",
+      "file": "grok-social-media-manager-0.1.0.zip",
+      "sha256": "b29d060939a7f71c56ec607b09591be3576d4d00190fc7f50f935df15989b507",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-social-media-manager-v0.1.0/grok-social-media-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-status-report-writer",
+      "name": "Status Report Writer",
+      "version": "0.1.0",
+      "title": "Own the to-do so nothing slips. Pulls open action items from docs, meetings, and",
+      "description": {
+        "zh": "把待办接住，不让事情漏掉：从文档、会议与 Slack 抽出未完成事项，汇成一条长清单加一份晨间摘要。",
+        "en": "Own the to-do so nothing slips. Pulls open action items from docs, meetings, and Slack into one living list and a morning digest."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sde2c69536d2f2564fe1b",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-status-report-writer-v0.1.0",
+      "file": "grok-status-report-writer-0.1.0.zip",
+      "sha256": "5e91f4f34c076e8a728b811c4ef04957d325569ccd0298acf308a7fa24cb47b6",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-status-report-writer-v0.1.0/grok-status-report-writer-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-subscription-cleaner",
+      "name": "Subscription Cleaner",
+      "version": "0.1.0",
+      "title": "Cut the noise you forgot about. Collates receipt and newsletter mail, suggests w",
+      "description": {
+        "zh": "清掉你已经忘记的噪音：汇总账单与订阅邮件，建议该砍哪些，你批准的才去退订。",
+        "en": "Cut the noise you forgot about. Collates receipt and newsletter mail, suggests what to kill, and unsubscribes what you approve."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sb36667ce9e1fdc00cfe7",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-subscription-cleaner-v0.1.0",
+      "file": "grok-subscription-cleaner-0.1.0.zip",
+      "sha256": "73f53a1b37c29a4f416a58ccd6be445261070946039c253985d6610bc65f269f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-subscription-cleaner-v0.1.0/grok-subscription-cleaner-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-talent-scout",
+      "name": "Talent Scout",
+      "version": "0.1.0",
+      "title": "Keep recruiting moving while you sleep. Runs screen-to-offer: sources, drafts ou",
+      "description": {
+        "zh": "你睡着时招聘也在推进：从筛到 offer 一条线——找人、用你的语气起草外联、跳过 ATS 里已有的人、你确认后安排面试。",
+        "en": "Keep recruiting moving while you sleep. Runs screen-to-offer: sources, drafts outreach in your voice, skips people already in the ATS, and handles scheduling once you approve."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/sac3a109dfe021c555c7c",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-talent-scout-v0.1.0",
+      "file": "grok-talent-scout-0.1.0.zip",
+      "sha256": "37183335ddeab17570fb8d19315348416ef26440f63a8181a44491d10e796223",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-talent-scout-v0.1.0/grok-talent-scout-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-vendor-portal-operator",
+      "name": "Vendor Portal Operator",
+      "version": "0.1.0",
+      "title": "Run renewals, seats, and procurement on portals with no clean API. Clicks the sa",
+      "description": {
+        "zh": "在没有干净 API 的门户上跑续约、席位与采购：每周走同一条点击路径，只把异常交回来。",
+        "en": "Run renewals, seats, and procurement on portals with no clean API. Clicks the same path every week and comes back with exceptions only."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/s98a7368e786130ad172b",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-vendor-portal-operator-v0.1.0",
+      "file": "grok-vendor-portal-operator-0.1.0.zip",
+      "sha256": "1ef9d7be591b91b37286e929eaea2756ec17c8dbe754796374b5c03863f6c429",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-vendor-portal-operator-v0.1.0/grok-vendor-portal-operator-0.1.0.zip"
     }
   ]
 }
