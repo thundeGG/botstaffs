@@ -8,7 +8,7 @@
     "zh": "让区域与全球的内容、发布和活动日历对齐：从 Notion 取数，网络研讨与投放活动不用每周催也保持最新。",
     "en": "Keep regional and global content, launch, and events calendars in sync. Pulls from Notion and keeps webinars and campaigns current without a weekly chase."
   },
-  "category": "assistant",
+  "category": "marketing",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows.",
     "en": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "让每个重点客户保持温度，不必每次重建上下文：从转录、笔记、CRM 和 Slack 备妥每通电话，起草跟进，保持下一步最新。",
     "en": "Keep every key account warm without rebuilding context each time. Preps every call from transcripts, notes, CRM, and Slack, drafts follow-ups, and keeps next steps current."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

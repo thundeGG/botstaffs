@@ -8,7 +8,7 @@
     "zh": "试用可以，别被扣费：读条款，你确认续费价与日期之后才注册，在权限还在时取消或提前提醒，并留好取消凭证。",
     "en": "Start a free trial and leave before it bills. Reads the terms, signs up only after you approve the renewal price and date, cancels while access lasts or reminds you before the charge, and keeps proof of the cancellation."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

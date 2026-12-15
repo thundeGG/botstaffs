@@ -8,7 +8,7 @@
     "zh": "把待办接住，不让事情漏掉：从文档、会议与 Slack 抽出未完成事项，汇成一条长清单加一份晨间摘要。",
     "en": "Own the to-do so nothing slips. Pulls open action items from docs, meetings, and Slack into one living list and a morning digest."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

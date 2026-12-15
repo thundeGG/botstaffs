@@ -8,7 +8,7 @@
     "zh": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…",
     "en": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…"
   },
-  "category": "assistant",
+  "category": "product",
   "tags": [
     "grok-official",
     "assistant"

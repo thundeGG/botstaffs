@@ -8,7 +8,7 @@
     "zh": "买之前先比价：发个商品链接或说清要在哪买，它去别家查更低价，并列出查过哪些店。",
     "en": "Pay less for what you buy. Before you pay, send the product link or say where you're about to buy it, and it checks other stores for a lower price, naming every store it checked. Watches the products and stores you name…"
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

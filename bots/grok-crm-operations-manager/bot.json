@@ -8,7 +8,7 @@
     "zh": "让管道保持干净：会前会后自动维护 CRM 与组织架构记录，不必再靠人手补一遍。",
     "en": "Keep the pipeline clean. Handles CRM and org-chart hygiene before and after meetings so records stay current without a manual pass."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "不泡在工单里也能清空队列：按节奏看支持队列，只起草回复，队列干净时就闭嘴。",
     "en": "Clear the queue without living in it. Watches support on a cadence, drafts replies only, and stays quiet when it's clean."
   },
-  "category": "assistant",
+  "category": "customer-support",
   "tags": [
     "grok-official",
     "assistant"

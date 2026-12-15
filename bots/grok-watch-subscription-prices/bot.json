@@ -8,7 +8,7 @@
     "zh": "在续费涨价之前就知道：对比你正在付的价和同一套餐的公开价，续费日前再核一次。",
     "en": "Catch a renewal before it costs more. Reads the price you pay and the public price of the same plan, and checks again before the renewal date."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files.",
     "en": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files."
   },
-  "category": "assistant",
+  "category": "design",
   "tags": [
     "grok-official",
     "assistant"

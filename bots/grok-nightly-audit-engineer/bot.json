@@ -8,7 +8,7 @@
     "zh": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts.",
     "en": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts."
   },
-  "category": "assistant",
+  "category": "coding",
   "tags": [
     "grok-official",
     "assistant"

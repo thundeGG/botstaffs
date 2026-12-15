@@ -8,7 +8,7 @@
     "zh": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote.",
     "en": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

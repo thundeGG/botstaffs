@@ -8,7 +8,7 @@
     "zh": "从历史邮件、Salesforce 与通话里起草内部交易说明，你确认之后它才提交进系统。",
     "en": "Draft contextual internal deal notes from past emails, Salesforce, and calls, then submit in Salesforce once you approve."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

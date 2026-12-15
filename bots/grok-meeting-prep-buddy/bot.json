@@ -8,7 +8,7 @@
     "zh": "每场会都有备而来：从日历、笔记、CRM、Gong 与 Slack 组出准备包——谁在场、上次聊到哪、哪条线还没关，附建议议程。",
     "en": "Walk into every meeting ready. Builds prep packs from calendar, notes, CRM, Gong, and Slack: who's in the room, last touch, open threads, and a suggested agenda."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

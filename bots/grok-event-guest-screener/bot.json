@@ -8,7 +8,7 @@
     "zh": "把名额给对的人：按你的 ICP 给报名者打分，在邀请工具里批量通过强契合的那批。",
     "en": "Fill the room with the right people. Scores event applicants against your ICP and batch-approves strong fits in the invite tool."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

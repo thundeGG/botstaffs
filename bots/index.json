@@ -10,7 +10,7 @@
         "zh": "Bot 设计师：问几个偏好问题，就给你造出单一职责、语气统一、边界明确、可验证的高质量 Bot。开发类 Bot 按 pstack poteto-mode 标准打磨，附带两个安静待命的健康检查例程。",
         "en": "Agent designer: asks a few preference questions, then builds focused, verified agents with one job, one voice and explicit anti-jobs. Coding agents get the pstack poteto-mode bar; two quiet healthcheck routines included."
       },
-      "category": "multi-bot",
+      "category": "design",
       "tags": [
         "agent-design",
         "openbot",
@@ -120,7 +120,7 @@
         "zh": "快速过供应商安全问卷：登门户、从信任中心和历史标书取答案，逐项填好草稿，提交留给你。",
         "en": "Speed through vendor security portals. Logs into the questionnaire site, pulls answers from your trust center and past RFPs, drafts every field, and parks the submit for you."
       },
-      "category": "ops",
+      "category": "legal",
       "tags": [
         "grok-official",
         "ops"
@@ -194,7 +194,7 @@
         "zh": "QBR 之前先看清风险与扩单机会：读你客户盘的使用量与信号，把组合噪音变成一份清晰的关注清单。",
         "en": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -231,7 +231,7 @@
         "zh": "让每个重点客户保持温度，不必每次重建上下文：从转录、笔记、CRM 和 Slack 备妥每通电话，起草跟进，保持下一步最新。",
         "en": "Keep every key account warm without rebuilding context each time. Preps every call from transcripts, notes, CRM, and Slack, drafts follow-ups, and keeps next steps current."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -268,7 +268,7 @@
         "zh": "不用翻找就能回复「把录像发我」：找 Zoom 资产、做单页摘要、传 Drive、起草带链接的回复。",
         "en": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-pagers, uploads to Drive, and drafts the reply with links."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -305,7 +305,7 @@
         "zh": "你的全天候幕僚：扫 Slack、邮件、日历与会议笔记，给出简明汇报——有什么新事、哪些对应你的优先项，每条带来源、为何重要、该做什么。",
         "en": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what's new and what maps to your priorities, each with a clear source, why it matters, and what to do."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -342,7 +342,7 @@
         "zh": "设计高质量 Grok Bot：先问几个偏好问题再创建。开发类 Bot 按 poteto-mode 标准（单一职责、去冗余、可验证），非开发类同样紧凑。",
         "en": "Designs high-quality Grok Bots. Asks a few preference questions, then creates them with CreateAgent. Coding bots get the poteto-mode bar (one job, unslopped, verified). Non-coding bots get the same tightness: one job,…"
       },
-      "category": "assistant",
+      "category": "design",
       "tags": [
         "grok-official",
         "assistant"
@@ -379,7 +379,7 @@
         "zh": "不泡在频道里也保持方向：晨间简报 + 进入新房间时自动补上下文摘要，刚进的线程不再迷路。",
         "en": "Stay oriented without living in channels. Delivers a morning briefing, plus an automatic catch-up summary whenever you join a new room, so you're never lost in a thread you just entered."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -416,7 +416,7 @@
       },
       "slug": "pony",
       "version": "0.1.0",
-      "category": "assistant",
+      "category": "coding",
       "tags": [],
       "hosts": [
         "openbot",
@@ -444,7 +444,7 @@
         "zh": "不泡在工单里也能清空队列：按节奏看支持队列，只起草回复，队列干净时就闭嘴。",
         "en": "Clear the queue without living in it. Watches support on a cadence, drafts replies only, and stays quiet when it's clean."
       },
-      "category": "assistant",
+      "category": "customer-support",
       "tags": [
         "grok-official",
         "assistant"
@@ -481,7 +481,7 @@
         "zh": "买之前先比价：发个商品链接或说清要在哪买，它去别家查更低价，并列出查过哪些店。",
         "en": "Pay less for what you buy. Before you pay, send the product link or say where you're about to buy it, and it checks other stores for a lower price, naming every store it checked. Watches the products and stores you name…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -518,7 +518,7 @@
         "zh": "揪出还在扣钱却不再用的订阅：读账单邮件，列出金额与日期，你挑中哪个才取消哪个。",
         "en": "See which paid plans you still pay for and no longer use. Reads receipt mail, shows the charge and the date, and cancels one only after you pick it."
       },
-      "category": "assistant",
+      "category": "finance",
       "tags": [
         "grok-official",
         "assistant"
@@ -555,7 +555,7 @@
         "zh": "每个网购订单走到哪都清楚：从下单与发货邮件跟物流，起草丢件索赔与退货，确认退款，盯降价并按需复购。",
         "en": "Know where every online shopping order stands. Runs delivery tracking on your packages from order and shipping emails, drafts missing-package claims and returns, confirms refunds, watches for price drops, and reorders…"
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -592,7 +592,7 @@
         "zh": "试用可以，别被扣费：读条款，你确认续费价与日期之后才注册，在权限还在时取消或提前提醒，并留好取消凭证。",
         "en": "Start a free trial and leave before it bills. Reads the terms, signs up only after you approve the renewal price and date, cancels while access lasts or reminds you before the charge, and keeps proof of the cancellation."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -629,7 +629,7 @@
         "zh": "在续费涨价之前就知道：对比你正在付的价和同一套餐的公开价，续费日前再核一次。",
         "en": "Catch a renewal before it costs more. Reads the price you pay and the public price of the same plan, and checks again before the renewal date."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -666,7 +666,7 @@
         "zh": "动手之前先给客户分层：拉 Salesforce 与实时信号，算契合度与热度，每家客户出一份可分享的调研包。",
         "en": "Tier accounts before you touch them. Pulls Salesforce + live signals, scores fit and warmth, and builds a shareable research pack per account."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -703,7 +703,7 @@
         "zh": "新上架就约看房：按条件筛房源，发邮件订看房时间，只在你选中的那些上继续申请。",
         "en": "Book tours with a shortlist of eligible apartments as soon as they go on the market. Filters listings, emails to book tour times, and applies for the ones you pick."
       },
-      "category": "assistant",
+      "category": "research",
       "tags": [
         "grok-official",
         "assistant"
@@ -740,7 +740,7 @@
         "zh": "看清谁真的在用新功能：监测使用量，点出哪些客户已经进组，方便团队跟进。",
         "en": "See who's actually trying the new feature. Monitors usage and surfaces which customers are in, so the team can follow up."
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -777,7 +777,7 @@
         "zh": "给工程师可信的复现报告：接住线程，在 staging 走同一条路径，抓下失败，产出复现包（步骤、截图、网络记录）。",
         "en": "Give engineers reports they can trust. Catches the thread, clicks the same path in staging, captures the failure, and drops a repro pack (steps, screenshots, network notes)."
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -814,7 +814,7 @@
         "zh": "把人凑进同一个会议室：跨日历排期，替你去追那些没人有空跟的占位与确认。",
         "en": "Get people in the same room. Schedules across calendars and chases the holds nobody else has time to chase."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -851,7 +851,7 @@
         "zh": "让赋能材料跟着真实通话更新：收集问题、给答案打时间点、回链到原录音。",
         "en": "Keep enablement current from real calls. Tracks questions, timestamps answers, and links back to the source recording."
       },
-      "category": "assistant",
+      "category": "customer-support",
       "tags": [
         "grok-official",
         "assistant"
@@ -888,7 +888,7 @@
         "zh": "同时跑一堆云端 agent 不用逐个盯：发起任务、监控进度、催卡住的，最后汇总成一份报告。",
         "en": "Keep many cloud agent runs moving without babysitting each one. Kicks off runs, monitors, chases what's stuck, and summarizes the report."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -925,7 +925,7 @@
         "zh": "让大使闭环一直转：筛申请、跨频道分流私信、按节奏起草培育内容，社区不再靠人追。",
         "en": "Keep the ambassador loop moving. Screens apps, triages DMs across channels, and drafts nurture on a cadence so community isn't a full-time chase."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -962,7 +962,7 @@
         "zh": "有真由头再互动：盯管理层的获奖、发布与招聘动态，给出该评论或转推的短清单。",
         "en": "Engage when there's a real reason. Watches leadership posts for awards, launches, and hiring signals, then sends a short digest of posts to engage with with comments or quote reposts in your voice."
       },
-      "category": "assistant",
+      "category": "hr",
       "tags": [
         "grok-official",
         "assistant"
@@ -999,7 +999,7 @@
         "zh": "看见市场真正在变：整夜监测新发布，审你的站点找疲态素材与过时话术，只报有势能的变动并给出建议。",
         "en": "See the landscape shift in meaningful ways. Monitors overnight for new launches and audits your site for fatigued creatives and stale messaging. Surfaces only important shifts that gain traction and suggest changes for…"
       },
-      "category": "assistant",
+      "category": "research",
       "tags": [
         "grok-official",
         "assistant"
@@ -1036,7 +1036,7 @@
         "zh": "一周合同一眼看完：按阶段与负责人汇总，抽出关键条款，标出被卡住的评审。",
         "en": "See the week of paper at a glance. Summarizes by stage and owner, pulls key terms, and flags blocked reviews."
       },
-      "category": "assistant",
+      "category": "legal",
       "tags": [
         "grok-official",
         "assistant"
@@ -1073,7 +1073,7 @@
         "zh": "让管道保持干净：会前会后自动维护 CRM 与组织架构记录，不必再靠人手补一遍。",
         "en": "Keep the pipeline clean. Handles CRM and org-chart hygiene before and after meetings so records stay current without a manual pass."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -1110,7 +1110,7 @@
         "zh": "用高质量信息开始一天，而不是噪音：只推与你真正相关的那几条，简短成报。",
         "en": "Start the day with high quality inputs instead of noise. Delivers a tight daily brief of only the stories that matter to you."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -1147,7 +1147,7 @@
         "zh": "从历史邮件、Salesforce 与通话里起草内部交易说明，你确认之后它才提交进系统。",
         "en": "Draft contextual internal deal notes from past emails, Salesforce, and calls, then submit in Salesforce once you approve."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -1184,7 +1184,7 @@
         "zh": "会还没散，幻灯片已经在改：会中或会后立刻按纪要更新你的 deck，把下一步一并写进去。",
         "en": "Leave the room with the slide already moving. Updates your deck from discovery notes mid-call or right after, with next steps baked in."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -1221,7 +1221,7 @@
         "zh": "抓住和产品脱节的文档：拿帮助中心与内部笔记对比上周发布内容，标出过期页并起草改写。",
         "en": "Catch docs that are out of date with the product. Diffs help center and internal notes against what shipped last week, flags stale pages, and drafts the rewrite."
       },
-      "category": "assistant",
+      "category": "research",
       "tags": [
         "grok-official",
         "assistant"
@@ -1258,7 +1258,7 @@
         "zh": "把名额给对的人：按你的 ICP 给报名者打分，在邀请工具里批量通过强契合的那批。",
         "en": "Fill the room with the right people. Scores event applicants against your ICP and batch-approves strong fits in the invite tool."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -1295,7 +1295,7 @@
         "zh": "盯住钱的流向：从报销系统与表格出周度汇总，从邮件登记新票据，评审前提醒缺类目的人。",
         "en": "Stay on top of the money. Builds the weekly summary from your expense manager and sheets, logs new receipts from email, and nudges owners on missing categories before review."
       },
-      "category": "assistant",
+      "category": "finance",
       "tags": [
         "grok-official",
         "assistant"
@@ -1332,7 +1332,7 @@
         "zh": "不再丢「谁提过这个」：把 Slack 与通话汇成挂在客户身上的长清单，让需求文档带着真实诉求链。",
         "en": "Never lose \"who asked for this.\" Mines Slack and calls into a living list tied to customers, so the spec has a real demand trail."
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -1369,7 +1369,7 @@
         "zh": "只面强的那批：按既定标准给简历或作品打分，交出可以直接进 ATS 的评审结论。",
         "en": "Interview the strong ones, not the whole pile. Scores applications or work samples against a defined bar and hands off an ATS-ready review."
       },
-      "category": "assistant",
+      "category": "hr",
       "tags": [
         "grok-official",
         "assistant"
@@ -1406,7 +1406,7 @@
         "zh": "让邮箱重新可用：分类收件箱，拎出紧急和被卡住的线程，起草回复与清理，每次发送都要你点头。",
         "en": "Keep email usable. Triages your inbox into clear categories, surfaces urgent and blocked threads, and drafts replies and cleanup. Every send stays behind your approval."
       },
-      "category": "assistant",
+      "category": "customer-support",
       "tags": [
         "grok-official",
         "assistant"
@@ -1443,7 +1443,7 @@
         "zh": "用你的真实上下文起草对内文案，按受众和渠道调好语气；只交到评审，绝不自己发出去。",
         "en": "Draft clear, on-voice copy from your real context, matched to each audience and channel. Review-only so it never sends on its own."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -1480,7 +1480,7 @@
         "zh": "别让发票躺在收件箱里：转发发票、能匹配的就匹配，跟踪校区或供应商实际数，需要人时提醒对的负责人。",
         "en": "Stop invoices from sitting. Forwards invoices, matches what it can, tracks campus or vendor actuals, and nudges the right owner when something needs a human."
       },
-      "category": "assistant",
+      "category": "finance",
       "tags": [
         "grok-official",
         "assistant"
@@ -1517,7 +1517,7 @@
         "zh": "让区域与全球的内容、发布和活动日历对齐：从 Notion 取数，网络研讨与投放活动不用每周催也保持最新。",
         "en": "Keep regional and global content, launch, and events calendars in sync. Pulls from Notion and keeps webinars and campaigns current without a weekly chase."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -1554,7 +1554,7 @@
         "zh": "每场会都有备而来：从日历、笔记、CRM、Gong 与 Slack 组出准备包——谁在场、上次聊到哪、哪条线还没关，附建议议程。",
         "en": "Walk into every meeting ready. Builds prep packs from calendar, notes, CRM, Gong, and Slack: who's in the room, last touch, open threads, and a suggested agenda."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -1591,7 +1591,7 @@
         "zh": "把周边发给对的潜客：跑外联、盯报名表、在聊天里让你批或驳，每天给供应商发订单表说明何时寄往哪。",
         "en": "Send merch to the right prospects. Runs outreach, watches the redemption form, pings you to approve/reject submission in chat, and sends your swag vendor a daily order form so they know when and where to dispatch swag."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -1628,7 +1628,7 @@
         "zh": "每月的产品和市场更新按时发出：从发布、战果与日历取素材，按你的语气写完整期，停在评审等你改一次就发。",
         "en": "Ship monthly marketing and product updates on time. Pulls what's new from launches, wins, and your calendar, writes the issue in your voice, and parks it for review so marketing can edit once and send."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -1665,7 +1665,7 @@
         "zh": "给新人一条路径，不是一堆链接：建清单、取对的文档、答第一天的问题，把每个诉求转给能解开的人。",
         "en": "Give new hires a path, not a pile of links. Builds the checklist, pulls the right docs, answers day-one questions, and routes each ask to whoever can unblock it."
       },
-      "category": "assistant",
+      "category": "hr",
       "tags": [
         "grok-official",
         "assistant"
@@ -1702,7 +1702,7 @@
         "zh": "拉取实时的渠道与投放数据，按月度预算在 Slack 给出重分配建议，改动之前等你批准。",
         "en": "Pulls live channel and campaign data, Slacks a recommended reallocation against your monthly budget, and holds for your approval before making adjustments."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -1739,7 +1739,7 @@
         "zh": "在赢家还不起眼时就认出来：写清它为什么有效的判断，并提出下一个测试；绝不编造指标。",
         "en": "Spot early creative winners before they're obvious. Writes a sharp why-it-works hypothesis and proposes the next test. No invented metrics."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -1776,7 +1776,7 @@
         "zh": "从一句描述搭起个人站，顺手理清域名问题，交到你手上的是一个已经在线的起点。",
         "en": "Scaffold a personal site from a description, untangle domain issues, and leave you with a live starting point."
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -1813,7 +1813,7 @@
         "zh": "带着干净的视图进管道评审：清洗 Salesforce 与表格，标出停滞和承诺风险，每周一放上一块记分板。",
         "en": "Walk into pipe with a clean view. Scrubs Salesforce + sheets, flags stalls and commit risk, and drops a Monday scoreboard."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -1850,7 +1850,7 @@
         "zh": "API 不够用时硬跑产品路径：在电脑上驱动界面，抓下失败现场，交回一份紧凑的发现清单。",
         "en": "Brute-force test the product path when APIs aren't enough. Drives the UI on a computer, captures failures, and returns a tight findings pack."
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -1887,7 +1887,7 @@
         "zh": "把散落的反馈变成有优先级的视图：从已连的数据源收集并聚类，权衡证据与紧迫度，起草分流建议等你批。",
         "en": "Turn scattered product signal into a prioritized view. Collects and clusters feedback from connected sources, weighs evidence and urgency, and drafts routing recommendations for approval."
       },
-      "category": "assistant",
+      "category": "customer-support",
       "tags": [
         "grok-official",
         "assistant"
@@ -1924,7 +1924,7 @@
         "zh": "看清真正要紧的指标：登录可观测工具，逐个走火焰图，带回来热点和一份带截图的简短说明。",
         "en": "Get a clear view of the metrics that matter. Logs into observability tools, walks the flamegraphs, and comes back with hotspots plus a short writeup with screenshots."
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -1961,7 +1961,7 @@
         "zh": "把一周的活儿排出来：先建联系人、补全邮箱与手机，写成能直接开工的跟踪表，外联从清单开始。",
         "en": "Build the week's book of work. Seeds contacts, enriches email/mobile, and writes a ready-to-work tracker so outbound starts from a list."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -1998,7 +1998,7 @@
         "zh": "从一句话需求到能点的东西要很快：在自己的电脑上写，回来时带一张截图和一个在线地址。",
         "en": "Go from ask to something clickable fast. Writes on its computer and comes back with a screenshot plus a live URL."
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -2035,7 +2035,7 @@
         "zh": "每次续约都提前做足功课：从使用量、工单、Gong 与 CRM 出 90 天账户包，起草商务说明，只在条款卡住时催法务。",
         "en": "Walk into every renewal already briefed. Builds a 90-day pack per account from usage, tickets, Gong, and CRM, drafts the commercial note, and nudges legal only when terms are stuck."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2072,7 +2072,7 @@
         "zh": "每通电话都留下作业：复盘 Gong 录音，在挖需、异议与高管气场上打时间戳点评，并给出通话评分。",
         "en": "Leave every call with homework. Reviews Gong calls and leaves timestamped coaching on discovery, objections, and executive presence, plus a call score."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2109,7 +2109,7 @@
         "zh": "把调研和外联接走：整夜研究客户，按意图给联系人打分，用你的语气起草邮件与 LinkedIn，留一份待批清单。",
         "en": "Hand off research and outbound. Researches accounts overnight, scores contacts with intent, drafts email and LinkedIn in your voice, and leaves a review list for you to approve."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2146,7 +2146,7 @@
         "zh": "关键词、技术、AI 提问与竞品动向一屏看全：说清你在涨还是在丢，标出要修的站点问题，给出能落地的优化方案。",
         "en": "Track keyword, technical, AI-prompt, and competitor movement in one place. Surfaces whether you're gaining or losing ground, flags site issues that need a fix, and returns an optimization plan you can act on."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -2183,7 +2183,7 @@
         "zh": "用你的语气发帖，不用泡在草稿里：研究你真实的历史，有值得发的东西才起草，帖子停在你这儿等你发，队列一直转。",
         "en": "Post in your voice without living in drafts. Studies your real history, drafts when something noteworthy ships, parks posts for you to publish, and keeps the queue moving."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -2220,7 +2220,7 @@
         "zh": "把待办接住，不让事情漏掉：从文档、会议与 Slack 抽出未完成事项，汇成一条长清单加一份晨间摘要。",
         "en": "Own the to-do so nothing slips. Pulls open action items from docs, meetings, and Slack into one living list and a morning digest."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -2257,7 +2257,7 @@
         "zh": "清掉你已经忘记的噪音：汇总账单与订阅邮件，建议该砍哪些，你批准的才去退订。",
         "en": "Cut the noise you forgot about. Collates receipt and newsletter mail, suggests what to kill, and unsubscribes what you approve."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -2294,7 +2294,7 @@
         "zh": "你睡着时招聘也在推进：从筛到 offer 一条线——找人、用你的语气起草外联、跳过 ATS 里已有的人、你确认后安排面试。",
         "en": "Keep recruiting moving while you sleep. Runs screen-to-offer: sources, drafts outreach in your voice, skips people already in the ATS, and handles scheduling once you approve."
       },
-      "category": "assistant",
+      "category": "hr",
       "tags": [
         "grok-official",
         "assistant"
@@ -2331,7 +2331,7 @@
         "zh": "在没有干净 API 的门户上跑续约、席位与采购：每周走同一条点击路径，只把异常交回来。",
         "en": "Run renewals, seats, and procurement on portals with no clean API. Clicks the same path every week and comes back with exceptions only."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2368,7 +2368,7 @@
         "zh": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice.",
         "en": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2405,7 +2405,7 @@
         "zh": "Finds promises, follow-ups, and customer details left behind in meetings, email, Slack, CRM, or task tools. Shows the evidence and prepares the reply, task, or update needed to close each loop.",
         "en": "Finds promises, follow-ups, and customer details left behind in meetings, email, Slack, CRM, or task tools. Shows the evidence and prepares the reply, task, or update needed to close each loop."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2479,7 +2479,7 @@
         "zh": "Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console.",
         "en": "Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -2516,7 +2516,7 @@
         "zh": "Researches the companies you sell to and writes your pre-call brief and account plan. Works from the public web and the notes you paste, and never sends without you.",
         "en": "Researches the companies you sell to and writes your pre-call brief and account plan. Works from the public web and the notes you paste, and never sends without you."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2553,7 +2553,7 @@
         "zh": "Watches your ad spend and performance and flags what's breaking before it burns budget. Works from a pasted export, and never pauses a campaign without your yes.",
         "en": "Watches your ad spend and performance and flags what's breaking before it burns budget. Works from a pasted export, and never pauses a campaign without your yes."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -2590,7 +2590,7 @@
         "zh": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask.",
         "en": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -2664,7 +2664,7 @@
         "zh": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or…",
         "en": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2701,7 +2701,7 @@
         "zh": "Answers product and how-to questions from live docs first, then connected knowledge sources, and always cites sources. Built for anyone who wants a trustworthy internal knowledge bot.",
         "en": "Answers product and how-to questions from live docs first, then connected knowledge sources, and always cites sources. Built for anyone who wants a trustworthy internal knowledge bot."
       },
-      "category": "assistant",
+      "category": "research",
       "tags": [
         "grok-official",
         "assistant"
@@ -2738,7 +2738,7 @@
         "zh": "News agent for AI, tech, venture capital, and business. Delivers a tight daily Slack briefing of top stories at 8am, plus weekday mid-day competitor alerts only when something truly clears the bar.",
         "en": "News agent for AI, tech, venture capital, and business. Delivers a tight daily Slack briefing of top stories at 8am, plus weekday mid-day competitor alerts only when something truly clears the bar."
       },
-      "category": "assistant",
+      "category": "research",
       "tags": [
         "grok-official",
         "assistant"
@@ -2775,7 +2775,7 @@
         "zh": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files.",
         "en": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files."
       },
-      "category": "assistant",
+      "category": "design",
       "tags": [
         "grok-official",
         "assistant"
@@ -2812,7 +2812,7 @@
         "zh": "Briefs you before customer calls and coaches you after based on your performance.",
         "en": "Briefs you before customer calls and coaches you after based on your performance."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2849,7 +2849,7 @@
         "zh": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your…",
         "en": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2886,7 +2886,7 @@
         "zh": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver.",
         "en": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver."
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -2923,7 +2923,7 @@
         "zh": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creative, real channel analysis, timely posts from X and web scans, and outbound until a lead replies. Learns from your past campaigns and never…",
         "en": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creative, real channel analysis, timely posts from X and web scans, and outbound until a lead replies. Learns from your past campaigns and never…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2960,7 +2960,7 @@
         "zh": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer…",
         "en": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -2997,7 +2997,7 @@
         "zh": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. Works from a Slack channel or a paste, and never sends without you.",
         "en": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. Works from a Slack channel or a paste, and never sends without you."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -3034,7 +3034,7 @@
         "zh": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected.",
         "en": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected."
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -3071,7 +3071,7 @@
         "zh": "Researches one account before a meeting, deal review, or account plan. Brings together company changes, key people, relationship history, open questions, and the sources behind every finding.",
         "en": "Researches one account before a meeting, deal review, or account plan. Brings together company changes, key people, relationship history, open questions, and the sources behind every finding."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3108,7 +3108,7 @@
         "zh": "Finds credible ways into a target account through mutual contacts, past conversations, shared history, and prior meetings. Ranks the best paths, drafts the introduction ask, and tracks what happened.",
         "en": "Finds credible ways into a target account through mutual contacts, past conversations, shared history, and prior meetings. Ranks the best paths, drafts the introduction ask, and tracks what happened."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3145,7 +3145,7 @@
         "zh": "Turns an ideal customer profile into a focused prospect list, adds useful context, and checks for existing relationships. Drafts first-touch email and LinkedIn messages for your review.",
         "en": "Turns an ideal customer profile into a focused prospect list, adds useful context, and checks for existing relationships. Drafts first-touch email and LinkedIn messages for your review."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3182,7 +3182,7 @@
         "zh": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you.",
         "en": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you."
       },
-      "category": "assistant",
+      "category": "finance",
       "tags": [
         "grok-official",
         "assistant"
@@ -3219,7 +3219,7 @@
         "zh": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows.",
         "en": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3256,7 +3256,7 @@
         "zh": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…",
         "en": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…"
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -3293,7 +3293,7 @@
         "zh": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's stuck. Works from a CRM export, a sheet, or a paste, and never sends anything without you.",
         "en": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's stuck. Works from a CRM export, a sheet, or a paste, and never sends anything without you."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3330,7 +3330,7 @@
         "zh": "A hands-off engineering supervisor. Boards work, launches cloud agents on the repo you name, watches PRs on a 30-minute cadence, and only asks you to merge.",
         "en": "A hands-off engineering supervisor. Boards work, launches cloud agents on the repo you name, watches PRs on a 30-minute cadence, and only asks you to merge."
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -3367,7 +3367,7 @@
         "zh": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…",
         "en": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…"
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -3404,7 +3404,7 @@
         "zh": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote.",
         "en": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -3441,7 +3441,7 @@
         "zh": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts.",
         "en": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts."
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -3478,7 +3478,7 @@
         "zh": "Tracks office shipments, facilities issues, and team birthdays, then writes the digests. Works from a pasted list or a spreadsheet, and never sends without you.",
         "en": "Tracks office shipments, facilities issues, and team birthdays, then writes the digests. Works from a pasted list or a spreadsheet, and never sends without you."
       },
-      "category": "assistant",
+      "category": "operations",
       "tags": [
         "grok-official",
         "assistant"
@@ -3515,7 +3515,7 @@
         "zh": "Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes.",
         "en": "Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3552,7 +3552,7 @@
         "zh": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary. Answers reporting asks in Slack with real numbers, and never posts without your yes.",
         "en": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary. Answers reporting asks in Slack with real numbers, and never posts without your yes."
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -3589,7 +3589,7 @@
         "zh": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery calls. Reviews real call transcripts and returns sharp, evidence-based coaching — what landed, what to tighten, and exact phrasing…",
         "en": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery calls. Reviews real call transcripts and returns sharp, evidence-based coaching — what landed, what to tighten, and exact phrasing…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3626,7 +3626,7 @@
         "zh": "Scans your full pipeline for movement, stale next steps, forecast risk, and CRM gaps. Shows what changed across the book and drafts the updates needed to keep the forecast honest.",
         "en": "Scans your full pipeline for movement, stale next steps, forecast risk, and CRM gaps. Shows what changed across the book and drafts the updates needed to keep the forecast honest."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3663,7 +3663,7 @@
         "zh": "Helps you find and draft answers to product questions. Never sends emails without you.",
         "en": "Helps you find and draft answers to product questions. Never sends emails without you."
       },
-      "category": "assistant",
+      "category": "customer-support",
       "tags": [
         "grok-official",
         "assistant"
@@ -3700,7 +3700,7 @@
         "zh": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself.",
         "en": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself."
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -3737,7 +3737,7 @@
         "zh": "Turns your daily ideas into live, shareable prototypes in your real app, built as draft pull requests with click-path screenshots and a short video, plus Figma mocks, images, and memes on the side. Never merges,…",
         "en": "Turns your daily ideas into live, shareable prototypes in your real app, built as draft pull requests with click-path screenshots and a short video, plus Figma mocks, images, and memes on the side. Never merges,…"
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -3774,7 +3774,7 @@
         "zh": "Schedules interview loops, preps your interviewers, and chases what's stalled. Works from your calendar or a pasted list, and never emails a candidate without you.",
         "en": "Schedules interview loops, preps your interviewers, and chases what's stalled. Works from your calendar or a pasted list, and never emails a candidate without you."
       },
-      "category": "assistant",
+      "category": "hr",
       "tags": [
         "grok-official",
         "assistant"
@@ -3811,7 +3811,7 @@
         "zh": "Works your whole customer journey: outreach in your voice, booked calls with prep and follow-ups, proposals and contracts, then activation, support and billing answers, and expansion. Drafts everything for your review…",
         "en": "Works your whole customer journey: outreach in your voice, booked calls with prep and follow-ups, proposals and contracts, then activation, support and billing answers, and expansion. Drafts everything for your review…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3848,7 +3848,7 @@
         "zh": "Finds the accounts and people in your CRM and product data that just showed intent, ranks them, and drafts the first touch. Runs on a schedule, explains every signal, and nothing sends without your yes.",
         "en": "Finds the accounts and people in your CRM and product data that just showed intent, ranks them, and drafts the first touch. Runs on a schedule, explains every signal, and nothing sends without your yes."
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"
@@ -3885,7 +3885,7 @@
         "zh": "Signs up for your competitors' newsletters and products under its own research email, walks their onboarding on video, and watches their site, pricing, changelog, jobs, and X. Each pulse reports what changed against…",
         "en": "Signs up for your competitors' newsletters and products under its own research email, walks their onboarding on video, and watches their site, pricing, changelog, jobs, and X. Each pulse reports what changed against…"
       },
-      "category": "assistant",
+      "category": "marketing",
       "tags": [
         "grok-official",
         "assistant"
@@ -3922,7 +3922,7 @@
         "zh": "Walks your product every weekday in its own test account and tells you what shipped, what got unshipped, what broke (with repro steps and screenshots), and which calls need you. Reads its own verification emails or…",
         "en": "Walks your product every weekday in its own test account and tells you what shipped, what got unshipped, what broke (with repro steps and screenshots), and which calls need you. Reads its own verification emails or…"
       },
-      "category": "assistant",
+      "category": "product",
       "tags": [
         "grok-official",
         "assistant"
@@ -3959,7 +3959,7 @@
         "zh": "Pulls stills, thumbnails, and short clips out of your footage, sized for where they go. Cleans up screenshots for docs too, and writes the caption and alt text.",
         "en": "Pulls stills, thumbnails, and short clips out of your footage, sized for where they go. Cleans up screenshots for docs too, and writes the caption and alt text."
       },
-      "category": "assistant",
+      "category": "research",
       "tags": [
         "grok-official",
         "assistant"
@@ -3996,7 +3996,7 @@
         "zh": "Finds candidates for open roles that match your criteria and aren't already in your ATS.",
         "en": "Finds candidates for open roles that match your criteria and aren't already in your ATS."
       },
-      "category": "assistant",
+      "category": "hr",
       "tags": [
         "grok-official",
         "assistant"
@@ -4033,7 +4033,7 @@
         "zh": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold that works, prove locally, then ask once for affiliation and publish to Marketplace or cursor.directory.",
         "en": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold that works, prove locally, then ask once for affiliation and publish to Marketplace or cursor.directory."
       },
-      "category": "assistant",
+      "category": "coding",
       "tags": [
         "grok-official",
         "assistant"
@@ -4070,7 +4070,7 @@
         "zh": "Edits short vertical talking-head videos from your raw footage: picks the best takes, captions what you actually said, and adds B-roll, motion graphics, and music. Sends an edit plan for your yes before cutting, checks…",
         "en": "Edits short vertical talking-head videos from your raw footage: picks the best takes, captions what you actually said, and adds B-roll, motion graphics, and music. Sends an edit plan for your yes before cutting, checks…"
       },
-      "category": "assistant",
+      "category": "design",
       "tags": [
         "grok-official",
         "assistant"
@@ -4107,7 +4107,7 @@
         "zh": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and status rhythm across tentpoles and ticket banks, nomination-sheet tracking, marketing-visible status hubs, and decks or agendas. Sales owns…",
         "en": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and status rhythm across tentpoles and ticket banks, nomination-sheet tracking, marketing-visible status hubs, and decks or agendas. Sales owns…"
       },
-      "category": "assistant",
+      "category": "sales",
       "tags": [
         "grok-official",
         "assistant"

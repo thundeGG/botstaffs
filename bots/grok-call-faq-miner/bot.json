@@ -8,7 +8,7 @@
     "zh": "让赋能材料跟着真实通话更新：收集问题、给答案打时间点、回链到原录音。",
     "en": "Keep enablement current from real calls. Tracks questions, timestamps answers, and links back to the source recording."
   },
-  "category": "assistant",
+  "category": "customer-support",
   "tags": [
     "grok-official",
     "assistant"

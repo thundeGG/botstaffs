@@ -8,7 +8,7 @@
     "zh": "别让发票躺在收件箱里：转发发票、能匹配的就匹配，跟踪校区或供应商实际数，需要人时提醒对的负责人。",
     "en": "Stop invoices from sitting. Forwards invoices, matches what it can, tracks campus or vendor actuals, and nudges the right owner when something needs a human."
   },
-  "category": "assistant",
+  "category": "finance",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected.",
     "en": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected."
   },
-  "category": "assistant",
+  "category": "coding",
   "tags": [
     "grok-official",
     "assistant"

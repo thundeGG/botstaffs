@@ -8,7 +8,7 @@
     "zh": "Pulls stills, thumbnails, and short clips out of your footage, sized for where they go. Cleans up screenshots for docs too, and writes the caption and alt text.",
     "en": "Pulls stills, thumbnails, and short clips out of your footage, sized for where they go. Cleans up screenshots for docs too, and writes the caption and alt text."
   },
-  "category": "assistant",
+  "category": "research",
   "tags": [
     "grok-official",
     "assistant"

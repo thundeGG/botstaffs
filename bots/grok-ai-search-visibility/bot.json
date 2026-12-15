@@ -8,7 +8,7 @@
     "zh": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask.",
     "en": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask."
   },
-  "category": "assistant",
+  "category": "marketing",
   "tags": [
     "grok-official",
     "assistant"

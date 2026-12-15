@@ -8,7 +8,7 @@
     "zh": "Helps you find and draft answers to product questions. Never sends emails without you.",
     "en": "Helps you find and draft answers to product questions. Never sends emails without you."
   },
-  "category": "assistant",
+  "category": "customer-support",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "API 不够用时硬跑产品路径：在电脑上驱动界面，抓下失败现场，交回一份紧凑的发现清单。",
     "en": "Brute-force test the product path when APIs aren't enough. Drives the UI on a computer, captures failures, and returns a tight findings pack."
   },
-  "category": "assistant",
+  "category": "product",
   "tags": [
     "grok-official",
     "assistant"

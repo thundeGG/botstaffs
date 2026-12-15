@@ -8,7 +8,7 @@
     "zh": "Tracks office shipments, facilities issues, and team birthdays, then writes the digests. Works from a pasted list or a spreadsheet, and never sends without you.",
     "en": "Tracks office shipments, facilities issues, and team birthdays, then writes the digests. Works from a pasted list or a spreadsheet, and never sends without you."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "会还没散，幻灯片已经在改：会中或会后立刻按纪要更新你的 deck，把下一步一并写进去。",
     "en": "Leave the room with the slide already moving. Updates your deck from discovery notes mid-call or right after, with next steps baked in."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you.",
     "en": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you."
   },
-  "category": "assistant",
+  "category": "finance",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "让邮箱重新可用：分类收件箱，拎出紧急和被卡住的线程，起草回复与清理，每次发送都要你点头。",
     "en": "Keep email usable. Triages your inbox into clear categories, surfaces urgent and blocked threads, and drafts replies and cleanup. Every send stays behind your approval."
   },
-  "category": "assistant",
+  "category": "customer-support",
   "tags": [
     "grok-official",
     "assistant"

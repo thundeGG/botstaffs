@@ -8,7 +8,7 @@
     "zh": "给工程师可信的复现报告：接住线程，在 staging 走同一条路径，抓下失败，产出复现包（步骤、截图、网络记录）。",
     "en": "Give engineers reports they can trust. Catches the thread, clicks the same path in staging, captures the failure, and drops a repro pack (steps, screenshots, network notes)."
   },
-  "category": "assistant",
+  "category": "coding",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "Walks your product every weekday in its own test account and tells you what shipped, what got unshipped, what broke (with repro steps and screenshots), and which calls need you. Reads its own verification emails or…",
     "en": "Walks your product every weekday in its own test account and tells you what shipped, what got unshipped, what broke (with repro steps and screenshots), and which calls need you. Reads its own verification emails or…"
   },
-  "category": "assistant",
+  "category": "product",
   "tags": [
     "grok-official",
     "assistant"

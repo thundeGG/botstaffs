@@ -8,7 +8,7 @@
     "zh": "不再丢「谁提过这个」：把 Slack 与通话汇成挂在客户身上的长清单，让需求文档带着真实诉求链。",
     "en": "Never lose \"who asked for this.\" Mines Slack and calls into a living list tied to customers, so the spec has a real demand trail."
   },
-  "category": "assistant",
+  "category": "product",
   "tags": [
     "grok-official",
     "assistant"

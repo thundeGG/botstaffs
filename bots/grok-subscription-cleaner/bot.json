@@ -8,7 +8,7 @@
     "zh": "清掉你已经忘记的噪音：汇总账单与订阅邮件，建议该砍哪些，你批准的才去退订。",
     "en": "Cut the noise you forgot about. Collates receipt and newsletter mail, suggests what to kill, and unsubscribes what you approve."
   },
-  "category": "assistant",
+  "category": "marketing",
   "tags": [
     "grok-official",
     "assistant"

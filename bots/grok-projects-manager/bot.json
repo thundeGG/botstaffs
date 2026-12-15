@@ -8,7 +8,7 @@
     "zh": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself.",
     "en": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself."
   },
-  "category": "assistant",
+  "category": "product",
   "tags": [
     "grok-official",
     "assistant"

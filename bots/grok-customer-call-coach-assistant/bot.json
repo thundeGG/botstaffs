@@ -8,7 +8,7 @@
     "zh": "Briefs you before customer calls and coaches you after based on your performance.",
     "en": "Briefs you before customer calls and coaches you after based on your performance."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

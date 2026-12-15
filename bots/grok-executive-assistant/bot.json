@@ -8,7 +8,7 @@
     "zh": "不泡在频道里也保持方向：晨间简报 + 进入新房间时自动补上下文摘要，刚进的线程不再迷路。",
     "en": "Stay oriented without living in channels. Delivers a morning briefing, plus an automatic catch-up summary whenever you join a new room, so you're never lost in a thread you just entered."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

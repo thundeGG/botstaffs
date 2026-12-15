@@ -8,7 +8,7 @@
     "zh": "只面强的那批：按既定标准给简历或作品打分，交出可以直接进 ATS 的评审结论。",
     "en": "Interview the strong ones, not the whole pile. Scores applications or work samples against a defined bar and hands off an ATS-ready review."
   },
-  "category": "assistant",
+  "category": "hr",
   "tags": [
     "grok-official",
     "assistant"

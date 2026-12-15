@@ -8,7 +8,7 @@
     "zh": "带着干净的视图进管道评审：清洗 Salesforce 与表格，标出停滞和承诺风险，每周一放上一块记分板。",
     "en": "Walk into pipe with a clean view. Scrubs Salesforce + sheets, flags stalls and commit risk, and drops a Monday scoreboard."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

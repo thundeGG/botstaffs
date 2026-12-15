@@ -8,7 +8,7 @@
     "zh": "抓住和产品脱节的文档：拿帮助中心与内部笔记对比上周发布内容，标出过期页并起草改写。",
     "en": "Catch docs that are out of date with the product. Diffs help center and internal notes against what shipped last week, flags stale pages, and drafts the rewrite."
   },
-  "category": "assistant",
+  "category": "research",
   "tags": [
     "grok-official",
     "assistant"

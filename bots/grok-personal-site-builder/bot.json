@@ -8,7 +8,7 @@
     "zh": "从一句描述搭起个人站，顺手理清域名问题，交到你手上的是一个已经在线的起点。",
     "en": "Scaffold a personal site from a description, untangle domain issues, and leave you with a live starting point."
   },
-  "category": "assistant",
+  "category": "coding",
   "tags": [
     "grok-official",
     "assistant"

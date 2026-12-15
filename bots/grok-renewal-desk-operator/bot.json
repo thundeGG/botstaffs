@@ -8,7 +8,7 @@
     "zh": "每次续约都提前做足功课：从使用量、工单、Gong 与 CRM 出 90 天账户包，起草商务说明，只在条款卡住时催法务。",
     "en": "Walk into every renewal already briefed. Builds a 90-day pack per account from usage, tickets, Gong, and CRM, drafts the commercial note, and nudges legal only when terms are stuck."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

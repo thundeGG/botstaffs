@@ -8,7 +8,7 @@
     "zh": "Finds candidates for open roles that match your criteria and aren't already in your ATS.",
     "en": "Finds candidates for open roles that match your criteria and aren't already in your ATS."
   },
-  "category": "assistant",
+  "category": "hr",
   "tags": [
     "grok-official",
     "assistant"

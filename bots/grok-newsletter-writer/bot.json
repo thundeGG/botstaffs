@@ -8,7 +8,7 @@
     "zh": "每月的产品和市场更新按时发出：从发布、战果与日历取素材，按你的语气写完整期，停在评审等你改一次就发。",
     "en": "Ship monthly marketing and product updates on time. Pulls what's new from launches, wins, and your calendar, writes the issue in your voice, and parks it for review so marketing can edit once and send."
   },
-  "category": "assistant",
+  "category": "marketing",
   "tags": [
     "grok-official",
     "assistant"

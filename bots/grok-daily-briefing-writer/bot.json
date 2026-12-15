@@ -8,7 +8,7 @@
     "zh": "用高质量信息开始一天，而不是噪音：只推与你真正相关的那几条，简短成报。",
     "en": "Start the day with high quality inputs instead of noise. Delivers a tight daily brief of only the stories that matter to you."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

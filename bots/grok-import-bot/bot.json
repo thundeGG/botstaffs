@@ -8,7 +8,7 @@
     "zh": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…",
     "en": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…"
   },
-  "category": "assistant",
+  "category": "coding",
   "tags": [
     "grok-official",
     "assistant"

@@ -8,7 +8,7 @@
     "zh": "拉取实时的渠道与投放数据，按月度预算在 Slack 给出重分配建议，改动之前等你批准。",
     "en": "Pulls live channel and campaign data, Slacks a recommended reallocation against your monthly budget, and holds for your approval before making adjustments."
   },
-  "category": "assistant",
+  "category": "marketing",
   "tags": [
     "grok-official",
     "assistant"

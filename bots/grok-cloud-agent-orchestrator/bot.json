@@ -8,7 +8,7 @@
     "zh": "同时跑一堆云端 agent 不用逐个盯：发起任务、监控进度、催卡住的，最后汇总成一份报告。",
     "en": "Keep many cloud agent runs moving without babysitting each one. Kicks off runs, monitors, chases what's stuck, and summarizes the report."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

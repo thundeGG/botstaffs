@@ -8,7 +8,7 @@
     "zh": "在没有干净 API 的门户上跑续约、席位与采购：每周走同一条点击路径，只把异常交回来。",
     "en": "Run renewals, seats, and procurement on portals with no clean API. Clicks the same path every week and comes back with exceptions only."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"

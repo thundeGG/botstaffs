@@ -8,7 +8,7 @@
     "zh": "给新人一条路径，不是一堆链接：建清单、取对的文档、答第一天的问题，把每个诉求转给能解开的人。",
     "en": "Give new hires a path, not a pile of links. Builds the checklist, pulls the right docs, answers day-one questions, and routes each ask to whoever can unblock it."
   },
-  "category": "assistant",
+  "category": "hr",
   "tags": [
     "grok-official",
     "assistant"

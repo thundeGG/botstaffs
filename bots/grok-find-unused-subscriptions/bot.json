@@ -8,7 +8,7 @@
     "zh": "揪出还在扣钱却不再用的订阅：读账单邮件，列出金额与日期，你挑中哪个才取消哪个。",
     "en": "See which paid plans you still pay for and no longer use. Reads receipt mail, shows the charge and the date, and cancels one only after you pick it."
   },
-  "category": "assistant",
+  "category": "finance",
   "tags": [
     "grok-official",
     "assistant"

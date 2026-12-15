@@ -8,7 +8,7 @@
     "zh": "把人凑进同一个会议室：跨日历排期，替你去追那些没人有空跟的占位与确认。",
     "en": "Get people in the same room. Schedules across calendars and chases the holds nobody else has time to chase."
   },
-  "category": "assistant",
+  "category": "operations",
   "tags": [
     "grok-official",
     "assistant"

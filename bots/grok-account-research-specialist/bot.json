@@ -8,7 +8,7 @@
     "zh": "动手之前先给客户分层：拉 Salesforce 与实时信号，算契合度与热度，每家客户出一份可分享的调研包。",
     "en": "Tier accounts before you touch them. Pulls Salesforce + live signals, scores fit and warmth, and builds a shareable research pack per account."
   },
-  "category": "assistant",
+  "category": "sales",
   "tags": [
     "grok-official",
     "assistant"
