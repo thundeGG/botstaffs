@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-luma-pages",
+  "name": "Luma Pages",
+  "version": "0.1.0",
+  "title": "Builds and updates private Luma event pages for field marketers — copy, branding",
+  "description": {
+    "zh": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…",
+    "en": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/jHT5FLhpCMx7JeIq9BEHY",
+  "personaKind": "official-summary (auto)"
+}

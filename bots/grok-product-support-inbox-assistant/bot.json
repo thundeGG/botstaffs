@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-product-support-inbox-assistant",
+  "name": "Product Support Inbox Assistant",
+  "version": "0.1.0",
+  "title": "Helps you find and draft answers to product questions. Never sends emails withou",
+  "description": {
+    "zh": "Helps you find and draft answers to product questions. Never sends emails without you.",
+    "en": "Helps you find and draft answers to product questions. Never sends emails without you."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/Rw8d83KAzTYQWBAtAscin",
+  "personaKind": "official-summary (auto)"
+}

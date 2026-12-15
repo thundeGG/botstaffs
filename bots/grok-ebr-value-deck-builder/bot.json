@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-ebr-value-deck-builder",
+  "name": "EBR & Value Deck Builder",
+  "version": "0.1.0",
+  "title": "Builds an executive business review or value deck for a named account from your ",
+  "description": {
+    "zh": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer…",
+    "en": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/yA2-Ti3sPVNFO-zRzkwuX",
+  "personaKind": "official-summary (auto)"
+}

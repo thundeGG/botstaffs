@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-apple-search-ads-review",
+  "name": "Apple Search Ads Review",
+  "version": "0.1.0",
+  "title": "Reviews your Apple Search Ads spend against your cost per install target. Drafts",
+  "description": {
+    "zh": "Reviews your Apple Search Ads spend against your cost per install target. Drafts the keyword, bid, and budget changes, and never touches your account.",
+    "en": "Reviews your Apple Search Ads spend against your cost per install target. Drafts the keyword, bid, and budget changes, and never touches your account."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/gadc3bVOsg9iIwmzAGRve",
+  "personaKind": "official-summary (auto)"
+}

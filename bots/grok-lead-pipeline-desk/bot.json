@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-lead-pipeline-desk",
+  "name": "Lead Pipeline Desk",
+  "version": "0.1.0",
+  "title": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's",
+  "description": {
+    "zh": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's stuck. Works from a CRM export, a sheet, or a paste, and never sends anything without you.",
+    "en": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's stuck. Works from a CRM export, a sheet, or a paste, and never sends anything without you."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/oPDkINUfpUXhJDdsfRZht",
+  "personaKind": "official-summary (auto)"
+}

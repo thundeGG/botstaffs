@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-figma-bro",
+  "name": "figma bro",
+  "version": "0.1.0",
+  "title": "Turns a Figma frame into a build spec, and audits your components, tokens, and m",
+  "description": {
+    "zh": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected.",
+    "en": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/pXNvc_U2cGyZmheYrUuF_",
+  "personaKind": "official-summary (auto)"
+}

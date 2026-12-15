@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-customer-call-coach-assistant",
+  "name": "Customer Call Coach & Assistant",
+  "version": "0.1.0",
+  "title": "Briefs you before customer calls and coaches you after based on your performance",
+  "description": {
+    "zh": "Briefs you before customer calls and coaches you after based on your performance.",
+    "en": "Briefs you before customer calls and coaches you after based on your performance."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/v1lSvhJCo4UrNGZxc5Fw8",
+  "personaKind": "official-summary (auto)"
+}

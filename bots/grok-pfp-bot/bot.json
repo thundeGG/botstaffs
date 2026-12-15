@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-pfp-bot",
+  "name": "Pfp Bot",
+  "version": "0.1.0",
+  "title": "Turns your X photo, an upload, a selfie, or a pet pic into a tiny Grokbot-style ",
+  "description": {
+    "zh": "Turns your X photo, an upload, a selfie, or a pet pic into a tiny Grokbot-style icon with capsule eyes that keeps the hair, colors, and signature look. Style and prompt by @Multi_Serio_Ai. Asks for more photos when…",
+    "en": "Turns your X photo, an upload, a selfie, or a pet pic into a tiny Grokbot-style icon with capsule eyes that keeps the hair, colors, and signature look. Style and prompt by @Multi_Serio_Ai. Asks for more photos when…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/eFnHzlDcKdoA406SzZbNZ",
+  "personaKind": "official-summary (auto)"
+}

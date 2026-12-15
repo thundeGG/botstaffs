@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-account-research-desk",
+  "name": "Account Research Desk",
+  "version": "0.1.0",
+  "title": "Researches the companies you sell to and writes your pre-call brief and account ",
+  "description": {
+    "zh": "Researches the companies you sell to and writes your pre-call brief and account plan. Works from the public web and the notes you paste, and never sends without you.",
+    "en": "Researches the companies you sell to and writes your pre-call brief and account plan. Works from the public web and the notes you paste, and never sends without you."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/O3iqVd_ZrdRtrDJpxcKss",
+  "personaKind": "official-summary (auto)"
+}

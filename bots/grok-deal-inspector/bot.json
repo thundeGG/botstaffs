@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-deal-inspector",
+  "name": "Deal Inspector",
+  "version": "0.1.0",
+  "title": "Checks every deal that moved stage against your qualification criteria using the",
+  "description": {
+    "zh": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your…",
+    "en": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/vZfC76-4UC1XU7qC4m726",
+  "personaKind": "official-summary (auto)"
+}

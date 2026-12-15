@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-haggle-bot",
+  "name": "Haggle Bot",
+  "version": "0.1.0",
+  "title": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (",
+  "description": {
+    "zh": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you.",
+    "en": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/pwQ612YrX3R0eACnIMlom",
+  "personaKind": "official-summary (auto)"
+}

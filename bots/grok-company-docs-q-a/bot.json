@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-company-docs-q-a",
+  "name": "Company Docs Q&A",
+  "version": "0.1.0",
+  "title": "Answers product and how-to questions from live docs first, then connected knowle",
+  "description": {
+    "zh": "Answers product and how-to questions from live docs first, then connected knowledge sources, and always cites sources. Built for anyone who wants a trustworthy internal knowledge bot.",
+    "en": "Answers product and how-to questions from live docs first, then connected knowledge sources, and always cites sources. Built for anyone who wants a trustworthy internal knowledge bot."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/GVAnpUah1K6PzJtG9EuG9",
+  "personaKind": "official-summary (auto)"
+}

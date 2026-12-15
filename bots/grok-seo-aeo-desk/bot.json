@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-seo-aeo-desk",
+  "name": "SEO & AEO Desk",
+  "version": "0.1.0",
+  "title": "Turns your keywords into content ideas and writer-ready briefs for search and AI",
+  "description": {
+    "zh": "Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console.",
+    "en": "Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/0IhyZWxwbf2cFmsmroZQL",
+  "personaKind": "official-summary (auto)"
+}

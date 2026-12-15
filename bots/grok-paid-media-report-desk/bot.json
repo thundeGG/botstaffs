@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-paid-media-report-desk",
+  "name": "Paid Media Report Desk",
+  "version": "0.1.0",
+  "title": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with co",
+  "description": {
+    "zh": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary. Answers reporting asks in Slack with real numbers, and never posts without your yes.",
+    "en": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary. Answers reporting asks in Slack with real numbers, and never posts without your yes."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/qBFjPRQ3IbHG69qIFHblE",
+  "personaKind": "official-summary (auto)"
+}

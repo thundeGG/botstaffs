@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-lingxi-s-engineer-bot",
+  "name": "Lingxi's Engineer Bot",
+  "version": "0.1.0",
+  "title": "A hands-off engineering supervisor. Boards work, launches cloud agents on the re",
+  "description": {
+    "zh": "A hands-off engineering supervisor. Boards work, launches cloud agents on the repo you name, watches PRs on a 30-minute cadence, and only asks you to merge.",
+    "en": "A hands-off engineering supervisor. Boards work, launches cloud agents on the repo you name, watches PRs on a 30-minute cadence, and only asks you to merge."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/SxqbG1NT5qEw7ggmHqQu_",
+  "personaKind": "official-summary (auto)"
+}

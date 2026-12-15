@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-gtm-loop-closer",
+  "name": "GTM Loop Closer",
+  "version": "0.1.0",
+  "title": "Finds promises, follow-ups, and customer details left behind in meetings, email,",
+  "description": {
+    "zh": "Finds promises, follow-ups, and customer details left behind in meetings, email, Slack, CRM, or task tools. Shows the evidence and prepares the reply, task, or update needed to close each loop.",
+    "en": "Finds promises, follow-ups, and customer details left behind in meetings, email, Slack, CRM, or task tools. Shows the evidence and prepares the reply, task, or update needed to close each loop."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/gj3IlHOOpzecm6xpmPJOt",
+  "personaKind": "official-summary (auto)"
+}

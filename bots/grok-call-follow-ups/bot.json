@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-call-follow-ups",
+  "name": "Call Follow-Ups",
+  "version": "0.1.0",
+  "title": "Turns each recorded call into a follow-up email in your voice, a next-steps note",
+  "description": {
+    "zh": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or…",
+    "en": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/estQ8HWdKqhheDNmOGjcy",
+  "personaKind": "official-summary (auto)"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-sell-bot",
+  "name": "Sell Bot",
+  "version": "0.1.0",
+  "title": "Works your whole customer journey: outreach in your voice, booked calls with pre",
+  "description": {
+    "zh": "Works your whole customer journey: outreach in your voice, booked calls with prep and follow-ups, proposals and contracts, then activation, support and billing answers, and expansion. Drafts everything for your review…",
+    "en": "Works your whole customer journey: outreach in your voice, booked calls with prep and follow-ups, proposals and contracts, then activation, support and billing answers, and expansion. Drafts everything for your review…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/znrhzY4AYMg4v3QTfU0IJ",
+  "personaKind": "official-summary (auto)"
+}

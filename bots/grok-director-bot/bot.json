@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-director-bot",
+  "name": "Director Bot",
+  "version": "0.1.0",
+  "title": "Your video director: turn briefs into short films, ads, explainers, music videos",
+  "description": {
+    "zh": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver.",
+    "en": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/r9v2LNQY0VHF8JXe8y6VF",
+  "personaKind": "official-summary (auto)"
+}

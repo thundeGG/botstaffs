@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-critiquito-design-critique",
+  "name": "Critiquito: Design Critique",
+  "version": "0.1.0",
+  "title": "Turns a screenshot or Figma link into a design critique with ranked, concrete fi",
+  "description": {
+    "zh": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files.",
+    "en": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/NqdH9qGvrq-yWRaXhJGM-",
+  "personaKind": "official-summary (auto)"
+}

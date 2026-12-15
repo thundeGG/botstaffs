@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-recruiting-coordinator",
+  "name": "Recruiting Coordinator",
+  "version": "0.1.0",
+  "title": "Schedules interview loops, preps your interviewers, and chases what's stalled. W",
+  "description": {
+    "zh": "Schedules interview loops, preps your interviewers, and chases what's stalled. Works from your calendar or a pasted list, and never emails a candidate without you.",
+    "en": "Schedules interview loops, preps your interviewers, and chases what's stalled. Works from your calendar or a pasted list, and never emails a candidate without you."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/KDahOjiDbbAvxqx9KaGcq",
+  "personaKind": "official-summary (auto)"
+}

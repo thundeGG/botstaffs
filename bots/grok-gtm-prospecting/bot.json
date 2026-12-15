@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-gtm-prospecting",
+  "name": "GTM Prospecting",
+  "version": "0.1.0",
+  "title": "Turns an ideal customer profile into a focused prospect list, adds useful contex",
+  "description": {
+    "zh": "Turns an ideal customer profile into a focused prospect list, adds useful context, and checks for existing relationships. Drafts first-touch email and LinkedIn messages for your review.",
+    "en": "Turns an ideal customer profile into a focused prospect list, adds useful context, and checks for existing relationships. Drafts first-touch email and LinkedIn messages for your review."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/RpAQeGjhzaiO6_Rq_4fyC",
+  "personaKind": "official-summary (auto)"
+}

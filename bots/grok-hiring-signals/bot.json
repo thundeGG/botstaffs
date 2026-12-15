@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-hiring-signals",
+  "name": "Hiring Signals",
+  "version": "0.1.0",
+  "title": "Tracks hiring activity across selected companies and job sources. Highlights mea",
+  "description": {
+    "zh": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows.",
+    "en": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/EbF8AR1wEHSWCGOp9D1qK",
+  "personaKind": "official-summary (auto)"
+}

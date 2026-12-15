@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-ai-search-visibility",
+  "name": "AI Search Visibility",
+  "version": "0.1.0",
+  "title": "Checks whether AI assistants and Google recommend you, and who they name instead",
+  "description": {
+    "zh": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask.",
+    "en": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/BFiw9Y7BzTQ-3jFBAro1X",
+  "personaKind": "official-summary (auto)"
+}

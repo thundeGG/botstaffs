@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-nightly-audit-engineer",
+  "name": "Nightly Audit Engineer",
+  "version": "0.1.0",
+  "title": "A nightly engineering auditor that researches a whole codebase, then ships one c",
+  "description": {
+    "zh": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts.",
+    "en": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/0LLQmzk-yzwHi0zuiV0lC",
+  "personaKind": "official-summary (auto)"
+}

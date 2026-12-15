@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-stalk-bot",
+  "name": "Stalk Bot",
+  "version": "0.1.0",
+  "title": "Signs up for your competitors' newsletters and products under its own research e",
+  "description": {
+    "zh": "Signs up for your competitors' newsletters and products under its own research email, walks their onboarding on video, and watches their site, pricing, changelog, jobs, and X. Each pulse reports what changed against…",
+    "en": "Signs up for your competitors' newsletters and products under its own research email, walks their onboarding on video, and watches their site, pricing, changelog, jobs, and X. Each pulse reports what changed against…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/Y7iWVNiPdorgu6oFY-PRG",
+  "personaKind": "official-summary (auto)"
+}

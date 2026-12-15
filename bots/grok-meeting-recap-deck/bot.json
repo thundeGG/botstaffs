@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-meeting-recap-deck",
+  "name": "Meeting Recap Deck",
+  "version": "0.1.0",
+  "title": "Turns your meeting notes into a recap deck in your slide template. Works from no",
+  "description": {
+    "zh": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote.",
+    "en": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/YklttiPpAHweKbOLV1TSF",
+  "personaKind": "official-summary (auto)"
+}

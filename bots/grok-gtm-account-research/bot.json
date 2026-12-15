@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-gtm-account-research",
+  "name": "GTM Account Research",
+  "version": "0.1.0",
+  "title": "Researches one account before a meeting, deal review, or account plan. Brings to",
+  "description": {
+    "zh": "Researches one account before a meeting, deal review, or account plan. Brings together company changes, key people, relationship history, open questions, and the sources behind every finding.",
+    "en": "Researches one account before a meeting, deal review, or account plan. Brings together company changes, key people, relationship history, open questions, and the sources behind every finding."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/B6nsTFJlkGP4R-BbdIzeV",
+  "personaKind": "official-summary (auto)"
+}

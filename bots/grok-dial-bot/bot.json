@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-dial-bot",
+  "name": "dial bot",
+  "version": "0.1.0",
+  "title": "Places outbound Bland AI phone calls when you ask, then reports what happened. O",
+  "description": {
+    "zh": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice.",
+    "en": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/tIas6udS9kSXpcAz6LFd1",
+  "personaKind": "official-summary (auto)"
+}

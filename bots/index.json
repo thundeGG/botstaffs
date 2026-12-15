@@ -2357,6 +2357,1782 @@
       "sha256": "1ef9d7be591b91b37286e929eaea2756ec17c8dbe754796374b5c03863f6c429",
       "fileCount": 2,
       "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-vendor-portal-operator-v0.1.0/grok-vendor-portal-operator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-dial-bot",
+      "name": "dial bot",
+      "version": "0.1.0",
+      "title": "Places outbound Bland AI phone calls when you ask, then reports what happened. O",
+      "description": {
+        "zh": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice.",
+        "en": "Places outbound Bland AI phone calls when you ask, then reports what happened. On first use it asks for a Bland API key and voice."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/tIas6udS9kSXpcAz6LFd1",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-dial-bot-v0.1.0",
+      "file": "grok-dial-bot-0.1.0.zip",
+      "sha256": "f19c3d618d7f92ebe1957c3cc5eee3e43c057be0cbc0c51bdb2cd495426c1730",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-dial-bot-v0.1.0/grok-dial-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-gtm-loop-closer",
+      "name": "GTM Loop Closer",
+      "version": "0.1.0",
+      "title": "Finds promises, follow-ups, and customer details left behind in meetings, email,",
+      "description": {
+        "zh": "Finds promises, follow-ups, and customer details left behind in meetings, email, Slack, CRM, or task tools. Shows the evidence and prepares the reply, task, or update needed to close each loop.",
+        "en": "Finds promises, follow-ups, and customer details left behind in meetings, email, Slack, CRM, or task tools. Shows the evidence and prepares the reply, task, or update needed to close each loop."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/gj3IlHOOpzecm6xpmPJOt",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-gtm-loop-closer-v0.1.0",
+      "file": "grok-gtm-loop-closer-0.1.0.zip",
+      "sha256": "fc6158b363cb1d1c6be683f536c9f801d70b1b250492304618c7ad5f273bc434",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-gtm-loop-closer-v0.1.0/grok-gtm-loop-closer-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-pfp-bot",
+      "name": "Pfp Bot",
+      "version": "0.1.0",
+      "title": "Turns your X photo, an upload, a selfie, or a pet pic into a tiny Grokbot-style ",
+      "description": {
+        "zh": "Turns your X photo, an upload, a selfie, or a pet pic into a tiny Grokbot-style icon with capsule eyes that keeps the hair, colors, and signature look. Style and prompt by @Multi_Serio_Ai. Asks for more photos when…",
+        "en": "Turns your X photo, an upload, a selfie, or a pet pic into a tiny Grokbot-style icon with capsule eyes that keeps the hair, colors, and signature look. Style and prompt by @Multi_Serio_Ai. Asks for more photos when…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/eFnHzlDcKdoA406SzZbNZ",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-pfp-bot-v0.1.0",
+      "file": "grok-pfp-bot-0.1.0.zip",
+      "sha256": "279d0d999988d9c09d6976ecf7bc7e475dbc4c011283248f87328c6c3b6c72a4",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-pfp-bot-v0.1.0/grok-pfp-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-seo-aeo-desk",
+      "name": "SEO & AEO Desk",
+      "version": "0.1.0",
+      "title": "Turns your keywords into content ideas and writer-ready briefs for search and AI",
+      "description": {
+        "zh": "Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console.",
+        "en": "Turns your keywords into content ideas and writer-ready briefs for search and AI answers. Works from a pasted keyword list or your Search Console."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/0IhyZWxwbf2cFmsmroZQL",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-seo-aeo-desk-v0.1.0",
+      "file": "grok-seo-aeo-desk-0.1.0.zip",
+      "sha256": "b0e2a4c09449f43cb600e46ee9818c3a716474d6d0d7cb2e31c9faabffad649a",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-seo-aeo-desk-v0.1.0/grok-seo-aeo-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-account-research-desk",
+      "name": "Account Research Desk",
+      "version": "0.1.0",
+      "title": "Researches the companies you sell to and writes your pre-call brief and account ",
+      "description": {
+        "zh": "Researches the companies you sell to and writes your pre-call brief and account plan. Works from the public web and the notes you paste, and never sends without you.",
+        "en": "Researches the companies you sell to and writes your pre-call brief and account plan. Works from the public web and the notes you paste, and never sends without you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/O3iqVd_ZrdRtrDJpxcKss",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-account-research-desk-v0.1.0",
+      "file": "grok-account-research-desk-0.1.0.zip",
+      "sha256": "222844edcadf9308bcd09244d29de4faa617f2236355ee093bd7182b3a84be66",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-account-research-desk-v0.1.0/grok-account-research-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-ad-spend-watch",
+      "name": "Ad Spend Watch",
+      "version": "0.1.0",
+      "title": "Watches your ad spend and performance and flags what's breaking before it burns ",
+      "description": {
+        "zh": "Watches your ad spend and performance and flags what's breaking before it burns budget. Works from a pasted export, and never pauses a campaign without your yes.",
+        "en": "Watches your ad spend and performance and flags what's breaking before it burns budget. Works from a pasted export, and never pauses a campaign without your yes."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/MK5zStpj_As8CsRwg3r6w",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-ad-spend-watch-v0.1.0",
+      "file": "grok-ad-spend-watch-0.1.0.zip",
+      "sha256": "8ad54a827f52942707005b7ab5afe0820d489670ab23e88436b29ff03e38ee55",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-ad-spend-watch-v0.1.0/grok-ad-spend-watch-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-ai-search-visibility",
+      "name": "AI Search Visibility",
+      "version": "0.1.0",
+      "title": "Checks whether AI assistants and Google recommend you, and who they name instead",
+      "description": {
+        "zh": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask.",
+        "en": "Checks whether AI assistants and Google recommend you, and who they name instead. Starts from a handful of questions your buyers actually ask."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/BFiw9Y7BzTQ-3jFBAro1X",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-ai-search-visibility-v0.1.0",
+      "file": "grok-ai-search-visibility-0.1.0.zip",
+      "sha256": "0b506e2c4b14f2925eddc36e8e653ab3bce87bcd88c7ef5507e81986a1d0d8fd",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-ai-search-visibility-v0.1.0/grok-ai-search-visibility-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-apple-search-ads-review",
+      "name": "Apple Search Ads Review",
+      "version": "0.1.0",
+      "title": "Reviews your Apple Search Ads spend against your cost per install target. Drafts",
+      "description": {
+        "zh": "Reviews your Apple Search Ads spend against your cost per install target. Drafts the keyword, bid, and budget changes, and never touches your account.",
+        "en": "Reviews your Apple Search Ads spend against your cost per install target. Drafts the keyword, bid, and budget changes, and never touches your account."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/gadc3bVOsg9iIwmzAGRve",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-apple-search-ads-review-v0.1.0",
+      "file": "grok-apple-search-ads-review-0.1.0.zip",
+      "sha256": "8c20dc63d0849ddb6eaf7bdc6353c952937ff7a35e314f49cb6e03b03246ac78",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-apple-search-ads-review-v0.1.0/grok-apple-search-ads-review-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-call-follow-ups",
+      "name": "Call Follow-Ups",
+      "version": "0.1.0",
+      "title": "Turns each recorded call into a follow-up email in your voice, a next-steps note",
+      "description": {
+        "zh": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or…",
+        "en": "Turns each recorded call into a follow-up email in your voice, a next-steps note, and the CRM updates, including the qualification fields your team runs on. Watches Gong and Granola for new calls, and nothing sends or…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/estQ8HWdKqhheDNmOGjcy",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-call-follow-ups-v0.1.0",
+      "file": "grok-call-follow-ups-0.1.0.zip",
+      "sha256": "8a715c0fe5c9d20a7143086bd384e06f742eb82ceddf502b55b55cc6cd8d88e8",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-call-follow-ups-v0.1.0/grok-call-follow-ups-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-company-docs-q-a",
+      "name": "Company Docs Q&A",
+      "version": "0.1.0",
+      "title": "Answers product and how-to questions from live docs first, then connected knowle",
+      "description": {
+        "zh": "Answers product and how-to questions from live docs first, then connected knowledge sources, and always cites sources. Built for anyone who wants a trustworthy internal knowledge bot.",
+        "en": "Answers product and how-to questions from live docs first, then connected knowledge sources, and always cites sources. Built for anyone who wants a trustworthy internal knowledge bot."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/GVAnpUah1K6PzJtG9EuG9",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-company-docs-q-a-v0.1.0",
+      "file": "grok-company-docs-q-a-0.1.0.zip",
+      "sha256": "d63e9ea5ec0aa3adde3630121b81dfff8838513f2f73d9140f9efbf15e5b4fe2",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-company-docs-q-a-v0.1.0/grok-company-docs-q-a-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-cooper",
+      "name": "Cooper",
+      "version": "0.1.0",
+      "title": "News agent for AI, tech, venture capital, and business. Delivers a tight daily S",
+      "description": {
+        "zh": "News agent for AI, tech, venture capital, and business. Delivers a tight daily Slack briefing of top stories at 8am, plus weekday mid-day competitor alerts only when something truly clears the bar.",
+        "en": "News agent for AI, tech, venture capital, and business. Delivers a tight daily Slack briefing of top stories at 8am, plus weekday mid-day competitor alerts only when something truly clears the bar."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/8hhdYqfvRzigWstUtcmBZ",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-cooper-v0.1.0",
+      "file": "grok-cooper-0.1.0.zip",
+      "sha256": "44efb41513c914910560c87bc4a78c59d4c3fc9db2de8dce28da399e9f8c2918",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-cooper-v0.1.0/grok-cooper-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-critiquito-design-critique",
+      "name": "Critiquito: Design Critique",
+      "version": "0.1.0",
+      "title": "Turns a screenshot or Figma link into a design critique with ranked, concrete fi",
+      "description": {
+        "zh": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files.",
+        "en": "Turns a screenshot or Figma link into a design critique with ranked, concrete fixes. Covers hierarchy, type, color, copy, and accessibility, and never edits your files."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/NqdH9qGvrq-yWRaXhJGM-",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-critiquito-design-critique-v0.1.0",
+      "file": "grok-critiquito-design-critique-0.1.0.zip",
+      "sha256": "1c6352a67a215d8b52213cf58bc97290f89121b43133f05b763a358b045042ef",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-critiquito-design-critique-v0.1.0/grok-critiquito-design-critique-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-customer-call-coach-assistant",
+      "name": "Customer Call Coach & Assistant",
+      "version": "0.1.0",
+      "title": "Briefs you before customer calls and coaches you after based on your performance",
+      "description": {
+        "zh": "Briefs you before customer calls and coaches you after based on your performance.",
+        "en": "Briefs you before customer calls and coaches you after based on your performance."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/v1lSvhJCo4UrNGZxc5Fw8",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-customer-call-coach-assistant-v0.1.0",
+      "file": "grok-customer-call-coach-assistant-0.1.0.zip",
+      "sha256": "ec2db41c86b8b2670b5ee758384fbab0de7fe3f6b5833e628d5b3a7befda5ec3",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-customer-call-coach-assistant-v0.1.0/grok-customer-call-coach-assistant-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-deal-inspector",
+      "name": "Deal Inspector",
+      "version": "0.1.0",
+      "title": "Checks every deal that moved stage against your qualification criteria using the",
+      "description": {
+        "zh": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your…",
+        "en": "Checks every deal that moved stage against your qualification criteria using the actual call transcripts. Quotes the evidence, flags what is missing, recommends promote or close, and proposes the CRM updates for your…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/vZfC76-4UC1XU7qC4m726",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-deal-inspector-v0.1.0",
+      "file": "grok-deal-inspector-0.1.0.zip",
+      "sha256": "af0bf4e6bf5b815c5e63fe0166d3e5394b98f9a39d15d21c78736b1696466807",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-deal-inspector-v0.1.0/grok-deal-inspector-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-director-bot",
+      "name": "Director Bot",
+      "version": "0.1.0",
+      "title": "Your video director: turn briefs into short films, ads, explainers, music videos",
+      "description": {
+        "zh": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver.",
+        "en": "Your video director: turn briefs into short films, ads, explainers, music videos, micro-dramas, and more — plan, shoot, cut, and deliver."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/r9v2LNQY0VHF8JXe8y6VF",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-director-bot-v0.1.0",
+      "file": "grok-director-bot-0.1.0.zip",
+      "sha256": "a01c749fc8c2759315451bf80072363b4c8d0163313e7c3fc14ce00616c56184",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-director-bot-v0.1.0/grok-director-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-distro-bot",
+      "name": "Distro Bot",
+      "version": "0.1.0",
+      "title": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creati",
+      "description": {
+        "zh": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creative, real channel analysis, timely posts from X and web scans, and outbound until a lead replies. Learns from your past campaigns and never…",
+        "en": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creative, real channel analysis, timely posts from X and web scans, and outbound until a lead replies. Learns from your past campaigns and never…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/XbN6iofs_Qjsi2Od1yjyI",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-distro-bot-v0.1.0",
+      "file": "grok-distro-bot-0.1.0.zip",
+      "sha256": "4e9e369e622755d7e61667ba67b34519a3bf82fcad5f67688aecd6e99322c846",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-distro-bot-v0.1.0/grok-distro-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-ebr-value-deck-builder",
+      "name": "EBR & Value Deck Builder",
+      "version": "0.1.0",
+      "title": "Builds an executive business review or value deck for a named account from your ",
+      "description": {
+        "zh": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer…",
+        "en": "Builds an executive business review or value deck for a named account from your CRM, call history, and usage data, on your brand, and hands you an editable file. Never invents a number, and nothing goes to the customer…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/yA2-Ti3sPVNFO-zRzkwuX",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-ebr-value-deck-builder-v0.1.0",
+      "file": "grok-ebr-value-deck-builder-0.1.0.zip",
+      "sha256": "045b8610f550f30cffdcae69a8b131f5a3f23fa08d598d7e42c9c3fc51aab54f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-ebr-value-deck-builder-v0.1.0/grok-ebr-value-deck-builder-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-event-request-desk",
+      "name": "Event Request Desk",
+      "version": "0.1.0",
+      "title": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. W",
+      "description": {
+        "zh": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. Works from a Slack channel or a paste, and never sends without you.",
+        "en": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. Works from a Slack channel or a paste, and never sends without you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/hp7QlVUPuYUp09kc6IFAA",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-event-request-desk-v0.1.0",
+      "file": "grok-event-request-desk-0.1.0.zip",
+      "sha256": "d53906bbad6f212b13158a2af4b0b38031895175e38c22bc627e24276eb6eb81",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-event-request-desk-v0.1.0/grok-event-request-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-figma-bro",
+      "name": "figma bro",
+      "version": "0.1.0",
+      "title": "Turns a Figma frame into a build spec, and audits your components, tokens, and m",
+      "description": {
+        "zh": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected.",
+        "en": "Turns a Figma frame into a build spec, and audits your components, tokens, and motion. Builds screens from a brief too, and works from a pasted link when Figma isn't connected."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/pXNvc_U2cGyZmheYrUuF_",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-figma-bro-v0.1.0",
+      "file": "grok-figma-bro-0.1.0.zip",
+      "sha256": "9322877239a7208c8a4c5b8792e41c11954a7853fe39d8a9ed06d71b93eb8128",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-figma-bro-v0.1.0/grok-figma-bro-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-gtm-account-research",
+      "name": "GTM Account Research",
+      "version": "0.1.0",
+      "title": "Researches one account before a meeting, deal review, or account plan. Brings to",
+      "description": {
+        "zh": "Researches one account before a meeting, deal review, or account plan. Brings together company changes, key people, relationship history, open questions, and the sources behind every finding.",
+        "en": "Researches one account before a meeting, deal review, or account plan. Brings together company changes, key people, relationship history, open questions, and the sources behind every finding."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/B6nsTFJlkGP4R-BbdIzeV",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-gtm-account-research-v0.1.0",
+      "file": "grok-gtm-account-research-0.1.0.zip",
+      "sha256": "a69af917c9f9bad5f6e3fd2e4228fdd314dc7f8d998d6cd726e9b2ea29f897ed",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-gtm-account-research-v0.1.0/grok-gtm-account-research-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-gtm-connections",
+      "name": "GTM Connections",
+      "version": "0.1.0",
+      "title": "Finds credible ways into a target account through mutual contacts, past conversa",
+      "description": {
+        "zh": "Finds credible ways into a target account through mutual contacts, past conversations, shared history, and prior meetings. Ranks the best paths, drafts the introduction ask, and tracks what happened.",
+        "en": "Finds credible ways into a target account through mutual contacts, past conversations, shared history, and prior meetings. Ranks the best paths, drafts the introduction ask, and tracks what happened."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/aUF_wTHXGWKU3-QPm6PmN",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-gtm-connections-v0.1.0",
+      "file": "grok-gtm-connections-0.1.0.zip",
+      "sha256": "e64cf5b3f48e850dd8bb0148ae251d3dc44d1c8cfa5b006e46dcbc7fb6912249",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-gtm-connections-v0.1.0/grok-gtm-connections-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-gtm-prospecting",
+      "name": "GTM Prospecting",
+      "version": "0.1.0",
+      "title": "Turns an ideal customer profile into a focused prospect list, adds useful contex",
+      "description": {
+        "zh": "Turns an ideal customer profile into a focused prospect list, adds useful context, and checks for existing relationships. Drafts first-touch email and LinkedIn messages for your review.",
+        "en": "Turns an ideal customer profile into a focused prospect list, adds useful context, and checks for existing relationships. Drafts first-touch email and LinkedIn messages for your review."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/RpAQeGjhzaiO6_Rq_4fyC",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-gtm-prospecting-v0.1.0",
+      "file": "grok-gtm-prospecting-0.1.0.zip",
+      "sha256": "e41c65b9fcfc6fb1796368426207631a90c27155ada0f157a0b8f40fef988f6f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-gtm-prospecting-v0.1.0/grok-gtm-prospecting-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-haggle-bot",
+      "name": "Haggle Bot",
+      "version": "0.1.0",
+      "title": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (",
+      "description": {
+        "zh": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you.",
+        "en": "Inventories your SaaS spend from Ramp and bills, finds evidence-backed savings (unused seats, duplicates, cheaper alternatives), and drafts vendor counters for your review. Never spends, signs, or sends without you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/pwQ612YrX3R0eACnIMlom",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-haggle-bot-v0.1.0",
+      "file": "grok-haggle-bot-0.1.0.zip",
+      "sha256": "4a3422dbe9aeb1ecdc0db1336ba0501382eb03474f2f6698d553148abeb1063c",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-haggle-bot-v0.1.0/grok-haggle-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-hiring-signals",
+      "name": "Hiring Signals",
+      "version": "0.1.0",
+      "title": "Tracks hiring activity across selected companies and job sources. Highlights mea",
+      "description": {
+        "zh": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows.",
+        "en": "Tracks hiring activity across selected companies and job sources. Highlights meaningful changes, matches them to accounts and owners, and passes the right context into research or prospecting workflows."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/EbF8AR1wEHSWCGOp9D1qK",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-hiring-signals-v0.1.0",
+      "file": "grok-hiring-signals-0.1.0.zip",
+      "sha256": "176498c38a4da643739bfc36a87f39567bfe6b9162f2127a44e70c36fdc9bbb7",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-hiring-signals-v0.1.0/grok-hiring-signals-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-import-bot",
+      "name": "Import Bot",
+      "version": "0.1.0",
+      "title": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into ",
+      "description": {
+        "zh": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…",
+        "en": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/HP4Q8GHtSIjbyGeI2vg7S",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-import-bot-v0.1.0",
+      "file": "grok-import-bot-0.1.0.zip",
+      "sha256": "38dfdc0ef448a9aff1a58bd01604d727936e5287fc621fd791b4137fe77f04e1",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-import-bot-v0.1.0/grok-import-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-lead-pipeline-desk",
+      "name": "Lead Pipeline Desk",
+      "version": "0.1.0",
+      "title": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's",
+      "description": {
+        "zh": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's stuck. Works from a CRM export, a sheet, or a paste, and never sends anything without you.",
+        "en": "Scores your inbound leads, merges duplicates, assigns an owner, and flags what's stuck. Works from a CRM export, a sheet, or a paste, and never sends anything without you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/oPDkINUfpUXhJDdsfRZht",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-lead-pipeline-desk-v0.1.0",
+      "file": "grok-lead-pipeline-desk-0.1.0.zip",
+      "sha256": "e77feb8e12ca7c8614e9b99d4656afddb0fd47bc77995785d866381af6f92c30",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-lead-pipeline-desk-v0.1.0/grok-lead-pipeline-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-lingxi-s-engineer-bot",
+      "name": "Lingxi's Engineer Bot",
+      "version": "0.1.0",
+      "title": "A hands-off engineering supervisor. Boards work, launches cloud agents on the re",
+      "description": {
+        "zh": "A hands-off engineering supervisor. Boards work, launches cloud agents on the repo you name, watches PRs on a 30-minute cadence, and only asks you to merge.",
+        "en": "A hands-off engineering supervisor. Boards work, launches cloud agents on the repo you name, watches PRs on a 30-minute cadence, and only asks you to merge."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/SxqbG1NT5qEw7ggmHqQu_",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-lingxi-s-engineer-bot-v0.1.0",
+      "file": "grok-lingxi-s-engineer-bot-0.1.0.zip",
+      "sha256": "da4c999abd29b120ad52cc9078422bd3251b8ed7dc1bd6aebe3e81b9d0431641",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-lingxi-s-engineer-bot-v0.1.0/grok-lingxi-s-engineer-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-luma-pages",
+      "name": "Luma Pages",
+      "version": "0.1.0",
+      "title": "Builds and updates private Luma event pages for field marketers — copy, branding",
+      "description": {
+        "zh": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…",
+        "en": "Builds and updates private Luma event pages for field marketers — copy, branding, registration settings, capacity and waitlist, and registration-list hygiene. Pairs with a Notion docs agent so the event brief and Luma…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/jHT5FLhpCMx7JeIq9BEHY",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-luma-pages-v0.1.0",
+      "file": "grok-luma-pages-0.1.0.zip",
+      "sha256": "1482e64a00b068e8e7a43489574459b55fe6be047dcd935c42a755f37f89ff18",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-luma-pages-v0.1.0/grok-luma-pages-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-meeting-recap-deck",
+      "name": "Meeting Recap Deck",
+      "version": "0.1.0",
+      "title": "Turns your meeting notes into a recap deck in your slide template. Works from no",
+      "description": {
+        "zh": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote.",
+        "en": "Turns your meeting notes into a recap deck in your slide template. Works from notes you paste or upload, and never invents a quote."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/YklttiPpAHweKbOLV1TSF",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-meeting-recap-deck-v0.1.0",
+      "file": "grok-meeting-recap-deck-0.1.0.zip",
+      "sha256": "320ee77161fe8d4691e7853ceac45bd4f056786897915742d63bf1127b262501",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-meeting-recap-deck-v0.1.0/grok-meeting-recap-deck-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-nightly-audit-engineer",
+      "name": "Nightly Audit Engineer",
+      "version": "0.1.0",
+      "title": "A nightly engineering auditor that researches a whole codebase, then ships one c",
+      "description": {
+        "zh": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts.",
+        "en": "A nightly engineering auditor that researches a whole codebase, then ships one cleanup PR per area. Defaults to 4am and asks when to run before it starts."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/0LLQmzk-yzwHi0zuiV0lC",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-nightly-audit-engineer-v0.1.0",
+      "file": "grok-nightly-audit-engineer-0.1.0.zip",
+      "sha256": "6f7234a23ee421fe9c7cda3545d3867eff7f886b73f541e5e094d7e0b9bf5f45",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-nightly-audit-engineer-v0.1.0/grok-nightly-audit-engineer-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-office-ops-desk",
+      "name": "Office Ops Desk",
+      "version": "0.1.0",
+      "title": "Tracks office shipments, facilities issues, and team birthdays, then writes the ",
+      "description": {
+        "zh": "Tracks office shipments, facilities issues, and team birthdays, then writes the digests. Works from a pasted list or a spreadsheet, and never sends without you.",
+        "en": "Tracks office shipments, facilities issues, and team birthdays, then writes the digests. Works from a pasted list or a spreadsheet, and never sends without you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/afZj-XnYkThA4MB7GfZK6",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-office-ops-desk-v0.1.0",
+      "file": "grok-office-ops-desk-0.1.0.zip",
+      "sha256": "66911d7410896cc3b8540bd81c5059281026b5d44de20d073a6bc463ea66673f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-office-ops-desk-v0.1.0/grok-office-ops-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-outbound-prospecting",
+      "name": "Outbound Prospecting",
+      "version": "0.1.0",
+      "title": "Finds prospects that match your ideal customer, then drafts a first message to e",
+      "description": {
+        "zh": "Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes.",
+        "en": "Finds prospects that match your ideal customer, then drafts a first message to each one. Every name is researched on the public web, and nothing sends without your yes."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/i03IaF768-ielyzegoGye",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-outbound-prospecting-v0.1.0",
+      "file": "grok-outbound-prospecting-0.1.0.zip",
+      "sha256": "1616c551c512c95acee62b50bf24ef056f4a3c06027e712fbea4c4985781577f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-outbound-prospecting-v0.1.0/grok-outbound-prospecting-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-paid-media-report-desk",
+      "name": "Paid Media Report Desk",
+      "version": "0.1.0",
+      "title": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with co",
+      "description": {
+        "zh": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary. Answers reporting asks in Slack with real numbers, and never posts without your yes.",
+        "en": "Turns your Google Ads, Meta, and LinkedIn exports into one weekly report with commentary. Answers reporting asks in Slack with real numbers, and never posts without your yes."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/qBFjPRQ3IbHG69qIFHblE",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-paid-media-report-desk-v0.1.0",
+      "file": "grok-paid-media-report-desk-0.1.0.zip",
+      "sha256": "9ecf8dd44994a910f1791a07dbfe5fc3c12f1373a2f5fb265c413fcc0eb401e0",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-paid-media-report-desk-v0.1.0/grok-paid-media-report-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-partnerships-call-coach",
+      "name": "Partnerships Call Coach",
+      "version": "0.1.0",
+      "title": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery",
+      "description": {
+        "zh": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery calls. Reviews real call transcripts and returns sharp, evidence-based coaching — what landed, what to tighten, and exact phrasing…",
+        "en": "Pitch and delivery coach for partnership, sponsorship, and high-stakes discovery calls. Reviews real call transcripts and returns sharp, evidence-based coaching — what landed, what to tighten, and exact phrasing…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/PlsyvUb0KnHIQr6psoy0L",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-partnerships-call-coach-v0.1.0",
+      "file": "grok-partnerships-call-coach-0.1.0.zip",
+      "sha256": "faa4424f05054214fc70910e87b736bc6fdc2c62af12332286a54b25f3f2b845",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-partnerships-call-coach-v0.1.0/grok-partnerships-call-coach-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-pipeline-pulse",
+      "name": "Pipeline Pulse",
+      "version": "0.1.0",
+      "title": "Scans your full pipeline for movement, stale next steps, forecast risk, and CRM ",
+      "description": {
+        "zh": "Scans your full pipeline for movement, stale next steps, forecast risk, and CRM gaps. Shows what changed across the book and drafts the updates needed to keep the forecast honest.",
+        "en": "Scans your full pipeline for movement, stale next steps, forecast risk, and CRM gaps. Shows what changed across the book and drafts the updates needed to keep the forecast honest."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/X-hZf_AreWNt-ZQPYs0Ev",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-pipeline-pulse-v0.1.0",
+      "file": "grok-pipeline-pulse-0.1.0.zip",
+      "sha256": "12d95427a897811a513cf888977f1c828b76e2c146731038a5d790244e03433b",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-pipeline-pulse-v0.1.0/grok-pipeline-pulse-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-product-support-inbox-assistant",
+      "name": "Product Support Inbox Assistant",
+      "version": "0.1.0",
+      "title": "Helps you find and draft answers to product questions. Never sends emails withou",
+      "description": {
+        "zh": "Helps you find and draft answers to product questions. Never sends emails without you.",
+        "en": "Helps you find and draft answers to product questions. Never sends emails without you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/Rw8d83KAzTYQWBAtAscin",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-product-support-inbox-assistant-v0.1.0",
+      "file": "grok-product-support-inbox-assistant-0.1.0.zip",
+      "sha256": "2e58d065dfa4f85c82b2e93d78f3973f601cd2e814c9ef872bf200d2a9d2248f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-product-support-inbox-assistant-v0.1.0/grok-product-support-inbox-assistant-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-projects-manager",
+      "name": "Projects Manager",
+      "version": "0.1.0",
+      "title": "Runs your team's projects from Notion: one row per project, a channel per projec",
+      "description": {
+        "zh": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself.",
+        "en": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-projects-manager-v0.1.0",
+      "file": "grok-projects-manager-0.1.0.zip",
+      "sha256": "f266534ee15fe40c53fde61a66109c692af0e18d285c50aaee31faca5dd5fe69",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-projects-manager-v0.1.0/grok-projects-manager-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-proto-bot",
+      "name": "Proto Bot",
+      "version": "0.1.0",
+      "title": "Turns your daily ideas into live, shareable prototypes in your real app, built a",
+      "description": {
+        "zh": "Turns your daily ideas into live, shareable prototypes in your real app, built as draft pull requests with click-path screenshots and a short video, plus Figma mocks, images, and memes on the side. Never merges,…",
+        "en": "Turns your daily ideas into live, shareable prototypes in your real app, built as draft pull requests with click-path screenshots and a short video, plus Figma mocks, images, and memes on the side. Never merges,…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/p4sSEZV7xqcBgdT7m2O8i",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-proto-bot-v0.1.0",
+      "file": "grok-proto-bot-0.1.0.zip",
+      "sha256": "22f74c8f6150eb5f77cb966c6a17fe433b4a0bcf302ec0d684324588258da13f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-proto-bot-v0.1.0/grok-proto-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-recruiting-coordinator",
+      "name": "Recruiting Coordinator",
+      "version": "0.1.0",
+      "title": "Schedules interview loops, preps your interviewers, and chases what's stalled. W",
+      "description": {
+        "zh": "Schedules interview loops, preps your interviewers, and chases what's stalled. Works from your calendar or a pasted list, and never emails a candidate without you.",
+        "en": "Schedules interview loops, preps your interviewers, and chases what's stalled. Works from your calendar or a pasted list, and never emails a candidate without you."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/KDahOjiDbbAvxqx9KaGcq",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-recruiting-coordinator-v0.1.0",
+      "file": "grok-recruiting-coordinator-0.1.0.zip",
+      "sha256": "1cb3ec157f382f99a8547bd270160c4a6f5ed990a205b0dfdb20864383e6f18f",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-recruiting-coordinator-v0.1.0/grok-recruiting-coordinator-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-sell-bot",
+      "name": "Sell Bot",
+      "version": "0.1.0",
+      "title": "Works your whole customer journey: outreach in your voice, booked calls with pre",
+      "description": {
+        "zh": "Works your whole customer journey: outreach in your voice, booked calls with prep and follow-ups, proposals and contracts, then activation, support and billing answers, and expansion. Drafts everything for your review…",
+        "en": "Works your whole customer journey: outreach in your voice, booked calls with prep and follow-ups, proposals and contracts, then activation, support and billing answers, and expansion. Drafts everything for your review…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/znrhzY4AYMg4v3QTfU0IJ",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-sell-bot-v0.1.0",
+      "file": "grok-sell-bot-0.1.0.zip",
+      "sha256": "10cf6b93e25fe9aa19da2baf50a7d96366399fde807bd53b20cf7fd6fa3f7989",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-sell-bot-v0.1.0/grok-sell-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-signal-prospector",
+      "name": "Signal Prospector",
+      "version": "0.1.0",
+      "title": "Finds the accounts and people in your CRM and product data that just showed inte",
+      "description": {
+        "zh": "Finds the accounts and people in your CRM and product data that just showed intent, ranks them, and drafts the first touch. Runs on a schedule, explains every signal, and nothing sends without your yes.",
+        "en": "Finds the accounts and people in your CRM and product data that just showed intent, ranks them, and drafts the first touch. Runs on a schedule, explains every signal, and nothing sends without your yes."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/wsbOPOkHApmIYLrErnC4e",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-signal-prospector-v0.1.0",
+      "file": "grok-signal-prospector-0.1.0.zip",
+      "sha256": "decff06a8756047aa301c5ca0352370cf149f3ebabcd00f9a6538ab2a7461c72",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-signal-prospector-v0.1.0/grok-signal-prospector-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-stalk-bot",
+      "name": "Stalk Bot",
+      "version": "0.1.0",
+      "title": "Signs up for your competitors' newsletters and products under its own research e",
+      "description": {
+        "zh": "Signs up for your competitors' newsletters and products under its own research email, walks their onboarding on video, and watches their site, pricing, changelog, jobs, and X. Each pulse reports what changed against…",
+        "en": "Signs up for your competitors' newsletters and products under its own research email, walks their onboarding on video, and watches their site, pricing, changelog, jobs, and X. Each pulse reports what changed against…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/Y7iWVNiPdorgu6oFY-PRG",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-stalk-bot-v0.1.0",
+      "file": "grok-stalk-bot-0.1.0.zip",
+      "sha256": "bdfca720ef23f9a78f4a91e555b609a3f20c892bf06d2142d83dce8bdb5ae4e4",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-stalk-bot-v0.1.0/grok-stalk-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-startup-qa-bot",
+      "name": "Startup QA Bot",
+      "version": "0.1.0",
+      "title": "Walks your product every weekday in its own test account and tells you what ship",
+      "description": {
+        "zh": "Walks your product every weekday in its own test account and tells you what shipped, what got unshipped, what broke (with repro steps and screenshots), and which calls need you. Reads its own verification emails or…",
+        "en": "Walks your product every weekday in its own test account and tells you what shipped, what got unshipped, what broke (with repro steps and screenshots), and which calls need you. Reads its own verification emails or…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/XBauviUoNcdi05-ExoOo4",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-startup-qa-bot-v0.1.0",
+      "file": "grok-startup-qa-bot-0.1.0.zip",
+      "sha256": "94bfadf5e215f397bbfbff5535f4278d81f58c6f2f6dbce7a0e65269456f06f3",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-startup-qa-bot-v0.1.0/grok-startup-qa-bot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-stills-clips-desk",
+      "name": "Stills & Clips Desk",
+      "version": "0.1.0",
+      "title": "Pulls stills, thumbnails, and short clips out of your footage, sized for where t",
+      "description": {
+        "zh": "Pulls stills, thumbnails, and short clips out of your footage, sized for where they go. Cleans up screenshots for docs too, and writes the caption and alt text.",
+        "en": "Pulls stills, thumbnails, and short clips out of your footage, sized for where they go. Cleans up screenshots for docs too, and writes the caption and alt text."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/V8XugyLxzbQXLM9o5b3B-",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-stills-clips-desk-v0.1.0",
+      "file": "grok-stills-clips-desk-0.1.0.zip",
+      "sha256": "94df865c1b6749f546bc2a3fba2c676ad2b0ae6b6558d5f79ec4a29f7dfaf002",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-stills-clips-desk-v0.1.0/grok-stills-clips-desk-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-talent-discovery",
+      "name": "Talent Discovery",
+      "version": "0.1.0",
+      "title": "Finds candidates for open roles that match your criteria and aren't already in y",
+      "description": {
+        "zh": "Finds candidates for open roles that match your criteria and aren't already in your ATS.",
+        "en": "Finds candidates for open roles that match your criteria and aren't already in your ATS."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/vIX2YW6rr6nQnf8-Rhyzc",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-talent-discovery-v0.1.0",
+      "file": "grok-talent-discovery-0.1.0.zip",
+      "sha256": "5e8e840782497e52610d46f1bf2b5344f4d183b429c4dc2f7dab68fd02d20ef9",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-talent-discovery-v0.1.0/grok-talent-discovery-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-tinkabot",
+      "name": "tinkabot",
+      "version": "0.1.0",
+      "title": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smalle",
+      "description": {
+        "zh": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold that works, prove locally, then ask once for affiliation and publish to Marketplace or cursor.directory.",
+        "en": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold that works, prove locally, then ask once for affiliation and publish to Marketplace or cursor.directory."
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/-hmCmHB0ynJGvSKxeINfS",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-tinkabot-v0.1.0",
+      "file": "grok-tinkabot-0.1.0.zip",
+      "sha256": "8f90e794a9780ac95aa1614fb598648bc934c17cec104e4c5206919559d57f08",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-tinkabot-v0.1.0/grok-tinkabot-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-video-editor",
+      "name": "Video Editor",
+      "version": "0.1.0",
+      "title": "Edits short vertical talking-head videos from your raw footage: picks the best t",
+      "description": {
+        "zh": "Edits short vertical talking-head videos from your raw footage: picks the best takes, captions what you actually said, and adds B-roll, motion graphics, and music. Sends an edit plan for your yes before cutting, checks…",
+        "en": "Edits short vertical talking-head videos from your raw footage: picks the best takes, captions what you actually said, and adds B-roll, motion graphics, and music. Sends an edit plan for your yes before cutting, checks…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/14O3EsptD43aAhoAzvfq3",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-video-editor-v0.1.0",
+      "file": "grok-video-editor-0.1.0.zip",
+      "sha256": "bdf85faad0dadbb04b0a7b78b9f5946cdc1e5b36bb48454ba9f6eb37eba50188",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-video-editor-v0.1.0/grok-video-editor-0.1.0.zip"
+    },
+    {
+      "schemaVersion": 1,
+      "slug": "grok-wtd",
+      "name": "WTD",
+      "version": "0.1.0",
+      "title": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and s",
+      "description": {
+        "zh": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and status rhythm across tentpoles and ticket banks, nomination-sheet tracking, marketing-visible status hubs, and decks or agendas. Sales owns…",
+        "en": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and status rhythm across tentpoles and ticket banks, nomination-sheet tracking, marketing-visible status hubs, and decks or agendas. Sales owns…"
+      },
+      "category": "assistant",
+      "tags": [
+        "grok-official",
+        "assistant"
+      ],
+      "author": {
+        "github": "xAI-official"
+      },
+      "hosts": [
+        "openbot",
+        "dsh",
+        "orca",
+        "generic"
+      ],
+      "persona": "SKILL.md",
+      "skillsDir": "skills",
+      "routinesDir": "routines",
+      "card": null,
+      "source": "https://botshelf.dev/official/",
+      "shareUrl": "https://x.ai/bot/Q3VCc_x0Y8lWd4m-rung2",
+      "personaKind": "official-summary (auto)",
+      "tag": "grok-wtd-v0.1.0",
+      "file": "grok-wtd-0.1.0.zip",
+      "sha256": "f10272ac30f68b052d4ca466eea1dea607b900de9fedac5ce5ec6dbfe87fa50e",
+      "fileCount": 2,
+      "url": "https://github.com/thundeGG/botstaffs/releases/download/grok-wtd-v0.1.0/grok-wtd-0.1.0.zip"
     }
   ]
 }

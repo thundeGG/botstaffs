@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-projects-manager",
+  "name": "Projects Manager",
+  "version": "0.1.0",
+  "title": "Runs your team's projects from Notion: one row per project, a channel per projec",
+  "description": {
+    "zh": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself.",
+    "en": "Runs your team's projects from Notion: one row per project, a channel per project, and tasks your specialist bots claim. You decide, agents execute, and it never does the specialist work itself."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/AZKaQOsjrAa51Nb4xvTur",
+  "personaKind": "official-summary (auto)"
+}

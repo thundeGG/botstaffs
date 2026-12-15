@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-wtd",
+  "name": "WTD",
+  "version": "0.1.0",
+  "title": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and s",
+  "description": {
+    "zh": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and status rhythm across tentpoles and ticket banks, nomination-sheet tracking, marketing-visible status hubs, and decks or agendas. Sales owns…",
+    "en": "WTD is a VIP hospitality planning partner for marketing ops — project-plan and status rhythm across tentpoles and ticket banks, nomination-sheet tracking, marketing-visible status hubs, and decks or agendas. Sales owns…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/Q3VCc_x0Y8lWd4m-rung2",
+  "personaKind": "official-summary (auto)"
+}

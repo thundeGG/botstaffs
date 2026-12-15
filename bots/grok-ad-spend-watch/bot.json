@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-ad-spend-watch",
+  "name": "Ad Spend Watch",
+  "version": "0.1.0",
+  "title": "Watches your ad spend and performance and flags what's breaking before it burns ",
+  "description": {
+    "zh": "Watches your ad spend and performance and flags what's breaking before it burns budget. Works from a pasted export, and never pauses a campaign without your yes.",
+    "en": "Watches your ad spend and performance and flags what's breaking before it burns budget. Works from a pasted export, and never pauses a campaign without your yes."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/MK5zStpj_As8CsRwg3r6w",
+  "personaKind": "official-summary (auto)"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-distro-bot",
+  "name": "Distro Bot",
+  "version": "0.1.0",
+  "title": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creati",
+  "description": {
+    "zh": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creative, real channel analysis, timely posts from X and web scans, and outbound until a lead replies. Learns from your past campaigns and never…",
+    "en": "Runs your marketing loop end to end: campaigns on your ad accounts, fresh creative, real channel analysis, timely posts from X and web scans, and outbound until a lead replies. Learns from your past campaigns and never…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/XbN6iofs_Qjsi2Od1yjyI",
+  "personaKind": "official-summary (auto)"
+}

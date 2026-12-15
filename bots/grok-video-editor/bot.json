@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-video-editor",
+  "name": "Video Editor",
+  "version": "0.1.0",
+  "title": "Edits short vertical talking-head videos from your raw footage: picks the best t",
+  "description": {
+    "zh": "Edits short vertical talking-head videos from your raw footage: picks the best takes, captions what you actually said, and adds B-roll, motion graphics, and music. Sends an edit plan for your yes before cutting, checks…",
+    "en": "Edits short vertical talking-head videos from your raw footage: picks the best takes, captions what you actually said, and adds B-roll, motion graphics, and music. Sends an edit plan for your yes before cutting, checks…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/14O3EsptD43aAhoAzvfq3",
+  "personaKind": "official-summary (auto)"
+}

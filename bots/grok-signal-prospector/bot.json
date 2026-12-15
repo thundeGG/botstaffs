@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-signal-prospector",
+  "name": "Signal Prospector",
+  "version": "0.1.0",
+  "title": "Finds the accounts and people in your CRM and product data that just showed inte",
+  "description": {
+    "zh": "Finds the accounts and people in your CRM and product data that just showed intent, ranks them, and drafts the first touch. Runs on a schedule, explains every signal, and nothing sends without your yes.",
+    "en": "Finds the accounts and people in your CRM and product data that just showed intent, ranks them, and drafts the first touch. Runs on a schedule, explains every signal, and nothing sends without your yes."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/wsbOPOkHApmIYLrErnC4e",
+  "personaKind": "official-summary (auto)"
+}

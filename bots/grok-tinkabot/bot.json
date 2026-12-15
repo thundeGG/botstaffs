@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-tinkabot",
+  "name": "tinkabot",
+  "version": "0.1.0",
+  "title": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smalle",
+  "description": {
+    "zh": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold that works, prove locally, then ask once for affiliation and publish to Marketplace or cursor.directory.",
+    "en": "Wraps an API into a Cursor/Agent Plugin (MCP + skills). Data shape first, smallest scaffold that works, prove locally, then ask once for affiliation and publish to Marketplace or cursor.directory."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/-hmCmHB0ynJGvSKxeINfS",
+  "personaKind": "official-summary (auto)"
+}

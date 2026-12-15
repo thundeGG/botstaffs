@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-event-request-desk",
+  "name": "Event Request Desk",
+  "version": "0.1.0",
+  "title": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. W",
+  "description": {
+    "zh": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. Works from a Slack channel or a paste, and never sends without you.",
+    "en": "Scores every event, sponsorship, and speaking ask, then drafts your yes or no. Works from a Slack channel or a paste, and never sends without you."
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/hp7QlVUPuYUp09kc6IFAA",
+  "personaKind": "official-summary (auto)"
+}

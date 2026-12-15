@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "slug": "grok-import-bot",
+  "name": "Import Bot",
+  "version": "0.1.0",
+  "title": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into ",
+  "description": {
+    "zh": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…",
+    "en": "Brings your setup from Claude Cowork, Codex, ChatGPT, OpenClaw, and Hermes into Grok Bot, then creates the expert bots that cover it or adds to the bots you already have. Changes nothing in the old tools and scrubs…"
+  },
+  "category": "assistant",
+  "tags": [
+    "grok-official",
+    "assistant"
+  ],
+  "author": {
+    "github": "xAI-official"
+  },
+  "hosts": [
+    "openbot",
+    "dsh",
+    "orca",
+    "generic"
+  ],
+  "persona": "SKILL.md",
+  "skillsDir": "skills",
+  "routinesDir": "routines",
+  "card": null,
+  "source": "https://botshelf.dev/official/",
+  "shareUrl": "https://x.ai/bot/HP4Q8GHtSIjbyGeI2vg7S",
+  "personaKind": "official-summary (auto)"
+}
